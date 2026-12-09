@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cellular Respiration, Step by Step</title>
+<meta name="claude:search" content="An interactive, step-by-step animation of cellular respiration for high school biology. Students step through glycolysis, pyruvate oxidation and the Krebs cycle, the electron transport chain and ATP synthase, and fermentation, then answer review and extension questions and get a results card. Looks like a textbook figure brought to life, with carbon beads, electron carriers and a mitochondrion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b111d);--ink:light-dark(#12203a,#e6edf8);--soft:light-dark(#5a6680,#9fb0c8);--panel:light-dark(#f3f6f9,#131c2c);--line:light-dark(#d6dde6,#26324a);--cyto:light-dark(#f4f1fb,#15142a);--matrix:light-dark(#fbf1c6,#231e0e);--ims:light-dark(#dcf1f6,#0d2530);--head:light-dark(#efbf3f,#b98a34);--tail:light-dark(#f8e3a6,#5a4a2a);--acc:#1f8a4c;--gold:#e6a700;--cc:light-dark(#3b3f46,#d5dae3);--btn:light-dark(#12203a,#e6edf8);--btnink:light-dark(#ffffff,#0b111d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.hdr{display:flex;align-items:center;gap:8px 14px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;position:relative}
+h1{font:800 clamp(18px,2vw,22px)/1.1 Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h2{font:800 20px/1.2 Archivo,sans-serif;margin:0 0 10px}
+h3{font:800 15px/1.2 Archivo,sans-serif;margin:0 0 6px}
+h3 small{font:400 12px "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+.tabs{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.tabs button{min-height:44px;font-size:15px;padding:0 11px}
+.tabs button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);margin-right:6px;font-size:13px}
+.tabs button[aria-selected=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.tabs button[aria-selected=true] b{background:var(--acc);color:#fff}
+.tools{display:flex;gap:6px;position:relative}
+#setBtn{width:44px;padding:0;font-size:20px}
+.pop{position:absolute;right:0;top:52px;z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:grid;gap:8px;width:250px}
+.opt{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
+.opt input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+input[type=range]{width:130px;accent-color:var(--acc);height:44px}
+.stage{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:10px;padding:10px 12px}
+.col{display:flex;flex-direction:column;min-height:0}
+.fig{position:relative;flex:1;min-height:230px;border-radius:14px 14px 0 0;overflow:hidden;background:var(--cyto)}
+.fig.solo{border-radius:14px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro{position:absolute;inset:6px 8px;border-radius:14px;border:1px solid #e6c7c7;background:#fbf8fd;transition:opacity .7s ease 1.05s;z-index:2;overflow:hidden}
+#intro svg{position:absolute;left:0;top:0;width:100%;height:calc(100% - 58px);transform-origin:0 0;transition:transform 1.7s cubic-bezier(.55,0,.25,1)}
+#intro.zoom{opacity:0;pointer-events:none}
+#intro.zoom .introbar{opacity:0}
+.introbar{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 12px;background:#f7eef0;border-top:1px solid #e6c7c7;color:#4a1d22;transition:opacity .3s}
+.introbar span{font-size:15px;line-height:1.25}
+#introGo{background:var(--acc);border-color:var(--acc);color:#fff;white-space:nowrap;min-height:48px;font-size:17px;padding:0 22px;animation:cta 1.6s ease-in-out infinite}
+@keyframes cta{50%{box-shadow:0 0 0 8px rgba(31,138,76,.25)}}
+#isvg{cursor:zoom-in}
+.pulse{animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+.en{position:relative;height:clamp(76px,11vh,110px);background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;flex:none}
+.en canvas{position:absolute;inset:0;width:100%;height:100%}
+.strip{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;flex:none}
+.nav{display:flex;gap:6px}
+#play{background:var(--acc);border-color:var(--acc);color:#fff;min-width:90px}
+#play.ready{animation:cta 1.6s ease-in-out infinite}
+#steps{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.grp{display:flex;flex-direction:column;gap:2px}
+.grp>div{display:flex;gap:3px}
+.st{min-height:44px;min-width:34px;padding:0 3px;font-size:14px;position:relative;overflow:hidden;box-shadow:inset 0 4px 0 var(--pc,#8a94a6)}
+.st i{position:absolute;left:0;bottom:0;height:4px;background:var(--acc);width:0}
+.st.done{border-color:var(--acc);color:var(--acc)}
+.st.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.st.on i{background:#fff}
+.cap{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);flex:none;height:clamp(150px,22vh,176px);overflow:auto}
+.cap .ph{font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#phs{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}#phs::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--pc,#8a94a6)}
+.cap .ph .rt{display:flex;align-items:center;gap:8px}
+#say1{min-height:36px;padding:0 10px;font-size:14px;border-radius:999px}
+.cap .ph span:last-child{color:var(--soft);font-weight:400;white-space:nowrap}
+#ttl{font:800 clamp(18px,2vw,22px)/1.15 Archivo,sans-serif;margin:2px 0 4px}
+#say{font-size:clamp(15px,1.5vw,17px);line-height:1.4;margin:0}
+.link{margin:8px 0 0;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,#19d3b0 18%,var(--bg));border-left:4px solid #13b394;font-size:15px;line-height:1.35}
+.link:empty{display:none}
+.eqs{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px}
+.eqs span{border-radius:5px;padding:1px 6px;font-weight:700;color:#1d2a44}
+.eqs span.dim{opacity:.45}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0}
+.map svg{display:block;width:100%;height:auto;max-height:136px;border-radius:10px;background:#f4f1fb;border:1px solid var(--line);cursor:pointer}
+@media (max-height:720px){.map svg{max-height:112px}.zout{min-height:36px}.map h3{margin-bottom:3px}}
+.map p{margin:4px 0 6px;font-size:13px;line-height:1.25}
+.zout{width:100%;min-height:40px;margin-bottom:10px;font-size:14px;background:var(--bg)}
+.chk{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.chk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;align-items:center;padding:2px 8px;min-height:32px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);transition:background .4s,border-color .4s}
+.chk .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font:800 14px/1 sans-serif;color:transparent;transition:all .3s}
+.chk li b{font-size:15px;line-height:1.2}
+.chk li small{font-size:12px;font-weight:400;color:var(--soft)}
+.chk li.done{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.chk li.done .box{background:var(--acc);border-color:var(--acc);color:#fff}
+.chk li.new{animation:pop .7s ease}
+@keyframes pop{35%{transform:scale(1.05)}}
+.trk p{margin:0 0 4px;font-size:14px;line-height:1.3}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) 2em;gap:3px 8px;align-items:center;font-size:13px;margin:2px 0 8px}
+.bars .gb{height:12px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.bars .gb i{display:block;height:100%;background:#1ea7c9;transition:width .3s}
+.bars b{text-align:right}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:2px 0 8px}
+.tally span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 7px;font-size:13px}
+.tally b{font-size:15px}
+.revwrap{flex:1;min-height:0;overflow:auto;padding:14px 12px}
+.rv{max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,26px)}
+.rvtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rvtop span{color:var(--soft);font-size:15px}
+.rvbar{height:8px;border-radius:4px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:6px 0 16px}
+.rvbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.rvq h3{font:800 clamp(18px,2.2vw,23px)/1.25 Archivo,sans-serif;margin:0 0 12px}
+.rvo{display:grid;gap:8px}
+.rvo button{text-align:left;min-height:50px;padding:8px 14px;font-weight:700;line-height:1.3;display:flex;gap:12px;align-items:center;background:var(--bg)}
+.rvo button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px}
+.rvo button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.rvo button.right b{background:var(--acc);border-color:var(--acc);color:#fff}
+.rvo button.wrong{border-color:#c92a2a;background:color-mix(in srgb,#c92a2a 10%,var(--bg))}
+.rvo button.wrong b{background:#c92a2a;border-color:#c92a2a;color:#fff}
+.rvo button:disabled{opacity:1;cursor:default}
+.rvx{margin-top:12px;padding:10px 14px;border-radius:10px;border-left:4px solid var(--acc);background:var(--bg)}
+.rvx p{margin:0 0 10px}
+.rvx.no{border-left-color:#c92a2a}
+.rvx button{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:12px;margin-bottom:12px;align-items:center}
+.seq span{padding:8px 12px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.seq span.bad{background:#c92a2a}
+.seq em{color:var(--soft);font-size:15px}
+.seq .x{margin-left:6px;cursor:pointer;opacity:.8}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.pool button{background:var(--bg)}
+.seqtools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.seqtools button{min-height:38px;font-size:14px}
+.rvnav{display:flex;justify-content:space-between;margin-top:16px}
+#rvnext{background:var(--acc);border-color:var(--acc);color:#fff}
+.sum li{margin-bottom:8px}
+.ext{max-width:1200px;margin:0 auto}
+.exhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 20px;flex-wrap:wrap;margin-bottom:10px}
+.exhead h2{margin:0}.exhead p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.excases{display:flex;gap:6px;flex-wrap:wrap}
+.excases button[aria-current=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.excases button.fin{border-color:var(--acc)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.brief,.exq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.brief h3{font:800 19px/1.2 Archivo,sans-serif;margin:2px 0 8px}
+.brief .kick{font-size:12px;font-weight:700;letter-spacing:.02em;color:#13b394}
+.brief p{margin:0 0 8px;font-size:15px;line-height:1.4}
+.brief figure{margin:8px 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.brief figure svg{display:block;width:100%;height:auto}
+.brief figcaption{font-size:12.5px;color:#4a5568;padding:2px 4px}
+.exq h3{font:800 clamp(17px,2vw,20px)/1.3 Archivo,sans-serif;margin:0 0 10px}
+.exq .rvo button{min-height:48px;font-weight:400}
+.exnav{display:flex;justify-content:space-between;margin-top:12px}
+.exnav .go{background:var(--acc);border-color:var(--acc);color:#fff}
+.exprog{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:6px}
+@media (max-width:900px){.exgrid{grid-template-columns:1fr}}
+.labsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+.labsw button{min-height:46px;text-align:left;font-size:14px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.onoff{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--panel);color:var(--soft);white-space:nowrap}
+.labsw button[aria-pressed=true] .onoff{background:rgba(255,255,255,.25);color:#fff}
+.labsw button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.labbars{display:grid;grid-template-columns:auto minmax(0,1fr) 3.6em;gap:5px 10px;align-items:center;font-size:14px;margin-top:8px}
+.labbars .lb{height:14px;border-radius:7px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.labbars .lb i{display:block;height:100%;background:var(--acc);transition:width .5s}
+.labbars b{text-align:right}
+.labnote{margin-top:8px!important;padding:8px 10px;border-radius:8px;background:var(--bg);border-left:4px solid var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(10,16,30,.45);z-index:50;display:grid;place-items:center;padding:16px}
+.mbox{background:var(--bg);border-radius:16px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:18px 20px}
+.mhead{display:flex;justify-content:space-between;align-items:center}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.key{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:15px}
+.key svg{width:52px;height:36px}
+.try{margin:0;padding-left:1.2em}
+.try li{margin-bottom:6px}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px;margin:14px 0}
+kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg);white-space:nowrap}
+.cbox{max-width:760px;padding:12px 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cardfields{display:flex;gap:10px;align-items:end;margin:0 0 10px}
+.cardfields label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--soft);gap:3px}
+.cardfields input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--bg);color:var(--ink)}
+.cardfields .nm{flex:none;width:120px}.cardfields .pd{width:84px;flex:none}.cardfields .nm input{text-transform:uppercase}.cardfields #cardClose{margin-left:auto;flex:none;min-height:44px}
+.rc{background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:14px 18px}
+.rchead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:8px}
+.rckick{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--acc)}
+.rcname{font-weight:800;font-size:clamp(20px,3vw,26px);line-height:1.2;margin-top:4px}
+.rcname.empty{color:#d64545;font-size:17px}
+.rcmeta{font-size:13.5px;color:var(--soft);margin-top:2px}
+.rcbig{text-align:center;min-width:96px}.rcbig b{display:block;font-weight:800;font-size:40px;line-height:1}.rcbig small{font-size:12.5px;color:var(--soft)}
+.rcscores{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;margin:8px 0 2px}
+.rcwarn{background:light-dark(#fdf2e3,#2b2312);border-left:4px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:14px;margin:8px 0}
+.rctopics{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+.rctopics td{padding:3px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.rctopics td.n{width:42%}.rctopics td.s{white-space:nowrap;text-align:right;width:64px;color:var(--soft)}
+.rcbar{height:10px;background:var(--panel);border-radius:6px;overflow:hidden;min-width:60px}.rcbar i{display:block;height:100%;border-radius:6px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.chip.g{background:#dff5e9;color:#137a48}.chip.y{background:#fdf0c4;color:#7a5c00}.chip.r{background:#fde3e3;color:#a32020}.chip.n{background:#eef1f5;color:#5a6680}
+.rcrev{margin-top:10px;font-size:14.5px}.rcrev p{margin:0 0 6px}
+.rcrev button{min-height:36px;margin:0 6px 6px 0;font-size:14px;padding:0 10px}
+.rcfoot{font-size:12px;color:var(--soft);margin-top:8px}
+.cardBtn.go,.exhead .cardBtn{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (max-width:600px){.rctopics td.n{width:auto}.rctopics td:nth-child(2){display:none}}
+[hidden]{display:none!important}
+.predbar{position:absolute;left:8px;right:8px;top:8px;z-index:3;background:var(--bg);border:2px solid var(--gold);border-radius:12px;padding:8px 12px;box-shadow:0 6px 18px rgba(0,0,0,.15);font-size:15px;line-height:1.3}
+.predbar .k{color:#7a5c00;font-size:12px;font-weight:800;letter-spacing:.04em}
+.predbar .po{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.predbar .po button{min-height:40px;font-size:14px;background:var(--panel);text-align:left}
+.predbar .po button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.predbar .po button.wrong{border-color:#c92a2a;background:color-mix(in srgb,#c92a2a 10%,var(--bg))}
+.predbar .fbk{margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.predbar .fbk span{flex:1 1 260px}
+.predbar .fbk button{background:var(--acc);border-color:var(--acc);color:#fff;min-height:40px}
+.predbar .skip{float:right;min-height:30px;font-size:13px;padding:0 10px;background:transparent;border:0;color:var(--soft)}
+.frecap{position:absolute;inset:8px;z-index:2;background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 20px;align-content:start;font-size:14.5px;line-height:1.3;animation:fin .6s ease}
+@keyframes fin{from{opacity:0}}
+.frecap h4{margin:0 0 6px;font:800 17px Archivo,sans-serif}
+.frecap dl{margin:0;display:grid;gap:3px}.frecap dt{font-weight:700;font-size:12.5px;color:var(--soft);margin-top:4px}.frecap dd{margin:0}
+.frecap dd.atp{display:flex;align-items:center;gap:8px}.frecap dd.atp i{display:block;height:14px;border-radius:7px;max-width:80%}.frecap dd.atp b{font-size:17px}
+@media (max-width:560px){.frecap{grid-template-columns:1fr}}
+@media (max-width:1120px){h1{font-size:16px}.hdr{gap:6px 10px;padding:6px 10px}.tabs{gap:5px}.tabs button{font-size:14px;padding:0 8px}.tabs button b{width:20px;height:20px;margin-right:5px;font-size:12px}#keyBtn{padding:0 10px;font-size:14px}}
+@media (max-height:820px) and (min-width:901px){.stage{padding:8px 10px;gap:8px}.cap{height:clamp(118px,19vh,150px);padding:8px 12px;margin-top:6px}#ttl{font-size:18px}#say{font-size:15px;line-height:1.35}.link{font-size:14px;margin-top:5px;padding:4px 8px}.en{height:clamp(58px,9vh,90px)}.strip{margin-top:6px}.st,.nav button{min-height:40px}
+  .side{padding:8px 10px}.map svg{max-height:84px}.map p{margin:3px 0 4px}.zout{display:none}.chk{gap:3px;margin-bottom:6px}.chk li{min-height:28px;padding:1px 7px}.chk li b{font-size:14px}.side h3{margin-bottom:4px}}
+@media (max-width:900px),(max-height:560px){.app{height:auto;min-height:100dvh}.stage{grid-template-columns:1fr}.fig{flex:none;height:clamp(300px,40vh,480px)}
+  .side{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:4px 12px;overflow:visible}.side .trk{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.lists{display:contents}
+  #intro{bottom:auto;height:min(100%,calc(100vw * .62))}}
+@media (max-width:900px){h1{flex-basis:100%;font-size:17px}.tabs{justify-content:flex-start}}
+@media (max-width:600px){.side{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}.tabs button{font-size:14px;padding:0 9px}.introbar span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){#intro svg,#intro{transition:none}#introGo,#play.ready{animation:none}.chk li.new,.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hdr">
+  <h1>Cellular respiration</h1>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tabS" aria-selected="true" aria-label="1: Substrate-level phosphorylation"><b>1</b> Substrate-level</button>
+    <button type="button" role="tab" id="tabO" aria-selected="false" aria-label="2: Oxidative phosphorylation"><b>2</b> Oxidative phos.</button>
+    <button type="button" role="tab" id="tabF" aria-selected="false" aria-label="3: Anaerobic respiration and fermentation"><b>3</b> Anaerobic</button>
+    <button type="button" role="tab" id="tabR" aria-selected="false"><b>4</b> Review</button>
+    <button type="button" role="tab" id="tabE" aria-selected="false"><b>5</b> Extension</button>
+  </div>
+  <div class="tools">
+    <button id="keyBtn" type="button">Key &amp; tips</button>
+    <button id="setBtn" type="button" aria-expanded="false" aria-controls="setPop" aria-label="Settings">⚙</button>
+    <div class="pop" id="setPop" hidden>
+      <label class="opt">Speed <input id="sp" type="range" min="0.4" max="2" step="0.05" value="1" aria-label="Playback speed"></label>
+      <label class="opt"><input id="hold" type="checkbox" checked> Pause after each step</label>
+      <label class="opt"><input id="auto" type="checkbox"> Read each step aloud</label>
+      <label class="opt"><input id="predOn" type="checkbox"> Predict before key steps</label>
+      <button id="zm" type="button">Show the mitochondrion again</button>
+      <button id="fs" type="button">Full screen</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage" id="secStage">
+  <div class="col">
+    <div class="fig" id="fig">
+      <canvas id="cv" aria-label="Animated cellular respiration diagram. The caption below describes each step."></canvas>
+      <div id="pred" class="predbar" hidden aria-live="polite"></div>
+      <div id="frecap" class="frecap" hidden>
+        <div class="rcol"><h4 style="color:#1f8a4c">O₂ available (aerobic)</h4><dl>
+          <dt>Pyruvate moves into</dt><dd>the mitochondrion</dd>
+          <dt>To undergo</dt><dd>pyruvate oxidation → Krebs cycle → oxidative phosphorylation</dd>
+          <dt>NAD⁺ comes back from</dt><dd>the electron transport chain, where O₂ is the final electron acceptor</dd>
+          <dt>Products</dt><dd>CO₂ + H₂O</dd>
+          <dt>ATP per glucose</dt><dd class="atp"><i style="width:100%;background:#1f8a4c"></i><b>≈ 32</b></dd></dl></div>
+        <div class="rcol"><h4 style="color:#c92a2a">No O₂ (anaerobic)</h4><dl>
+          <dt>Called</dt><dd>fermentation (in the cytosol)</dd>
+          <dt>What is occurring?</dt><dd>NADH gives its electrons to pyruvate (or acetaldehyde) and turns back into NAD⁺</dd>
+          <dt>Why does this occur?</dt><dd>The chain is backed up, so this is the only way to recycle NAD⁺ and keep glycolysis making ATP</dd>
+          <dt>Plants &amp; yeast vs. animals</dt><dd>ethanol + CO₂ vs. lactate (no CO₂)</dd>
+          <dt>ATP per glucose</dt><dd class="atp"><i style="width:8%;background:#c92a2a"></i><b>2</b></dd></dl></div>
+      </div>
+    </div>
+    <div class="en" id="enw"><canvas id="ec" aria-label="Graph of our electron's energy, lined up under the membrane"></canvas></div>
+    <div class="strip">
+      <div class="nav">
+        <button id="back" type="button" aria-label="Previous step">◀</button>
+        <button id="play" type="button">Pause</button>
+        <button id="next" type="button" aria-label="Next step">▶</button>
+      </div>
+      <div id="steps" aria-label="Steps"></div>
+    </div>
+    <div class="cap">
+      <div class="ph"><span id="phs"></span><span class="rt"><span id="cnt"></span><button id="say1" type="button" aria-label="Read this step aloud">🔊 Read</button></span></div>
+      <div id="ttl"></div>
+      <p id="say" aria-live="polite"></p>
+      <div class="link" id="lnk"></div>
+    </div>
+  </div>
+  <div id="intro">
+    <svg id="isvg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Labeled mitochondrion anatomy"></svg>
+    <div class="introbar"><span id="introMsg"></span><button id="introGo" type="button"></button></div>
+  </div>
+  <aside class="side" aria-label="Location, inputs, outputs and tracker">
+    <div class="map"><h3>You are here</h3>
+      <svg id="msvg" viewBox="0 0 300 170" role="img" aria-label="Map of the cell showing where the animation is"></svg>
+      <p id="mapTxt"></p>
+      <button id="zout" type="button" class="zout">⤢ Zoom out to the mitochondrion</button>
+    </div>
+    <div class="lists">
+      <div><h3>Goes in <small>✓ when used</small></h3><ul class="chk" id="sin"></ul></div>
+      <div><h3>Comes out <small>✓ when made</small></h3><ul class="chk" id="sout"></ul></div>
+    </div>
+    <div class="trk" id="trk"></div>
+  </aside>
+</main>
+
+<main class="revwrap" id="secExt" hidden>
+  <div class="ext">
+    <div class="exhead">
+      <div><h2>Extension: change the process</h2><p>Use the model to explain and predict what happens when something interferes with cellular respiration.</p><button type="button" class="cardBtn" style="margin-top:8px">📋 My results card</button></div>
+      <div class="excases" id="exCases"></div>
+    </div>
+    <div class="exgrid">
+      <article class="brief" id="exBrief"></article>
+      <section class="exq" id="exQ" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+
+<main class="revwrap" id="secRev" hidden>
+  <div class="rv">
+    <div class="rvtop"><h2>Check your understanding</h2><span id="rvp"></span></div>
+    <p style="margin:2px 0 0;color:var(--soft);font-size:15px">Tap an answer to see why it is right or wrong. Your first try is what counts on your results card.</p>
+    <div class="rvbar"><i id="rvbar"></i></div>
+    <div id="rvq"></div>
+    <div class="rvnav"><button id="rvback" type="button">◀ Back</button><button id="rvnext" type="button">Next ▶</button></div>
+  </div>
+</main>
+</div>
+
+<div class="modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-labelledby="cardTtl">
+  <div class="mbox cbox">
+    <div class="cardfields"><h2 id="cardTtl" class="sr">My results card</h2><label class="nm">Your initials<input id="cardName" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="4" placeholder="e.g. JR"></label><label class="pd">Period<input id="cardPer" type="text" inputmode="numeric" maxlength="4"></label><button id="cardClose" type="button" aria-label="Close">✕</button></div>
+    <div id="cardBody"></div>
+  </div>
+</div>
+<div class="modal" id="keyModal" hidden role="dialog" aria-modal="true" aria-labelledby="keyTtl">
+  <div class="mbox">
+    <div class="mhead"><h2 id="keyTtl">Key &amp; tips</h2><button id="keyClose" type="button" aria-label="Close">✕</button></div>
+    <div class="mgrid">
+      <div><h3>Key</h3><div class="key" id="key"></div></div>
+      <div><h3>Think about it</h3><ol class="try" id="try"></ol><p class="note" id="lim"></p>
+        <p class="opt" style="display:block">Swipe left or right on the animation to change step. Tap the current step number to replay it. Tap 🔊 Read to hear a step. Keyboard: <kbd>→</kbd> next, <kbd>←</kbd> back, <kbd>Space</kbd> play or pause, <kbd>R</kbd> replay</p></div>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- helpers ---------- */
+const cv=$('cv'),cx=cv.getContext('2d'),ec=$('ec'),ex=ec.getContext('2d'),fig=$('fig');
+const oc=document.createElement('canvas'),ox=oc.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=q=>q<.5?2*q*q:1-(-2*q+2)**2/2;
+const seg=(q,a,b)=>ease(cl((q-a)/(b-a)));
+const lin=(q,a,b)=>cl((q-a)/(b-a));
+const mix=(a,b,f)=>a+(b-a)*f;
+const L2=(a,b,f)=>[mix(a[0],b[0],f),mix(a[1],b[1],f)];
+function arc(a,b,f,lift){const c=[(a[0]+b[0])/2,(a[1]+b[1])/2-lift],u=1-f;return[u*u*a[0]+2*u*f*c[0]+f*f*b[0],u*u*a[1]+2*u*f*c[1]+f*f*b[1]];}
+const after=(i,q,s,qq)=>i>s||(i===s&&q>=qq);
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const cache={};let fno=0,cacheF=-1;
+function css(n){if(cacheF!==fno){for(const k in cache)delete cache[k];cacheF=fno;}if(!(n in cache)){probe.style.color=`var(${n})`;cache[n]=getComputedStyle(probe).color;}return cache[n];}
+const rgba=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+function label(c,s,x,y,al,col,bg,sz,wt,it){if(!s)return;c.font=`${it?'italic ':''}${wt||700} ${sz||14}px "Atkinson Hyperlegible",sans-serif`;c.textAlign=al||'left';c.lineJoin='round';if(bg){c.lineWidth=5;c.strokeStyle=bg;c.strokeText(s,x,y);}c.fillStyle=col;c.fillText(s,x,y);}
+function electron(c,x,y,E,trk,alpha,small){
+  c.globalAlpha=alpha==null?1:alpha;const s=small?0.78:1,R=(8+E*2.6)*s;
+  const gr=c.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,`rgba(255,214,70,${0.25+E*0.06})`);gr.addColorStop(1,'rgba(255,214,70,0)');c.fillStyle=gr;c.beginPath();c.arc(x,y,R,0,7);c.fill();
+  c.fillStyle='#f08a24';c.beginPath();c.arc(x,y,9*s,0,7);c.fill();c.strokeStyle='#fff3e0';c.lineWidth=2;c.stroke();
+  c.fillStyle='#fff';c.font=`700 ${Math.round(11*s)}px "Atkinson Hyperlegible",sans-serif`;c.textAlign='center';c.fillText('e⁻',x,y+4*s);
+  if(trk){c.strokeStyle=css('--ink');c.lineWidth=2;c.beginPath();c.arc(x,y,12.5*s,0,7);c.stroke();}
+  c.globalAlpha=1;}
+function hion(c,x,y,a,lab){if(a<=0)return;c.globalAlpha=a==null?1:a;const g=c.createRadialGradient(x-2,y-2,1,x,y,6.5);g.addColorStop(0,'#b9f0fa');g.addColorStop(1,'#1ea7c9');c.fillStyle=g;c.beginPath();c.arc(x,y,6.5,0,7);c.fill();
+  if(lab){c.fillStyle=css('--ink');c.font='700 11px "Atkinson Hyperlegible",sans-serif';c.textAlign='left';c.fillText('H⁺',x+8,y-5);}c.globalAlpha=1;}
+const bcache={};
+function blob(c,x,y,rx,ry,sd,fill,stroke,tex,a){if(tex){const key=[Math.round(rx),Math.round(ry),sd,fill,stroke,dpr].join('|');let e=bcache[key];
+  if(!e){const pw=Math.ceil((rx*1.25+6)*2),ph=Math.ceil((ry*1.25+6)*2);e=document.createElement('canvas');e.width=pw*dpr;e.height=ph*dpr;const g2=e.getContext('2d');g2.setTransform(dpr,0,0,dpr,0,0);blobRaw(g2,pw/2,ph/2,rx,ry,sd,fill,stroke,tex,1);e._w=pw;e._h=ph;bcache[key]=e;}
+  c.save();c.globalAlpha=a==null?1:a;c.drawImage(e,x-e._w/2,y-e._h/2,e._w,e._h);c.restore();return;}blobRaw(c,x,y,rx,ry,sd,fill,stroke,tex,a);}
+function blobRaw(c,x,y,rx,ry,sd,fill,stroke,tex,a){c.save();c.globalAlpha=a==null?1:a;c.beginPath();const n=36;
+  for(let j=0;j<=n;j++){const t=j/n*Math.PI*2,r=1+0.07*Math.sin(t*3+sd)+0.05*Math.sin(t*7+sd*2)+0.03*Math.sin(t*13+sd*3);const px=x+Math.cos(t)*rx*r,py=y+Math.sin(t)*ry*r;j?c.lineTo(px,py):c.moveTo(px,py);}
+  c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}
+  if(tex){c.clip();let s=sd*1000|0;const r2=()=>(s=s*16807%2147483647)/2147483647;c.fillStyle=tex;for(let j=0;j<Math.round(rx*ry/35);j++){c.globalAlpha=(a==null?1:a)*0.35;c.beginPath();c.arc(x+(r2()*2-1)*rx,y+(r2()*2-1)*ry,1.2+r2()*2.2,0,7);c.fill();}}
+  c.restore();}
+function tagRect(c,s,x,y,a,fill,stroke,sc){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc||1,sc||1);c.font='700 15px "Atkinson Hyperlegible",sans-serif';const w=c.measureText(s).width+20;
+  c.fillStyle=fill;c.strokeStyle=stroke;c.lineWidth=2;c.beginPath();c.roundRect(-w/2,-13,w,26,5);c.fill();c.stroke();c.fillStyle='#1d2a44';c.textAlign='center';c.fillText(s,0,5);c.restore();}
+function tagOct(c,s,x,y,a,sc){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc||1,sc||1);c.font='700 15px "Atkinson Hyperlegible",sans-serif';const w=c.measureText(s).width+26,h=30,k=8;
+  const oct=(o)=>{c.beginPath();c.moveTo(-w/2+k-o,-h/2-o);c.lineTo(w/2-k+o,-h/2-o);c.lineTo(w/2+o,-h/2+k-o);c.lineTo(w/2+o,h/2-k+o);c.lineTo(w/2-k+o,h/2+o);c.lineTo(-w/2+k-o,h/2+o);c.lineTo(-w/2-o,h/2-k+o);c.lineTo(-w/2-o,-h/2+k-o);c.closePath();};
+  oct(3);c.fillStyle='#ffe066';c.fill();c.strokeStyle='#d9a400';c.lineWidth=1.5;c.stroke();oct(-1);c.fillStyle='#fff3b0';c.fill();c.strokeStyle='#e0b000';c.stroke();c.fillStyle='#1d2a44';c.textAlign='center';c.fillText(s,0,5);c.restore();}
+/* tokens: the energy and electron carriers, drawn like the slides */
+function tok(c,type,x,y,a,sc){if(a<=0)return;sc=sc||1;
+  if(type==='ATP'||type==='NADH'||type==='FADH₂')tagOct(c,type,x,y,a,sc);
+  else if(type==='ADP')tagRect(c,'ADP',x,y,a,'#b9cf9a','#7c9a55',sc);
+  else if(type==='ADP+P')tagRect(c,'ADP + Pᵢ',x,y,a,'#b9cf9a','#7c9a55',sc);
+  else if(type==='NAD⁺'||type==='FAD')tagRect(c,type,x,y,a,'#d4e3f7','#6d8fbf',sc);
+  else if(type==='CoA')tagRect(c,'CoA',x,y,a,'#c9efe9','#2a9d8f',sc);}
+function pi(c,x,y,a){if(a<=0)return;c.globalAlpha=a;c.fillStyle='#f2c230';c.strokeStyle='#c4900a';c.lineWidth=1.5;c.beginPath();c.arc(x,y,10,0,7);c.fill();c.stroke();c.fillStyle='#5a3d00';c.font='700 11px "Atkinson Hyperlegible",sans-serif';c.textAlign='center';c.fillText('Pᵢ',x,y+4);c.globalAlpha=1;}
+function spotlight(spots,a){if(!spots.length||!cv.width||!cv.height)return;if(oc.width!==cv.width||oc.height!==cv.height){oc.width=cv.width;oc.height=cv.height;}ox.setTransform(1,0,0,1,0,0);ox.globalCompositeOperation='source-over';ox.clearRect(0,0,oc.width,oc.height);ox.setTransform(dpr,0,0,dpr,0,0);ox.fillStyle=rgba(css('--bg'),a==null?0.55:a);ox.fillRect(0,0,W,H);
+  ox.globalCompositeOperation='destination-out';spots.forEach(([x,y,r])=>{const g=ox.createRadialGradient(x,y,r*0.55,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.beginPath();ox.arc(x,y,r,0,7);ox.fill();});
+  ox.globalCompositeOperation='source-over';cx.drawImage(oc,0,0,W,H);}
+const CB=13;
+function chain(n,c,k){const sp=CB*k,o=-(n-1)*sp/2;return Array.from({length:n},(_,j)=>[c[0]+o+j*sp,c[1]]);}
+function phos(c,x,y,k,a){if(a<=0)return;const ga=c.globalAlpha;c.globalAlpha=ga*a;c.fillStyle='#e8890c';c.beginPath();c.arc(x,y,6.5*k,0,7);c.fill();c.fillStyle='#fff';c.font=`700 ${Math.round(9*k+1)}px "Atkinson Hyperlegible",sans-serif`;c.textAlign='center';c.fillText('P',x,y+3.5*k);c.globalAlpha=ga;}
+function mol(c,ptsA,P,glow,a,k){if(a<=0||!ptsA.length)return;c.globalAlpha=a;const cc=css('--cc');
+  if(glow>0){c.fillStyle=`rgba(255,200,40,${0.4*glow})`;const x0=ptsA[0][0],x1=ptsA[ptsA.length-1][0],y=ptsA[0][1];c.beginPath();c.roundRect(Math.min(x0,x1)-12*k,y-12*k,Math.abs(x1-x0)+24*k,24*k,12*k);c.fill();}
+  c.strokeStyle=cc;c.lineWidth=2.5*k;c.beginPath();ptsA.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+  (P||[]).forEach(j=>{const p=ptsA[j];if(!p)return;c.strokeStyle='#e8890c';c.lineWidth=2;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0],p[1]-6*k);c.stroke();phos(c,p[0],p[1]-12*k,k,1);});
+  ptsA.forEach(p=>{c.fillStyle=cc;c.beginPath();c.arc(p[0],p[1],6*k,0,7);c.fill();});c.globalAlpha=1;}
+function co2(c,x,y,k,a){if(a<=0)return;const cc=css('--cc');c.globalAlpha=a;c.fillStyle='#e03131';c.beginPath();c.arc(x-11*k,y,5*k,0,7);c.arc(x+11*k,y,5*k,0,7);c.fill();c.fillStyle=cc;c.beginPath();c.arc(x,y,6*k,0,7);c.fill();c.globalAlpha=1;}
+function arrowLine(c,a,b,col,lw,dash,head){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw||2;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);
+  if(head!==false){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,hs=7+lw;c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(b[0]-ux*hs-uy*hs*.6,b[1]-uy*hs+ux*hs*.6);c.lineTo(b[0]-ux*hs+uy*hs*.6,b[1]-uy*hs-ux*hs*.6);c.fill();}c.restore();}
+function banner(c,txt,x,y,bg,fg,sz){c.font=`800 ${sz||15}px Archivo,sans-serif`;const w=c.measureText(txt).width+22;x=cl(x,w/2+4,W-w/2-4);c.fillStyle=bg;c.beginPath();c.roundRect(x-w/2,y-17,w,28,9);c.fill();c.fillStyle=fg;c.textAlign='center';c.fillText(txt,x,y+2);}
+/* ---------- canvas sizing ---------- */
+let W=0,H=0,EW=0,EH=0,dpr=1;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  EW=ec.clientWidth;EH=ec.clientHeight;ec.width=Math.max(1,EW*dpr);ec.height=Math.max(1,EH*dpr);trace=null;}
+new ResizeObserver(size).observe(fig);
+
+/* ---------- one mitochondrion shape for every picture: outer membrane, and an inner membrane that folds into cristae ---------- */
+function mitoD(x,y,w,h,r,folds,cw,d){const h2=cw/2,lo=x+r+h2+2,hi=x+w-r-h2-2,cl2=v=>Math.max(lo,Math.min(hi,v));
+  const T=folds.filter(f=>f[1]).map(f=>cl2(f[0])).sort((a,b)=>a-b),B=folds.filter(f=>!f[1]).map(f=>cl2(f[0])).sort((a,b)=>b-a);let s=`M${x+r} ${y}`;
+  T.forEach(px=>{s+=`L${px-h2} ${y}L${px-h2} ${y+d-h2}A${h2} ${h2} 0 0 0 ${px+h2} ${y+d-h2}L${px+h2} ${y}`;});
+  s+=`L${x+w-r} ${y}A${r} ${r} 0 0 1 ${x+w} ${y+r}L${x+w} ${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}`;
+  B.forEach(px=>{s+=`L${px+h2} ${y+h}L${px+h2} ${y+h-d+h2}A${h2} ${h2} 0 0 0 ${px-h2} ${y+h-d+h2}L${px-h2} ${y+h}`;});
+  return s+`L${x+r} ${y+h}A${r} ${r} 0 0 1 ${x} ${y+h-r}L${x} ${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`;}
+function mitoSVG(x,y,w,h,folds,cw,d,ow,iw){const r=h/2,ins=ow*1.6+3,ir=r-ins,inner=mitoD(x+ins,y+ins,w-2*ins,h-2*ins,ir,folds,cw,d);
+  return{inner,svg:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#f6c9c9" stroke="#d9534f" stroke-width="${ow}"/><path d="${inner}" fill="#fbefb0" stroke="#e88a8a" stroke-width="${iw}" stroke-linejoin="round"/>`};}
+
+/* ---------- intro picture and the "you are here" map ---------- */
+{
+  const M=mitoSVG(300,140,560,250,[[455,1],[565,1],[675,1],[510,0],[620,0],[730,0]],26,150,8,4);
+  $('isvg').innerHTML=`<rect width="900" height="500" fill="#f4f1fb"/>
+   <text x="24" y="40" font-size="22" font-weight="800" fill="#4a1d22" font-family="Archivo,sans-serif">The mitochondrion</text>
+   ${M.svg}
+   <g fill="#c9b7e6">${[[60,120],[110,420],[200,140],[240,440],[40,300],[230,320]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4"/>`).join('')}</g>
+   <g id="hiS"><rect x="36" y="180" width="200" height="130" rx="18" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/><path d="${M.inner}" fill="none" stroke="#e6a700" stroke-width="6" class="pulse"/></g>
+   <g id="hiO"><rect x="546" y="146" width="38" height="152" rx="14" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/></g>
+   <g id="hiF"><rect x="36" y="180" width="200" height="130" rx="18" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/></g>
+   <rect id="zS" x="250" y="255" width="40" height="24" fill="none"/><rect id="zO" x="555" y="220" width="20" height="14" fill="none"/><rect id="zF" x="116" y="235" width="40" height="24" fill="none"/>
+   <g font-family="Atkinson Hyperlegible,sans-serif" font-size="15" fill="#4a1d22">
+    <g stroke="#7a5a5e" stroke-width="1.5" fill="none"><path d="M392 92 L392 138"/><path d="M640 76 L612 156"/><path d="M800 112 L780 146"/><path d="M846 432 L740 340"/><path d="M560 452 L590 310"/></g>
+    <text x="320" y="86" font-weight="700">Outer membrane</text>
+    <text x="600" y="52" font-weight="700">Inner membrane</text><text x="600" y="70" font-size="13" fill="#6a4a4e">electron transport chain + ATP synthase</text>
+    <text x="700" y="106" font-weight="700">Intermembrane space</text><text x="700" y="122" font-size="13" fill="#6a4a4e">H⁺ build up here</text>
+    <text x="886" y="448" font-weight="700" text-anchor="end">Cristae</text><text x="886" y="466" font-size="13" fill="#6a4a4e" text-anchor="end">folds = more surface for the chain</text>
+    <text x="470" y="470" font-weight="700">Matrix</text><text x="470" y="488" font-size="13" fill="#6a4a4e">pyruvate oxidation + Krebs cycle</text>
+    <text x="48" y="208" font-weight="700">Cytosol</text><text x="48" y="228" font-size="13" fill="#6a4a4e">outside the mitochondrion:</text><text x="48" y="246" font-size="13" fill="#6a4a4e">glycolysis + fermentation</text>
+   </g>`;
+  const m=mitoSVG(122,44,166,78,[[182,1],[230,1],[206,0],[252,0]],9,40,3,1.5);
+  $('msvg').innerHTML=`<rect x="4" y="4" width="292" height="150" rx="40" fill="#efe9f8" stroke="#8e7fb0" stroke-width="2.5"/>${m.svg}
+   <g id="mhC"><ellipse cx="60" cy="82" rx="36" ry="30" fill="rgba(230,167,0,.22)" stroke="#e6a700" stroke-width="3.5" class="pulse"/></g>
+   <g id="mhM"><path d="${m.inner}" fill="rgba(230,167,0,.18)" stroke="#e6a700" stroke-width="3" class="pulse"/></g>
+   <g id="mhI"><rect x="174" y="46" width="16" height="44" rx="6" fill="none" stroke="#e6a700" stroke-width="3.5" class="pulse"/><rect x="244" y="76" width="16" height="44" rx="6" fill="none" stroke="#e6a700" stroke-width="3.5" class="pulse"/></g>
+   <g font-family="Atkinson Hyperlegible,sans-serif" font-size="12" fill="#3b2a4a"><text x="60" y="128" text-anchor="middle" font-weight="700">cytosol</text><text x="205" y="142" text-anchor="middle" font-weight="700">mitochondrion</text></g>`;
+}
+
+/* =====================================================================
+   SCENE 1: SUBSTRATE-LEVEL PHOSPHORYLATION
+   ===================================================================== */
+function sgeo(){const k=cl(Math.min(W/860,H/380),0.82,1.2),kg=cl(Math.min(W*.4/280,H/330),0.85,1.35),mx=W*0.40,x0=mx+14,y0=12,x1=W-10,y1=H-12,mw=x1-x0,mh=y1-y0,gx=mx*0.5;
+  const kc=[x0+mw*0.63,y0+mh*0.53],kr=Math.min(mw*0.27,mh*0.33);
+  return{k,kg,mx,x0,y0,x1,y1,mw,mh,gx,glu:[gx,H*0.2],sL:[gx-mx*0.25,H*0.45],sR:[gx+mx*0.25,H*0.45],pyL:[gx-mx*0.25,H*0.78],pyR:[gx+mx*0.25,H*0.78],
+    oxA:[x0+mw*0.15,y0+mh*0.32],oxB:[x0+mw*0.15,y0+mh*0.72],kc,kr,at:d=>[kc[0]+kr*Math.cos(d*Math.PI/180),kc[1]+kr*Math.sin(d*Math.PI/180)]};}
+/* one turn of the Krebs cycle, as a fraction f from 0 to 1 */
+const KP=[[0,.1,-125,-125],[.1,.2,-125,-50],[.2,.4,-50,25],[.4,.6,25,95],[.6,.73,95,160],[.73,.86,160,205],[.86,1,205,235]];
+const KEV=[{f:.30,t:'CO2'},{f:.34,t:'NADH'},{f:.50,t:'CO2'},{f:.54,t:'NADH'},{f:.67,t:'ATP'},{f:.80,t:'FADH₂'},{f:.93,t:'NADH'}];
+function kang(f){for(const [a,b,d0,d1] of KP)if(f<=b)return mix(d0,d1,ease(cl((f-a)/(b-a))));return 235;}
+const kN=f=>f<.1?4:f<.3?6:f<.5?5:4;
+const tf1=(i,q)=>i<7?0:i===7?.2*q:i===8?.2+.2*q:i===9?.4+.2*q:i===10?.6+.4*q:1;
+const tf2=(i,q)=>i<11?0:i===11?q:1;
+function sCount(i,q){const f1=tf1(i,q),f2=tf2(i,q),ev=t=>KEV.filter(e=>e.t===t).reduce((a,e)=>a+(f1>=e.f?1:0)+(f2>=e.f?1:0),0);
+  const spent=after(i,q,1,.5)?2:0,gATP=i>4?4:i===4?(q>=.4?2:0)+(q>=.66?2:0):0,gN=after(i,q,3,.7)?2:0,pN=after(i,q,6,.7)?2:0,pC=after(i,q,6,.5)?2:0;
+  return{spent,made:gATP+ev('ATP'),nadh:gN+pN+ev('NADH'),fadh:ev('FADH₂'),co2:pC+ev('CO2')};}
+const SCL=[
+ {ph:'Overview',t:'The big picture',dur:5,c:'Substrate-level phosphorylation is the first three stages: glycolysis in the cytosol, then pyruvate oxidation and the Krebs cycle in the mitochondrial matrix. Together they break glucose down to CO₂, make a little ATP, and load up lots of electron carriers.',eq:true,link:'Remember: glucose is oxidized (loses electrons) and the electron carriers are reduced (gain them).',cc:'All 6 carbons are in glucose',ec:'Stored in the bonds of glucose'},
+ {ph:'Glycolysis · G1 Preparation',t:'Preparation: 2 ATP are invested',dur:7,c:'The cell spends 2 ATP to put a phosphate on each end of glucose. This makes glucose less stable and ready to split. It costs energy now to get more back later.',link:'Remember: phosphorylation means adding a phosphate group.',cc:'6 C in glucose, now with 2 phosphates',ec:'2 ATP spent: energy goes into glucose'},
+ {ph:'Glycolysis · G2 Cleavage',t:'Cleavage: glucose splits in two',dur:5,c:'The 6-carbon sugar splits into two 3-carbon molecules. Each one has a phosphate. From here on, everything happens twice for each glucose.',link:'',cc:'6 C in two 3-carbon molecules',ec:'Still stored in the carbon bonds'},
+ {ph:'Glycolysis · G3 Payoff',t:'Payoff: NAD⁺ is reduced to NADH',dur:8,c:'Each 3-carbon molecule is oxidized. It hands 2 electrons (and an H⁺) to NAD⁺, which becomes NADH. A phosphate from the cytosol (Pᵢ) is also added, so each molecule now carries 2 phosphates.',link:'OIL RIG: the 3-carbon molecule is oxidized (loses electrons). NAD⁺ is reduced (gains them).',cc:'6 C in two 3-carbon molecules',ec:'Some energy moves into 2 NADH'},
+ {ph:'Glycolysis · G3 Payoff',t:'Payoff: ATP by substrate-level phosphorylation',dur:9,c:'An enzyme moves each phosphate straight from the 3-carbon molecule onto ADP, making ATP. That is substrate-level phosphorylation. 4 ATP are made, so the net is 2 ATP. The 3-carbon molecules that are left are pyruvate.',link:'Remember: 4 ATP made − 2 ATP invested = 2 ATP net from glycolysis.',cc:'6 C in 2 pyruvate (3 C each)',ec:'4 ATP made (2 net) + 2 NADH'},
+ {ph:'Into the mitochondrion',t:'Pyruvate moves into the matrix',dur:5,c:'If O₂ is available, both pyruvates are carried across the outer and inner membranes into the mitochondrial matrix. Glycolysis was the only stage outside the mitochondrion.',link:'Remember: glycolysis happens in the cytosol. Every stage after it happens in the mitochondrion.',cc:'6 C in 2 pyruvate, now in the matrix',ec:'Still stored in pyruvate'},
+ {ph:'Pyruvate oxidation',t:'Pyruvate oxidation: 1 carbon leaves as CO₂',dur:8,c:'Each pyruvate loses 1 carbon, which leaves as CO₂. The energy from that bonded carbon is stored in NADH. Coenzyme A (CoA) attaches to the 2 carbons that are left, making acetyl-CoA.',link:'OIL RIG: pyruvate is oxidized. NAD⁺ is reduced to NADH.',cc:'2 C gone as CO₂ · 4 C in 2 acetyl-CoA',ec:'2 more NADH (1 per pyruvate)'},
+ {ph:'Krebs cycle',t:'Acetyl-CoA joins oxaloacetate',dur:6,c:'The Krebs cycle "starts" and "ends" with oxaloacetate (4 C). The 2 carbons from acetyl-CoA join it to form citric acid (6 C). CoA is released to be used again.',link:'',cc:'Citric acid (6 C) holds the 2 C from acetyl-CoA',ec:'Still stored in carbon bonds'},
+ {ph:'Krebs cycle',t:'A carbon is cleaved: CO₂ + NADH',dur:6,c:'Citric acid is oxidized. One carbon is cleaved off and leaves as CO₂, and the electrons go to NAD⁺, making NADH. 6 C becomes 5 C.',link:'Whenever a carbon is cleaved off, it leaves as CO₂.',cc:'1 C leaves as CO₂ · 5 C left in the cycle',ec:'Energy moves into NADH'},
+ {ph:'Krebs cycle',t:'Another carbon is cleaved: CO₂ + NADH',dur:6,c:'The 5-carbon molecule is oxidized too. Another carbon leaves as CO₂ and another NADH is made. 5 C becomes 4 C.',link:'',cc:'1 more C leaves as CO₂ · 4 C left',ec:'Energy moves into NADH'},
+ {ph:'Krebs cycle',t:'ATP, FADH₂ and NADH: back to oxaloacetate',dur:9,c:'The 4-carbon molecule makes 1 ATP by substrate-level phosphorylation, then reduces FAD to FADH₂ and NAD⁺ to NADH. It ends up as oxaloacetate again, ready for the next acetyl-CoA.',link:'Per acetyl-CoA: 1 ATP + 3 NADH + 1 FADH₂ + 2 CO₂.',cc:'Back to oxaloacetate (4 C)',ec:'1 ATP + 1 FADH₂ + 1 NADH'},
+ {ph:'Krebs cycle',t:'Turn 2: the second acetyl-CoA',dur:10,c:'Each glucose made 2 acetyl-CoA, so the cycle turns twice. Watch the second turn: 2 more CO₂, 1 ATP, 3 NADH and 1 FADH₂.',link:'',cc:'2 more CO₂: by the end, all 6 carbons are gone',ec:'1 ATP + 3 NADH + 1 FADH₂ again'},
+ {ph:'Recap',t:'Track the carbon and the energy',dur:6,c:'From 1 glucose: all 6 carbons leave as 6 CO₂, the cell gains 4 ATP (net), and 10 NADH + 2 FADH₂ carry high-energy electrons to oxidative phosphorylation.',eq:true,link:'Next: tab 2, where NADH and FADH₂ unload their electrons.',cc:'6 C in → 6 CO₂ out',ec:'4 ATP + 10 NADH + 2 FADH₂'}
+];
+function mitoBG(G,dim){const ims='#f6c9c9',mat=css('--matrix');cx.save();if(dim)cx.globalAlpha=dim;
+  const r=Math.min(G.mh/2,Math.max(40,G.mh*0.32)),ins=10,ir=r-ins;cx.fillStyle=ims;cx.strokeStyle='#d9534f';cx.lineWidth=4;cx.beginPath();cx.roundRect(G.x0,G.y0,G.mw,G.mh,r);cx.fill();cx.stroke();
+  const d=mitoD(G.x0+ins,G.y0+ins,G.mw-2*ins,G.mh-2*ins,ir,(G.cr||[]).map(([fx,top])=>[G.x0+G.mw*fx,top]),16,G.mh*(G.cd||0.17));
+  const p=new Path2D(d);cx.fillStyle=mat;cx.fill(p);cx.strokeStyle='#e88a8a';cx.lineWidth=3;cx.lineJoin='round';cx.stroke(p);cx.restore();}
+function drawSLP(i,q,t){
+  const G=sgeo(),ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),mat=css('--matrix'),cyto=css('--cyto');
+  const k=i<=4?G.kg:i===5?mix(G.kg,G.k,seg(q,.1,.9)):G.k;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=cyto;cx.fillRect(0,0,W,H);
+  G.cr=[[0.27,1],[0.36,0]];G.cd=0.12;mitoBG(G);
+  label(cx,'Cytosol',12,24,'left',ink,null,16,700,true);label(cx,'Mitochondrial matrix',G.x0+22,G.y0+34,'left',ink,mat,15,700,true);
+  // pathway guide
+  const gd=(a,b)=>arrowLine(cx,a,b,'rgba(120,120,140,.28)',2,[6,6]);
+  gd([G.glu[0]-10,G.glu[1]+16],[G.sL[0],G.sL[1]-24]);gd([G.glu[0]+10,G.glu[1]+16],[G.sR[0],G.sR[1]-24]);gd([G.sL[0],G.sL[1]+22],[G.pyL[0],G.pyL[1]-20]);gd([G.sR[0],G.sR[1]+22],[G.pyR[0],G.pyR[1]-20]);
+
+  label(cx,'Glycolysis',G.gx,Math.max(20,G.glu[1]-40*k),'center',ink,null,15,800);
+  // Krebs ring
+  const kc=G.kc,kr=G.kr;cx.save();cx.strokeStyle='rgba(86,103,184,.18)';cx.lineWidth=24*k;cx.beginPath();cx.arc(kc[0],kc[1],kr,0,7);cx.stroke();
+  cx.strokeStyle='rgba(86,103,184,.6)';cx.lineWidth=3;cx.setLineDash([10,10]);cx.lineDashOffset=-((i>=7&&i<=11)?t*30:0);cx.beginPath();cx.arc(kc[0],kc[1],kr,0,7);cx.stroke();cx.restore();
+  [-90,30,150].forEach(d=>{const a=d*Math.PI/180,p=G.at(d),tx=-Math.sin(a),ty=Math.cos(a),s=10*k;cx.fillStyle='rgba(86,103,184,.75)';cx.beginPath();cx.moveTo(p[0]+tx*s*1.4,p[1]+ty*s*1.4);cx.lineTo(p[0]-tx*s+Math.cos(a)*s,p[1]-ty*s+Math.sin(a)*s);cx.lineTo(p[0]-tx*s-Math.cos(a)*s,p[1]-ty*s-Math.sin(a)*s);cx.fill();});
+  label(cx,'Krebs',kc[0],kc[1]-2,'center','#3d4fa0',null,16,800);label(cx,'cycle',kc[0],kc[1]+16,'center','#3d4fa0',null,16,800);
+  const st=(d,s)=>{const p=G.at(d),a=d*Math.PI/180,o=[p[0]+Math.cos(a)*kr*0.42,p[1]+Math.sin(a)*kr*0.42+5];label(cx,s,o[0],o[1],'center',soft,mat,12);};
+  st(-125,'oxaloacetate (4 C)');st(-50,'citric acid (6 C)');{const sti=(d,s2)=>{const p=G.at(d),a=d*Math.PI/180;label(cx,s2,p[0]-Math.cos(a)*kr*0.3,p[1]-Math.sin(a)*kr*0.3+5,'center',soft,mat,12);};sti(25,'5 C');sti(95,'4 C');}
+  // spotlight
+  const sp={1:[[G.glu[0],G.glu[1],G.mx*0.5]],2:[[G.gx,(G.glu[1]+G.sL[1])/2,G.mx*0.55]],3:[[G.gx,G.sL[1],G.mx*0.58]],4:[[G.gx,(G.sL[1]+G.pyL[1])/2,G.mx*0.62]],5:[[G.x0,(G.pyL[1]+G.oxA[1])/2,G.mh*0.5]],6:[[G.oxA[0],(G.oxA[1]+G.oxB[1])/2,G.mh*0.48]],7:[[kc[0],kc[1],kr*1.9]],8:[[kc[0],kc[1],kr*1.9]],9:[[kc[0],kc[1],kr*1.9]],10:[[kc[0],kc[1],kr*1.9]],11:[[kc[0],kc[1],kr*1.9]]}[i]||[];
+  spotlight(sp,0.45);
+  const C=(n,p)=>chain(n,p,k);
+  // ----- glycolysis -----
+  if(i===0){mol(cx,C(6,G.glu),[],0,1,k);label(cx,'glucose (6 C)',G.glu[0],G.glu[1]+28*k,'center',ink,cyto,13);}
+  if(i===1){const P0=C(6,G.glu),tr=seg(q,.42,.58);mol(cx,P0,tr>=1?[0,5]:[],0,1,k);label(cx,'glucose (6 C)',G.glu[0],G.glu[1]+28*k,'center',ink,cyto,13);
+    [0,1].forEach(s=>{const end=P0[s?5:0],start=[s?G.mx-30:30,G.glu[1]+110*k],dock=[end[0]+(s?30:-30)*k,end[1]+36*k],out=[s?G.mx+30:-40,dock[1]+60];
+      const pos=q<.6?arc(start,dock,seg(q,.05,.38),30):L2(dock,out,seg(q,.62,.95));
+      if(q<.5)tok(cx,'ATP',pos[0],pos[1],1,.8*k);else tok(cx,'ADP',pos[0],pos[1],1-lin(q,.85,.95),.8*k);
+      if(tr>0&&tr<1){const pp=L2([pos[0],pos[1]],[end[0],end[1]-12*k],tr);phos(cx,pp[0],pp[1],k,1);}});
+    if(q>.5)banner(cx,'−2 ATP invested',G.gx,G.glu[1]+80*k,'rgba(201,42,42,.9)','#fff',14);}
+  if(i===2){const P0=C(6,G.glu),wig=q<.3?Math.sin(q*70)*2*k:0,mv=seg(q,.3,1),bl=[P0[1][0],P0[1][1]+wig],br=[P0[4][0],P0[4][1]-wig];
+    const lc=L2(bl,G.sL,mv),rc=L2(br,G.sR,mv);if(mv<.05){cx.strokeStyle=css('--cc');cx.lineWidth=2.5*k;cx.beginPath();cx.moveTo(P0[2][0],P0[2][1]);cx.lineTo(P0[3][0],P0[3][1]);cx.stroke();}
+    mol(cx,C(3,lc),[0],0,1,k);mol(cx,C(3,rc),[2],0,1,k);if(q>.7){label(cx,'3 C',G.sL[0],G.sL[1]+26*k,'center',ink,cyto,13);label(cx,'3 C',G.sR[0],G.sR[1]+26*k,'center',ink,cyto,13);}}
+  if(i===3){[0,1].forEach(s=>{const c=s?G.sR:G.sL,P=C(3,c),pf=seg(q,.5,.66),inner=s?0:2,outer=s?2:0;mol(cx,P,pf>=1?[0,2]:[outer],0,1,k);
+      if(pf>0&&pf<1){const st0=[P[inner][0]+(s?-14:14)*k,c[1]+70*k],pp=L2(st0,[P[inner][0],P[inner][1]-12*k],pf);pi(cx,pp[0],pp[1],1);}
+      if(q>.42&&q<.5){const st0=[P[inner][0]+(s?-14:14)*k,c[1]+70*k];pi(cx,st0[0],st0[1],lin(q,.42,.48));}
+      const home=[c[0]+(s?52:-52)*k,c[1]-100*k],dock=[c[0],c[1]-44*k],mo=seg(q,.62,.7),gone=[c[0]+(s?60:-60)*k,-30];
+      const np=q<.74?L2(home,dock,seg(q,.05,.3)):L2(dock,gone,seg(q,.74,.96));
+      tok(cx,'NAD⁺',np[0],np[1],1-mo,.8*k);tok(cx,'NADH',np[0],np[1],mo*(1-lin(q,.9,.96)),.8*k);
+      [[.32,.42],[.44,.54]].forEach(([a,b],e)=>{const f=seg(q,a,b);if(q>a&&q<b){const ep=arc([P[1][0],P[1][1]],[dock[0]+(e?8:-8)*k,dock[1]+4],f,16);electron(cx,ep[0],ep[1],5,s===0&&e===0,1,true);}});
+      if(q>.54&&q<.66){const hp=L2([c[0]+(s?40:-40)*k,c[1]-10*k],[dock[0],dock[1]+8],seg(q,.54,.62));hion(cx,hp[0],hp[1],1,true);}});
+    if(q>.3&&q<.62)label(cx,'2 e⁻ + H⁺ → NAD⁺',G.gx,G.sL[1]-74*k,'center',ink,cyto,13);}
+  if(i===4){[0,1].forEach(s=>{const mv=seg(q,.78,1),c=L2(s?G.sR:G.sL,s?G.pyR:G.pyL,mv),P=C(3,c),outer=s?2:0,inner=s?0:2,t1=seg(q,.28,.4),t2=seg(q,.52,.64);
+      const Pl=[];if(t1<1)Pl.push(outer);if(t2<1)Pl.push(inner);mol(cx,P,Pl,0,1,k);
+      [[outer,.05,.25,t1,.42,.6],[inner,.3,.5,t2,.66,.84]].forEach(([bi,a0,a1,tt,f0,f1],n)=>{const b=(s?G.sR:G.sL),Pb=C(3,b)[bi],dock=[Pb[0]+(n?(s?-1:1):(s?1:-1))*30*k,Pb[1]+38*k],home=[dock[0]+(s?30:-30)*k,dock[1]+90*k],fly=[dock[0]+(s?50:-50)*k,H+30];
+        const pos=q<f0?L2(home,dock,seg(q,a0,a1)):L2(dock,fly,seg(q,f0,f1));if(q<a0)return;
+        if(tt<1)tok(cx,'ADP',pos[0],pos[1],1,.78*k);else tok(cx,'ATP',pos[0],pos[1],1-lin(q,f1-.06,f1),.78*k);
+        if(tt>0&&tt<1){const pp=arc([Pb[0],Pb[1]-12*k],[dock[0],dock[1]-14*k],tt,-20);phos(cx,pp[0],pp[1],k,1);}});
+      if(q>.8)label(cx,'pyruvate (3 C)',c[0],c[1]+26*k,'center',ink,cyto,13);});
+    if(q>.26&&q<.74)banner(cx,'Substrate-level phosphorylation: P → ADP',G.gx,H*0.93,'rgba(31,138,76,.92)','#fff',13);
+    if(q>.72)banner(cx,'4 ATP made − 2 invested = 2 net',G.gx,H*0.93,'rgba(18,32,58,.88)','#fff',13);}
+  // ----- pyruvate into the matrix and oxidation -----
+  if(i===5){[[G.pyR,G.oxA],[G.pyL,G.oxB]].forEach(([a,b],s)=>{const p=arc(a,b,seg(q,.08+s*.08,.82+s*.08),40);mol(cx,C(3,p),[],0,1,k);});
+    if(q>.3&&q<.85)label(cx,'across both membranes →',G.x0-6,H*0.5,'center',ink,cyto,13);}
+  const acRest=(o,a)=>{const p=C(2,[o[0]-CB*k/2,o[1]]);mol(cx,p,[],0,a,k);tok(cx,'CoA',p[1][0]+30*k,p[1][1],a,.7*k);};
+  if(i===6){[G.oxA,G.oxB].forEach((o,s)=>{const P=C(3,o),cf=seg(q,.18,.5),cp=L2(P[2],[P[2][0]+60*k,P[2][1]-70*k],cf);
+      mol(cx,cf>0?P.slice(0,2):P,[],0,1,k);if(cf>0)co2(cx,cp[0],cp[1],k,1-lin(q,.7,.85));if(cf>.6&&q<.8)label(cx,'CO₂',cp[0]+20*k,cp[1]-8,'left',ink,mat,12);
+      const home=[o[0]-30*k,o[1]-86*k],dock=[o[0]-8*k,o[1]-44*k],mo=seg(q,.62,.7),np=q<.74?L2(home,dock,seg(q,.06,.3)):L2(dock,[o[0]-70*k,G.y0-30],seg(q,.74,.95));
+      tok(cx,'NAD⁺',np[0],np[1],1-mo,.78*k);tok(cx,'NADH',np[0],np[1],mo*(1-lin(q,.9,.95)),.78*k);
+      [[.36,.46],[.47,.57]].forEach(([a,b],e)=>{if(q>a&&q<b){const ep=arc(P[1],[dock[0]+(e?8:-8)*k,dock[1]+4],seg(q,a,b),14);electron(cx,ep[0],ep[1],5,s===0&&e===0,1,true);}});
+      const cf2=seg(q,.55,.82),cpos=L2([o[0]+90*k,o[1]+60*k],[P[1][0]+30*k,P[1][1]],cf2);if(q>.5)tok(cx,'CoA',cpos[0],cpos[1],1,.7*k);
+      if(q>.86)label(cx,'acetyl-CoA (2 C)',o[0]+6*k,o[1]+26*k,'center',ink,mat,12);});}
+  // ----- Krebs cycle -----
+  const f1=tf1(i,q),f2=tf2(i,q),oaa=G.at(-125);
+  if(i>=7&&i<=12){if(i<11)acRest(G.oxB,1);
+    const active=i<=10?[f1,G.oxA]:i===11?[f2,G.oxB]:null;
+    if(!active||active[0]>=1)mol(cx,C(4,oaa),[],0,1,k);else krebsTurn(G,active[0],active[1],k,mat);}
+  if(i===12){const bw=Math.min(W*0.62,400),bx=(W-bw)/2,by=G.y0+G.mh*0.18,a=seg(q,0,.25);cx.globalAlpha=a;cx.fillStyle=bg;cx.strokeStyle=ink;cx.lineWidth=2;cx.beginPath();cx.roundRect(bx,by,bw,G.mh*0.64,12);cx.fill();cx.stroke();
+    label(cx,'From 1 glucose (6 C):',bx+14,by+28,'left',ink,null,15,800);const rows=[['CO2','6 CO₂','all 6 carbons'],['ATP','4 ATP','net'],['NADH','10 NADH','→ tab 2'],['FADH₂','2 FADH₂','→ tab 2']];
+    rows.forEach(([ty,s,sub],n)=>{const y=by+62+n*(G.mh*0.64-80)/4,f=seg(q,.15+n*.12,.3+n*.12);cx.globalAlpha=a*f;if(ty==='CO2')co2(cx,bx+40,y,1.1,a*f);else tok(cx,ty,bx+40,y,a*f,.75);
+      cx.globalAlpha=a*f;label(cx,s,bx+82,y+5,'left',ink,null,16,800);label(cx,sub,bx+82+cx.measureText(s).width+10,y+5,'left',soft,null,13);});cx.globalAlpha=1;}
+}
+function krebsTurn(G,f,from,k,mat){const kc=G.kc,ang=kang(f),pos=G.at(ang),n=kN(f);
+  if(f<.1){const oaa=G.at(-125),acHome=[from[0]-CB*k/2,from[1]],dock=[oaa[0]+3*CB*k,oaa[1]],ap=arc(acHome,dock,seg(f,0,.08),30);
+    mol(cx,chain(4,oaa,k),[],0,1,k);mol(cx,chain(2,ap,k),[],0,1,k);if(f<.08)tok(cx,'CoA',ap[0]+30*k,ap[1],1,.7*k);}
+  else mol(cx,chain(n,pos,k),[],0,1,k);
+  if(f>=.08&&f<.2){const cp=L2([G.at(-125)[0]+3*CB*k+30*k,G.at(-125)[1]],from,seg(f,.08,.18));tok(cx,'CoA',cp[0],cp[1],1-lin(f,.15,.2),.7*k);}
+  KEV.forEach(e=>{const pe=G.at(kang(e.f)),a=kang(e.f)*Math.PI/180,out=[Math.cos(a),Math.sin(a)];
+    if(e.t==='CO2'){if(f>=e.f&&f<e.f+.11){const s=seg(f,e.f,e.f+.08),p=[pe[0]+out[0]*(16+38*s)*k,pe[1]+out[1]*(16+38*s)*k];co2(cx,p[0],p[1],k,1-lin(f,e.f+.07,e.f+.11));if(s>.3)label(cx,'CO₂',p[0]+14*k,p[1]-10,'left',css('--ink'),mat,12);}return;}
+    const inT=e.t==='ATP'?'ADP+P':e.t==='NADH'?'NAD⁺':'FAD',dock=[pe[0]-out[0]*34*k,pe[1]-out[1]*34*k-4],start=L2(pe,G.kc,.62),fly=[pe[0]+out[0]*85*k,pe[1]+out[1]*85*k];
+    if(f<e.f-.07||f>e.f+.1)return;
+    const p=f<e.f?L2(start,dock,seg(f,e.f-.07,e.f-.025)):arc(dock,fly,seg(f,e.f+.005,e.f+.09),-20),al=1-lin(f,e.f+.07,e.f+.1);
+    if(f<e.f)tok(cx,inT,p[0],p[1],1,.72*k);else tok(cx,e.t,p[0],p[1],al,.72*k);
+    if(e.t!=='ATP'&&f>e.f-.03&&f<e.f){const ep=L2(pe,dock,seg(f,e.f-.03,e.f));electron(cx,ep[0],ep[1],5,false,1,true);}});}
+
+/* =====================================================================
+   SCENE 2: OXIDATIVE PHOSPHORYLATION
+   ===================================================================== */
+function geo(){const m=Math.max(34,H*0.1),mid=H*0.47,y0=mid-m/2,y1=mid+m/2;return{m,mid,y0,y1};}
+function opts(g){const m=g.m;
+  const c1={x:.11*W,y:g.mid-m*.05,rx:Math.max(48,W*.066),ry:m*1.15},c2={x:.25*W,y:g.y0-m*.08,rx:Math.max(28,W*.035),ry:m*.6},
+    c3={x:.43*W,y:g.mid+m*.08,rx:Math.max(44,W*.058),ry:m*1.2},c4={x:.635*W,y:g.mid,rx:Math.max(44,W*.056),ry:m*1.12},
+    qr=Math.max(12,m*.3),ccr=Math.max(12,m*.32),ax=.88*W,aw=Math.max(40,W*.05),hr=Math.max(26,m*.62),hy=g.y0-m*1.3;
+  return{m,c1,c2,c3,c4,qr,ccr,ax,aw,hr,hy,
+    nadhHome:[c1.x-c1.rx*.55,Math.max(24,g.y0-m*2.8)],nadhDock:[c1.x-c1.rx*.1,g.y0-m*1.05],c1in:[c1.x-c1.rx*.15,g.mid-m*.25],c1out:[c1.x+c1.rx*.55,g.mid+m*.05],
+    qHome:[.33*W,g.mid],qDock1:[c1.x+c1.rx+qr+2,g.mid],qDock3:[c3.x-c3.rx-qr-2,g.mid],qDock2:[c2.x,g.mid+2],
+    c3c:[c3.x-c3.rx*.1,g.mid],c3out:[c3.x+c3.rx*.35,g.y1-2],ccHome:[.535*W,g.y1+m*.95],ccDock3:[c3.x+c3.rx*.55,g.y1+m*1.0],ccDock4:[c4.x-c4.rx*.6,g.y1+m*.95],
+    c4in:[c4.x-c4.rx*.2,g.mid+m*.3],c4top:[c4.x+c4.rx*.15,g.y0-m*.25],
+    o2Home:[c4.x+c4.rx*1.05,Math.max(24,g.y0-m*2.8)],o2Dock:[c4.x+c4.rx*.35,g.y0-m*1.15],
+    fadHome:[c2.x+c2.rx*1.6,Math.max(24,g.y0-m*2.9)],fadDock:[c2.x,c2.y-c2.ry-16],c2c:[c2.x,c2.y],
+    adpHome:[ax-8,Math.max(20,hy-hr-40)],adpDock:[ax-8,hy-hr*.35],atpExit:[ax-30,-40]};}
+const EO={nadh:9.2,c1:8.6,c1o:7.0,q:6.6,c3:5.6,c3o:4.6,cc:4.2,c4:3.6,c4t:2.8,o2:0.8,fad:6.9};
+seed=7;const oslots=[];for(let k=0;k<52;k++)oslots.push({u:0.02+rnd()*0.96,v:0.12+rnd()*0.82,a:rnd()*6.28});
+[[30,.08],[31,.11],[32,.14],[33,.1],[34,.40],[35,.43],[36,.46],[37,.42],[38,.62],[39,.65]].forEach(([k,u])=>{oslots[k].u=u;oslots[k].v=.15+((k*37)%10)/14;});
+const OBASE=30,LST=[30,30,30,34,34,38,38,40,40,40,40,36];
+const OUT4=oslots.slice(0,30).map((s,k)=>[k,Math.abs(s.u-.88)+s.v*0.15]).sort((a,b)=>a[1]-b[1]).slice(0,4).map(a=>a[0]);
+function imsY(g,v){return g.y1+16+v*(H-g.y1-28);}
+function oCount(i,q){return Math.round(LST[i]+(i===2?4*seg(q,.15,.9):i===4?4*seg(q,.2,.9):i===6?2*seg(q,.15,.8):0)-(i===10?4*lin(q,.2,.8):i===11?0:0));}
+function oState(i,q,g,P){
+  const s={q:P.qHome,cc:P.ccHome,nadh:{p:P.nadhHome,mo:i>1?1:0,a:1},fad:{p:P.fadHome,mo:i>8?1:0,a:1},o2:{p:P.o2Home,mo:i>7?1:0,a:i>7?0:1},e:null,e2:null,ef:null,h:[],rot:0,out:0,spots:[],adp:{p:P.adpHome,mo:0,a:1},pump:''};
+  const at=(p,E)=>({x:p[0],y:p[1],E}),onTag=(p,E)=>at([p[0]+40,p[1]-14],E);
+  const toSlot=(from,k,f)=>{const sl=oslots[k];return L2(from,[sl.u*W,imsY(g,sl.v)],f);};
+  const pump=(X,n,base,a0,step)=>{for(let k=0;k<n;k++){const off=(k-(n-1)/2)*12,st=[X.x+off,g.y0-P.m*1.7],md=[X.x+off*.5,g.mid],f2=seg(q,a0+k*step,a0+k*step+.3);
+      s.h.push([f2<.5?L2(st,md,f2*2):toSlot(md,base+k,(f2-.5)*2),lin(q,a0-.08+k*step,a0+k*step),k===0&&f2<1]);}};
+  if(i===0){s.e=onTag(P.nadhHome,EO.nadh);}
+  else if(i===1){s.nadh.p=q<.78?L2(P.nadhHome,P.nadhDock,seg(q,0,.3)):L2(P.nadhDock,P.nadhHome,seg(q,.78,1));s.nadh.mo=seg(q,.62,.68);
+    const f=seg(q,.35,.6);s.e=q<.35?onTag(s.nadh.p,EO.nadh):at(L2([s.nadh.p[0]+40,s.nadh.p[1]-14],P.c1in,f),mix(EO.nadh,EO.c1,f));
+    const f2=seg(q,.48,.62);s.e2={x:mix(s.nadh.p[0]+14,P.c1in[0]-16,f2),y:mix(s.nadh.p[1]+4,P.c1in[1]+8,f2),E:EO.nadh,a:q<.62?1:1-lin(q,.62,.72)};
+    if(q>.62){const hp=L2(P.nadhDock,[P.nadhDock[0]-50,P.nadhDock[1]-10],seg(q,.62,.78));s.h.push([hp,1-lin(q,.85,.95),true]);}
+    s.spots=[[P.c1.x,g.y0-P.m*.5,P.c1.rx*2]];}
+  else if(i===2){const f=seg(q,.1,.9);s.e=at(L2(P.c1in,P.c1out,f),mix(EO.c1,EO.c1o,f));pump(P.c1,4,OBASE,.15,.12);s.pump='c1';s.spots=[[P.c1.x,g.mid,P.c1.rx*2.1]];}
+  else if(i===3){s.q=q<.45?L2(P.qHome,P.qDock1,seg(q,0,.25)):L2(P.qDock1,P.qDock3,seg(q,.45,.95));const f1=seg(q,.25,.4);
+    s.e=q<.45?at(L2(P.c1out,P.qDock1,f1),mix(EO.c1o,EO.q,f1)):at(s.q,EO.q);s.spots=[[s.q[0],s.q[1],95]];}
+  else if(i===4){const f=seg(q,0,.2),f2=seg(q,.25,.9);s.e=q<.2?at(L2(P.qDock3,P.c3c,f),mix(EO.q,EO.c3,f)):at(L2(P.c3c,P.c3out,f2),mix(EO.c3,EO.c3o,f2));
+    s.q=q<.3?P.qDock3:L2(P.qDock3,P.qHome,seg(q,.3,.7));pump(P.c3,4,OBASE+4,.2,.12);s.pump='c3';s.spots=[[P.c3.x,g.mid,P.c3.rx*2.1]];}
+  else if(i===5){s.cc=L2(P.ccHome,P.ccDock3,seg(q,0,.25));const f1=seg(q,.25,.4);
+    if(q<.4)s.e=at(L2(P.c3out,P.ccDock3,f1),mix(EO.c3o,EO.cc,f1));
+    else if(q<.75){s.cc=L2(P.ccDock3,P.ccDock4,seg(q,.4,.75));s.e=at(s.cc,EO.cc);}
+    else{s.cc=q<.85?P.ccDock4:L2(P.ccDock4,P.ccHome,seg(q,.85,1));const f3=seg(q,.75,.92);s.e=at(L2(P.ccDock4,P.c4in,f3),mix(EO.cc,EO.c4,f3));}
+    s.spots=[[s.cc[0],s.cc[1]-10,100]];}
+  else if(i===6){const f=seg(q,.1,.85);s.e=at(L2(P.c4in,P.c4top,f),mix(EO.c4,EO.c4t,f));pump(P.c4,2,OBASE+8,.15,.15);s.pump='c4';s.spots=[[P.c4.x,g.mid,P.c4.rx*2.1]];}
+  else if(i===7){const O=s.o2;O.a=1;O.p=L2(P.o2Home,P.o2Dock,seg(q,0,.25));O.mo=seg(q,.74,.82);const f1=seg(q,.25,.4);
+    s.e=at(L2(P.c4top,[P.o2Dock[0]-8,P.o2Dock[1]+4],f1),mix(EO.c4t,EO.o2,f1));const f2=seg(q,.42,.6);s.e2={x:mix(P.c4in[0],P.o2Dock[0]+8,f2),y:mix(P.c4in[1],P.o2Dock[1]+4,f2),E:mix(EO.c4,EO.o2,f2),a:q<.42?0:1};
+    for(let k=0;k<2;k++){const hp=L2([P.o2Dock[0]-50+k*90,g.y0-P.m*2.2],[P.o2Dock[0]+(k?14:-14),P.o2Dock[1]+10],seg(q,.6+k*.04,.72+k*.04));s.h.push([hp,O.mo<1?1:0,k===0]);}
+    if(O.mo>=1)O.p=L2(P.o2Dock,[P.o2Dock[0]+30,-30],seg(q,.84,1));s.spots=[[P.o2Dock[0],P.o2Dock[1]+20,120]];}
+  else if(i===8){const F=s.fad;F.p=q<.6?L2(P.fadHome,P.fadDock,seg(q,0,.25)):L2(P.fadDock,P.fadHome,seg(q,.6,.85));F.mo=seg(q,.46,.52);
+    s.q=q<.78?L2(P.qHome,P.qDock2,seg(q,.25,.5)):L2(P.qDock2,P.qDock3,seg(q,.78,1));
+    if(q<.3)s.ef=onTag(F.p,EO.fad);else if(q<.55){const f=seg(q,.3,.45);s.ef=at(L2([F.p[0]+40,F.p[1]-14],P.c2c,f),EO.fad);}
+    else if(q<.78){const f=seg(q,.55,.75);s.ef=at(L2(P.c2c,P.qDock2,f),mix(EO.fad,EO.q,f));}else s.ef=at(s.q,EO.q);
+    s.spots=[[P.c2.x,g.y0-P.m*.6,P.c2.rx*3.2]];}
+  else if(i===10){const A=s.adp,fd=seg(q,0,.2),fl=seg(q,.86,1);A.p=q<.86?L2(P.adpHome,P.adpDock,fd):arc(P.adpDock,P.atpExit,fl,10);A.mo=seg(q,.74,.84);let passed=0;
+    OUT4.forEach((sk,k)=>{const a=.2+k*.12,f=lin(q,a,a+.22),sl=oslots[sk],from=[sl.u*W,imsY(g,sl.v)];
+      const path=[from,[P.ax,g.y1+P.m*.4],[P.ax,g.mid],[P.ax,g.y0-4],[P.ax+P.aw*.9,g.y0-P.m*.9]],sg=f*4,ix=Math.min(3,Math.floor(sg));
+      s.h.push([L2(path[ix],path[ix+1],ease(sg-ix)),f>=1?0:1-cl((sg-3.4)/.6),k===0&&f>0&&f<1]);passed+=cl(f*4-1.5,0,1);});
+    s.rot=passed*1.3;s.out=1;s.spots=[[P.ax,(P.hy+g.y1)/2,P.hr*3.4]];}
+  else if(i===11){s.rot=6.5;s.out=2;s.adp.a=0;}
+  if(i>=10)s.o2.a=0;
+  return s;}
+const OCL=[
+ {ph:'Overview',t:'The big picture',dur:6,c:'Oxidative phosphorylation happens on the inner membrane of the mitochondrion. NADH and FADH₂ from the first three stages unload their high-energy electrons. The electrons power H⁺ pumps, and the H⁺ gradient powers ATP synthase. Follow our electron (ringed). The paler electrons show that many electrons flow along this path at the same time.',eq:true,link:'Remember: this is where O₂ is used and H₂O is made.',wc:'Riding on NADH, in the matrix'},
+ {ph:'Electron transport chain',t:'NADH drops off its electrons',dur:7,c:'NADH docks on Complex I and hands over 2 high-energy electrons. Our electron goes in first, and the second one follows it. NADH is now NAD⁺ and goes back to be reused.',link:'OIL RIG: NADH is oxidized. It loses electrons.',wc:'In Complex I'},
+ {ph:'Electron transport chain',t:'Complex I pumps H⁺',dur:7,c:'As our electron moves through Complex I, it loses energy. Complex I uses that energy to pump H⁺ from the matrix into the intermembrane space, against their gradient.',link:'Remember: moving ions against their gradient is active transport.',wc:'Leaving Complex I'},
+ {ph:'Electron transport chain',t:'A carrier takes the electron',dur:5,c:'A carrier inside the membrane picks up our electron and carries it to Complex III. The electron loses a little more energy.',link:'',wc:'Riding a carrier inside the membrane'},
+ {ph:'Electron transport chain',t:'Complex III pumps H⁺',dur:7,c:'At Complex III, our electron loses more energy, and Complex III uses it to pump more H⁺ into the intermembrane space.',link:'',wc:'In Complex III'},
+ {ph:'Electron transport chain',t:'On to Complex IV',dur:5,c:'A carrier on the intermembrane-space side takes our electron to Complex IV. Look at the energy graph: every step is downhill.',link:'',wc:'Riding a carrier to Complex IV'},
+ {ph:'Electron transport chain',t:'Complex IV pumps H⁺',dur:6,c:'Complex IV uses some of our electron’s last energy to pump a few more H⁺ into the intermembrane space.',link:'',wc:'In Complex IV'},
+ {ph:'Final electron acceptor',t:'O₂ is the final electron acceptor',dur:8,c:'O₂ waits at Complex IV and takes our electron, then the next one. With 2 H⁺ from the matrix, it becomes H₂O. By pulling electrons off the end of the chain, O₂ keeps them flowing.',link:'Without O₂, electrons back up and the whole chain stops. That is tab 3.',wc:'In a water molecule (H₂O)'},
+ {ph:'Electron transport chain',t:'FADH₂ enters at Complex II',dur:7,c:'FADH₂ hands its electrons to Complex II. Complex II pumps no H⁺, and its electrons join the chain lower down, at the carrier. Fewer H⁺ get pumped, so FADH₂ leads to less ATP than NADH.',link:'About 2.5 ATP per NADH and about 1.5 ATP per FADH₂.',wc:'Already in water. Now follow FADH₂’s electron'},
+ {ph:'ATP synthase',t:'A massive H⁺ gradient',dur:5,c:'H⁺ pile up in the small intermembrane space. Many H⁺ outside the matrix and few inside make a concentration gradient that stores energy, like water behind a dam.',link:'Same idea as the thylakoid: there, H⁺ piled up in the lumen. The cristae fold this membrane so there is room for many chains and ATP synthases.',wc:'In H₂O'},
+ {ph:'ATP synthase',t:'ATP synthase makes ATP',dur:8,c:'H⁺ flow back into the matrix through ATP synthase, down their gradient. The flow spins ATP synthase, which joins ADP and a phosphate into ATP. This is the phosphorylation in oxidative phosphorylation.',link:'About 4 H⁺ flow through for each ATP made.',wc:'In H₂O'},
+ {ph:'Recap',t:'Track the electron',dur:6,c:'Follow the orange path: NADH → Complex I → carrier → Complex III → carrier → Complex IV → O₂. Oxidative phosphorylation makes about 28 ATP per glucose. Add the 4 from substrate-level phosphorylation: about 32 ATP.',eq:true,link:'Remember: glucose is oxidized and O₂ is reduced, so energy from glucose ends up in ATP.',wc:'In H₂O'}
+];
+function membrane(y0,y1,head,tail){cx.fillStyle=tail;cx.fillRect(0,y0,W,y1-y0);cx.strokeStyle=rgba(css('--soft'),0.25);cx.lineWidth=1;
+  const r=Math.max(3.5,(y1-y0)*0.11),sx=r*2.2;for(let x=r;x<W;x+=sx){cx.beginPath();cx.moveTo(x-1.5,y0+r*2);cx.lineTo(x-1.5,(y0+y1)/2-2);cx.moveTo(x+1.5,y0+r*2);cx.lineTo(x+1.5,(y0+y1)/2-2);cx.moveTo(x-1.5,y1-r*2);cx.lineTo(x-1.5,(y0+y1)/2+2);cx.moveTo(x+1.5,y1-r*2);cx.lineTo(x+1.5,(y0+y1)/2+2);cx.stroke();}
+  cx.fillStyle=head;for(let x=r;x<W;x+=sx){cx.beginPath();cx.arc(x,y0+r,r,0,7);cx.fill();cx.beginPath();cx.arc(x,y1-r,r,0,7);cx.fill();}}
+function drawOx(i,q,t){
+  const g=geo(),P=opts(g),S=oState(i,q,g,P),ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),mat=css('--matrix'),ims=css('--ims');
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=mat;cx.fillRect(0,0,W,H);
+  const n=oCount(i,q);cx.fillStyle=ims;cx.fillRect(0,g.y1,W,H-g.y1);cx.fillStyle=`rgba(30,167,201,${0.06+cl((n-26)/14)*0.16})`;cx.fillRect(0,g.y1,W,H-g.y1);
+  if(i===9){cx.strokeStyle=`rgba(30,167,201,${0.55+0.4*Math.sin(t*4)})`;cx.lineWidth=5;cx.strokeRect(3,g.y1+3,W-6,H-g.y1-6);}
+  membrane(g.y0,g.y1,css('--head'),css('--tail'));
+  [[0.2,0.3],[0.36,0.12],[0.52,0.36],[0.72,0.16]].forEach(([u,v],k)=>hion(cx,u*W+Math.sin(t*0.5+k)*3,26+v*(g.y0-g.m*2.4-26)+Math.cos(t*0.6+k)*3,0.9));
+  const skip=new Set(S.out?OUT4:[]),base=LST[i];for(let k=0;k<base;k++){if(skip.has(k))continue;const sl=oslots[k];hion(cx,sl.u*W+Math.sin(t*0.6+sl.a)*3,imsY(g,sl.v)+Math.cos(t*0.5+sl.a)*2);}
+  // proteins
+  const pg=(X)=>S.pump===X?0.35+0.25*Math.sin(t*6):0;
+  [[P.c1,'#8cc47a','#4f8a3f',1.3,'c1'],[P.c3,'#a58bd6','#6a4fa8',3.7,'c3'],[P.c4,'#86aee6','#4a76b8',2.1,'c4']].forEach(([X,f,s,sd,id])=>{const gl=pg(id);if(gl>0){cx.fillStyle=`rgba(255,214,70,${gl})`;cx.beginPath();cx.ellipse(X.x,X.y,X.rx*1.3,X.ry*1.35,0,0,7);cx.fill();}blob(cx,X.x,X.y,X.rx,X.ry,sd,f,s,s);});
+  blob(cx,P.c2.x,P.c2.y,P.c2.rx,P.c2.ry,5.5,'#f2a65e','#b8692a','#b8692a');
+  blob(cx,S.q[0],S.q[1],P.qr*1.25,P.qr*.8,4.4,'#e7b3e0','#a8649e');
+  blob(cx,S.cc[0],S.cc[1],P.ccr,P.ccr*.9,5.1,'#e6e9ee','#9aa3ae');
+  const ax=P.ax,aw=P.aw,hy=P.hy,hr=P.hr;
+  cx.fillStyle='#5f63c4';cx.beginPath();cx.roundRect(ax-aw/2,g.y0-6,aw,g.m+12,9);cx.fill();
+  cx.save();cx.beginPath();cx.roundRect(ax-aw/2,g.y0-6,aw,g.m+12,9);cx.clip();cx.fillStyle='rgba(255,255,255,.25)';const sp=aw/4,off=((S.rot/(Math.PI*2))*aw*1.5)%sp;for(let x=ax-aw/2-sp+off;x<ax+aw/2;x+=sp)cx.fillRect(x,g.y0-6,sp*0.42,g.m+12);cx.restore();
+  cx.fillStyle='#5f63c4';cx.fillRect(ax-5,hy,10,g.y0-hy);blob(cx,ax,hy,hr*1.15,hr,8.8,'#7a7ed6','#4a4ea8','#4a4ea8');
+  cx.strokeStyle='#2c2f7a';cx.lineWidth=4;cx.beginPath();cx.moveTo(ax,hy);cx.lineTo(ax+Math.cos(S.rot*2)*hr*.5,hy+Math.sin(S.rot*2)*hr*.5);cx.stroke();
+  const A=S.adp;if(A.a>0){const [px,py]=A.p;tok(cx,'ADP',px-14,py,1-A.mo);pi(cx,mix(px+26,px+6,A.mo),py,1-A.mo);tok(cx,'ATP',px,py,A.mo,0.8+0.2*A.mo);}
+  // labels
+  const lc=(s,X,dy,col,sz)=>label(cx,s,X.x,X.y+dy,'center',col,null,sz);
+  const ims2=css('--ims'),lb=(t2,X,col)=>label(cx,t2,X.x,X.y+X.ry+16,'center',col,ims2,13,800);lb('Complex I',P.c1,'#1f4a17');label(cx,'II',P.c2.x,P.c2.y+5,'center','#6a3510',null,14,800);lb('Complex III',P.c3,'#2e1a66');lb('Complex IV',P.c4,'#173a6a');
+  label(cx,'ATP synthase',ax,g.y1+24,'center',ink,null,14);
+  label(cx,'Mitochondrial matrix',P.c3.x,22,'center',ink,mat,16,700,true);label(cx,'Intermembrane space',12,H-14,'left',ink,null,16,700,true);
+  if(W>760)label(cx,'Inner membrane',W-12,g.mid+5,'right',soft,css('--tail'),12);
+  // carriers' tags
+  const N=S.nadh;tok(cx,'NADH',N.p[0],N.p[1],1-N.mo);tok(cx,'NAD⁺',N.p[0],N.p[1],N.mo*(i>1?0.85:1));
+  const F=S.fad;if(i>=8||i===0){tok(cx,'FADH₂',F.p[0],F.p[1],1-F.mo);tok(cx,'FAD',F.p[0],F.p[1],F.mo*.85);}else tok(cx,'FADH₂',F.p[0],F.p[1],.55);
+  const O=S.o2;if(O.a>0){const [px,py]=O.p;if(O.mo<1){cx.globalAlpha=1-O.mo;cx.fillStyle='#e03131';cx.beginPath();cx.arc(px-7,py,8,0,7);cx.arc(px+7,py,8,0,7);cx.fill();cx.globalAlpha=1;label(cx,i===7&&q>.3?'½ O₂':'O₂',px,py+26,'center',ink,mat,13);}
+    if(O.mo>0){cx.globalAlpha=O.mo;cx.fillStyle='#e03131';cx.beginPath();cx.arc(px,py,8,0,7);cx.fill();cx.fillStyle='#fff';cx.strokeStyle='#8a94a6';cx.lineWidth=1;[[-9,7],[9,7]].forEach(([a,b])=>{cx.beginPath();cx.arc(px+a,py+b,5,0,7);cx.fill();cx.stroke();});cx.globalAlpha=1;label(cx,'H₂O',px,py+28,'center',ink,mat,13);}}
+  spotlight(S.spots);
+  // orange path
+  const tr=getTraceO(),cur=i>=8?7.99:i+q;
+  if(i>=1){cx.save();cx.strokeStyle=i>=8&&i<11?'rgba(240,138,36,.45)':'rgba(240,138,36,.85)';cx.lineWidth=3.5;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();let st=false;
+    for(const z of tr){if(z.i+z.q>cur)break;st?cx.lineTo(z.x,z.y):cx.moveTo(z.x,z.y);st=true;}cx.stroke();cx.restore();}
+  if(i===11){ORECAP.forEach((r,k)=>{const z=tr.find(p2=>p2.i===r[0]&&p2.q>=r[1])||tr[tr.length-1],f=seg(q,k*0.06,k*0.06+0.12);if(f<=0)return;cx.globalAlpha=f;
+      cx.fillStyle='#1d2a44';cx.beginPath();cx.arc(z.x,z.y,11,0,7);cx.fill();cx.fillStyle='#fff';cx.font='700 12px "Atkinson Hyperlegible",sans-serif';cx.textAlign='center';cx.fillText(k+1,z.x,z.y+4);cx.globalAlpha=1;});
+    const a=seg(q,.55,.75);if(a>0){tok(cx,'ATP',P.ax,34,a);label(cx,'≈ 28 ATP here + 4 from tab 1 = ≈ 32',P.ax-46,39,'right',ink,mat,14);}}
+  // other electrons on the same path
+  if(i<=7||i===11){const tr0=tr,N0=tr0.length;let lo=0,hi=N0;while(lo<hi){const md=(lo+hi)>>1;if(tr0[md].i+tr0[md].q<=i+q)lo=md+1;else hi=md;}const curI0=i>=8?N0-1:lo;let lbl=0;
+    for(let k=0;k<5;k++){const ix=((curI0-(k+1)*Math.floor(N0/6))%N0+N0)%N0,z=tr0[ix];if(!z)continue;if(S.e&&Math.hypot(z.x-S.e.x,z.y-S.e.y)<34)continue;if(S.e2&&Math.hypot(z.x-S.e2.x,z.y-S.e2.y)<34)continue;
+      const fade=Math.min(1,ix/20,(N0-ix)/20);electron(cx,z.x,z.y,z.E,false,0.6*fade,true);if((i===0||i===11)&&!lbl&&fade>0.9&&(z.y<g.y0-30||z.y>g.y1+30)){lbl=1;label(cx,'other electrons',z.x,z.y-17,'center',soft,bg,12);}}}
+  S.h.forEach(([p,a,lb])=>{if(a>0){cx.globalAlpha=a*0.9;cx.strokeStyle='#ffffff';cx.lineWidth=3;cx.beginPath();cx.arc(p[0],p[1],10,0,7);cx.stroke();cx.strokeStyle='#1ea7c9';cx.lineWidth=1.5;cx.beginPath();cx.arc(p[0],p[1],12.5,0,7);cx.stroke();cx.globalAlpha=1;}hion(cx,p[0],p[1],a,lb);});
+  if(i===9){const a=seg(q,.1,.35),bx2=W*0.42;cx.globalAlpha=a;
+    const box=(txt,sub,y,b,f)=>{cx.font='800 17px Archivo,sans-serif';const w1=cx.measureText(txt).width;cx.font='14px "Atkinson Hyperlegible",sans-serif';const w2=cx.measureText(sub).width,w=Math.max(w1,w2)+24;
+      cx.fillStyle=b;cx.beginPath();cx.roundRect(bx2-w/2,y-20,w,44,10);cx.fill();cx.fillStyle=f;cx.textAlign='center';cx.font='800 17px Archivo,sans-serif';cx.fillText(txt,bx2,y);cx.font='14px "Atkinson Hyperlegible",sans-serif';cx.fillText(sub,bx2,y+17);};
+    box('LOW H⁺ concentration','matrix: few H⁺',Math.max(30,g.y0*0.45),'rgba(255,255,255,.92)','#1d2a44');
+    box('HIGH H⁺ concentration','intermembrane space: lots of H⁺',g.y1+(H-g.y1)*0.5,'rgba(16,110,140,.92)','#fff');
+    const f=seg(q,.45,.8);cx.globalAlpha=f;cx.strokeStyle='#1ea7c9';cx.fillStyle='#1ea7c9';cx.lineWidth=6;cx.lineCap='round';
+    const yS=g.y1+(H-g.y1)*0.5,x0=bx2+150;cx.beginPath();cx.moveTo(x0,yS);cx.quadraticCurveTo(ax-10,yS,ax-6,g.y1+16);cx.stroke();cx.beginPath();cx.moveTo(ax-6,g.y1+4);cx.lineTo(ax-18,g.y1+22);cx.lineTo(ax+6,g.y1+22);cx.fill();
+    label(cx,'H⁺ want to flow back in',(x0+ax)/2,yS+26,'center','#0b5f78',null,14);cx.globalAlpha=1;}
+  if(S.ef){electron(cx,S.ef.x,S.ef.y,S.ef.E,false,1);label(cx,'FADH₂’s e⁻',S.ef.x+16,S.ef.y+5,'left',ink,bg,13);}
+  if(i===8&&q>.42&&q<.95)banner(cx,'Complex II pumps no H⁺',P.c2.x,g.y1+P.m*1.3,'rgba(184,105,42,.92)','#fff',13);
+  if(S.e2&&S.e2.a>0)electron(cx,S.e2.x,S.e2.y,S.e2.E,false,S.e2.a,true);
+  if(S.e&&(i<7||q<.74)){electron(cx,S.e.x,S.e.y,S.e.E,true);label(cx,'our e⁻',S.e.x+16,S.e.y+5,'left',ink,bg,13);}
+  if(i===7&&q>.25&&q<.9){const parts=[['½ O₂',0],[' + e⁻',.4],[' + e⁻',.6],[' + 2 H⁺',.72],['  →  H₂O',.82]],ea=q<.84?1:1-(q-.84)*16;cx.font='700 17px "Atkinson Hyperlegible",sans-serif';const tw=parts.reduce((a,p2)=>a+cx.measureText(p2[0]).width,0);let ex0=cl(P.o2Dock[0]-tw/2,8,W-tw-8);const ey=g.y1+(H-g.y1)*0.6;
+    cx.globalAlpha=Math.max(0,ea)*0.95;cx.fillStyle=bg;cx.beginPath();cx.roundRect(ex0-10,ey-21,tw+20,32,10);cx.fill();
+    parts.forEach(([txt,thr])=>{cx.globalAlpha=Math.max(0,ea)*(q>=thr?1:0.28);cx.fillStyle=txt.includes('H₂O')?'#1a6fae':txt.includes('e⁻')?'#d9700f':txt.includes('H⁺')?'#1a8fae':ink;cx.textAlign='left';cx.fillText(txt,ex0,ey);ex0+=cx.measureText(txt).width;});cx.globalAlpha=1;}
+  if(i===3)label(cx,'carrier',S.q[0],S.q[1]-P.qr-8,'center',ink,css('--tail'),13);if(i===5)label(cx,'carrier',S.cc[0],S.cc[1]+P.ccr+16,'center',ink,ims,13);
+  if(i===10)label(cx,'H⁺ flow →',ax-aw/2-10,g.mid+5,'right',ink,css('--tail'),13);
+}
+let trace=null;
+const ORECAP=[[1,.2],[1,.6],[3,.6],[4,.2],[5,.6],[5,.92],[7,.4]];
+function getTraceO(){if(trace&&trace.W===W&&trace.H===H)return trace.pts;const g=geo(),P=opts(g),out=[];
+  for(let i=1;i<=7;i++)for(let k=0;k<=60;k++){const q=k/60;if(i===7&&q>.42)break;const S=oState(i,q,g,P);if(S.e)out.push({i,q,x:S.e.x,y:S.e.y,E:S.e.E});}
+  trace={W,H,pts:out};return out;}
+function drawEnO(i,q){
+  const w=EW,h=EH;if(!w)return;const ink=css('--ink'),soft=css('--soft'),line=css('--line'),pan=css('--panel');
+  ex.setTransform(dpr,0,0,dpr,0,0);ex.clearRect(0,0,w,h);
+  const top=h>=110?26:12,bot=h>=110?22:18,Y=E=>top+(10.5-E)/10.5*(h-top-bot),tr=getTraceO(),tall=h>=110;
+  ex.strokeStyle=soft;ex.lineWidth=1.5;ex.beginPath();ex.moveTo(34,10);ex.lineTo(34,h-bot+4);ex.lineTo(w-10,h-bot+4);ex.stroke();
+  ex.save();ex.translate(18,(top+h-bot)/2);ex.rotate(-Math.PI/2);label(ex,'Energy',0,4,'center',ink,null,13);ex.restore();
+  if(tall)label(ex,'Our electron’s energy: downhill all the way',44,18,'left',ink,null,14);
+  const cur=i>=8?99:i+q;
+  for(let k=1;k<tr.length;k++){const a=tr[k-1],b=tr[k],dn=b.i+b.q<=cur;ex.strokeStyle=dn?'#e0566a':line;ex.lineWidth=dn?4:2.5;ex.lineCap='round';ex.beginPath();ex.moveTo(a.x,Y(a.E));ex.lineTo(b.x,Y(b.E));ex.stroke();}
+  [[1,.1,'NADH'],[2,.5,'Complex I'],[4,.5,'Complex III'],[6,.5,'Complex IV'],[7,.4,'O₂']].forEach(([si,sq,s])=>{if(!tall&&s.startsWith('Complex'))return;const z=tr.find(p=>p.i===si&&p.q>=sq)||tr[tr.length-1];label(ex,s,z.x+(s==='O₂'?14:0),z.E<3?Y(z.E)-8:Y(z.E)-8,s==='O₂'?'left':'center',ink,pan,12);});
+  if(i>=8){const g=geo(),P=opts(g),x=P.c2.x;ex.setLineDash([4,4]);ex.strokeStyle='#b8692a';ex.lineWidth=2;ex.beginPath();ex.moveTo(x,Y(EO.fad));ex.lineTo(P.qDock3[0],Y(EO.q));ex.stroke();ex.setLineDash([]);
+    ex.fillStyle='#b8692a';ex.beginPath();ex.arc(x,Y(EO.fad),5,0,7);ex.fill();label(ex,'FADH₂ enters lower',x+8,Y(EO.fad)+16,'left','#8a4a18',pan,12);}
+  if(w>620&&tall){const s=tr.find(z=>z.i===2&&z.q>=.5);if(s)label(ex,'energy lost → pumps H⁺',s.x+30,Y(s.E)-14,'left','#b0285a',pan,12);}
+  if(i<=7){const g=geo(),P=opts(g),S=oState(i,q,g,P);if(S.e&&(i<7||q<.74))electron(ex,S.e.x,Y(S.e.E),S.e.E*0.6,true,1,true);}
+  if(i===8){const g=geo(),P=opts(g),S=oState(i,q,g,P);if(S.ef)electron(ex,S.ef.x,Y(S.ef.E),3,false,1,true);}
+}
+
+/* close-up of the electron transport chain with no O₂: the electrons jam, and NADH can't donate */
+function etcPanel(step,q,t){const ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),x0=W*.4,x1=W-8,y0=8,y1=Math.min(H*.6+18,H-64),pw=x1-x0,ph=y1-y0,a=step===3?1:seg(q,0,.08);
+  cx.save();cx.globalAlpha=a;cx.fillStyle=bg;cx.strokeStyle='#4b8f9e';cx.lineWidth=2.5;cx.beginPath();cx.roundRect(x0,y0,pw,ph,12);cx.fill();cx.stroke();cx.save();cx.clip();
+  const my=y0+ph*.5,mh=Math.max(18,ph*.11),X=f=>x0+pw*f;
+  cx.fillStyle=css('--matrix');cx.fillRect(x0,y0,pw,my-mh/2-y0);cx.fillStyle=css('--ims');cx.fillRect(x0,my+mh/2,pw,y1-my-mh/2);
+  cx.fillStyle=css('--tail');cx.fillRect(x0,my-mh/2,pw,mh);cx.fillStyle=css('--head');const r=Math.max(3,mh*.12);for(let x=x0+r;x<x1;x+=r*2.2){cx.beginPath();cx.arc(x,my-mh/2+r,r,0,7);cx.fill();cx.beginPath();cx.arc(x,my+mh/2-r,r,0,7);cx.fill();}
+  for(let j=0;j<9;j++)hion(cx,X(.06+j*.105)+Math.sin(t*.6+j)*2,my+mh/2+(y1-my-mh/2)*(.35+.4*((j*37)%10)/10),.75);
+  label(cx,'Close-up: inside the mitochondrion',x0+10,y0+18,'left',soft,null,12);label(cx,step===1?'O₂ available ✓':'No O₂ ✗',x0+10,y0+36,'left',step===1?'#1f8a4c':'#c92a2a',null,13,800);label(cx,'matrix',x1-10,y0+18,'right',soft,null,12,700,true);label(cx,'intermembrane space',x1-10,y1-8,'right',soft,null,12,700,true);
+  const C1={x:X(.15),rx:pw*.075,ry:mh*1.55},C3={x:X(.47),rx:pw*.07,ry:mh*1.6},C4={x:X(.76),rx:pw*.068,ry:mh*1.5},Q=[X(.31),my],CC=[X(.62),my+mh*1.35],O2=[X(.91),my-mh*2.2];
+  const P=[[C1.x,my],Q,[C3.x,my],CC,[C4.x,my]],entry=[C1.x-pw*.02,my-mh*2.1];
+  cx.setLineDash([5,5]);cx.strokeStyle='rgba(240,138,36,.5)';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(P[0][0],P[0][1]);P.forEach(p=>cx.lineTo(p[0],p[1]));cx.lineTo(O2[0],O2[1]);cx.stroke();cx.setLineDash([]);
+  // arrival time of electron k (k=0 reaches Complex IV first; k=4 stops in Complex I)
+  const arr=k=>step===3?0:.06+k*.15+.12,full=k=>step===3||q>=arr(k);
+  const flow=step===1;
+  const ring=(x,y,rx,ry,k)=>{if(flow||!full(k))return;cx.strokeStyle='#c92a2a';cx.lineWidth=3;cx.beginPath();cx.ellipse(x,y,rx*1.12,ry*1.1,0,0,7);cx.stroke();label(cx,'full',x,y-ry-6,'center','#a32020',bg,12,800);};
+  blob(cx,C1.x,my,C1.rx,C1.ry,1.3,'#8cc47a','#4f8a3f');blob(cx,C3.x,my,C3.rx,C3.ry,3.7,'#a58bd6','#6a4fa8');blob(cx,C4.x,my,C4.rx,C4.ry,2.1,'#86aee6','#4a76b8');
+  blob(cx,Q[0],Q[1],pw*.03,mh*.42,4.4,'#e7b3e0','#a8649e');blob(cx,CC[0],CC[1],pw*.03,mh*.5,5.1,'#e6e9ee','#9aa3ae');
+  label(cx,'I',C1.x,my+5,'center','#1f4a17',null,15,800);label(cx,'III',C3.x,my+5,'center','#2e1a66',null,15,800);label(cx,'IV',C4.x,my+5,'center','#173a6a',null,15,800);
+  ring(C4.x,my,C4.rx,C4.ry,0);ring(CC[0],CC[1],pw*.03,mh*.5,1);ring(C3.x,my,C3.rx,C3.ry,2);ring(Q[0],Q[1],pw*.03,mh*.42,3);ring(C1.x,my,C1.rx,C1.ry,4);
+  if(flow){cx.restore();etcFlow(q,t,{x0,x1,y0,y1,pw,ph,my,mh,C1,C3,C4,Q,CC,O2,P,entry});cx.restore();return;}
+  // the empty spot where O₂ would be
+  cx.setLineDash([4,4]);cx.strokeStyle='#c92a2a';cx.lineWidth=2;cx.beginPath();cx.arc(O2[0],O2[1],19,0,7);cx.stroke();cx.setLineDash([]);label(cx,'no O₂',O2[0],O2[1]+4,'center','#a32020',null,11,800);
+  label(cx,'nowhere to go',x1-8,O2[1]-26,'right','#a32020',bg,12);
+  // electrons
+  for(let k=0;k<5;k++){const stop=4-k,pts=[entry,...P.slice(0,stop+1)],st=step===3?-1:.06+k*.15,f=step===3?1:seg(q,st,st+.12);if(step===2&&q<st)continue;
+    const n=pts.length-1,sg=f*n,ix=Math.min(n-1,Math.floor(sg)),p=f>=1?pts[n]:L2(pts[ix],pts[ix+1],ease(sg-ix)),stuck=f>=1,jx=stuck?Math.sin(t*18+k)*1.6:0;
+    electron(cx,p[0]+jx,p[1]-(stop===3?0:0),stuck?2.5:5,k===0,1,true);
+    if(k===0&&stuck&&step===2&&q<.5){cx.strokeStyle='#c92a2a';cx.lineWidth=2;cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(p[0]+12,p[1]-8);cx.lineTo(O2[0]-16,O2[1]+6);cx.stroke();cx.setLineDash([]);}}
+  cx.restore();
+  if(step===2){if(q<.2)label(cx,'e⁻ from NADH',entry[0]+14,entry[1]-4,'left',ink,bg,12);
+    if(q>.82)banner(cx,'No flow → no H⁺ pumped → no ATP',x0+pw/2,y1+24,'rgba(201,42,42,.95)','#fff',13);}
+  if(step===3){const home=[x0+pw*.36,y0+ph*.13],dock=[C1.x+pw*.02,my-mh*2.3],np=L2(home,dock,seg(q,.04,.3));
+    tok(cx,'NADH',np[0],np[1],1,.85);const tgt=[C1.x+C1.rx*.2,my-C1.ry*.75],e0=[np[0]+30,np[1]-10],f=seg(q,.36,.48)-seg(q,.5,.6),ep=L2(e0,tgt,f*.85);
+    if(q>.32)electron(cx,ep[0],ep[1],8,false,1,true);
+    if(q>.47&&q<.8){cx.strokeStyle='#c92a2a';cx.lineWidth=5;cx.lineCap='round';const c0=[C1.x+C1.rx*.9,my-C1.ry*.9],s=10;cx.beginPath();cx.moveTo(c0[0]-s,c0[1]-s);cx.lineTo(c0[0]+s,c0[1]+s);cx.moveTo(c0[0]+s,c0[1]-s);cx.lineTo(c0[0]-s,c0[1]+s);cx.stroke();
+      label(cx,'Complex I is full!',c0[0]+16,c0[1]+5,'left','#a32020',bg,13,800);}
+    if(q>.66)banner(cx,'NADH stays NADH: no NAD⁺ made',x0+pw/2,y1+24,'rgba(201,42,42,.95)','#fff',13);}
+  cx.restore();}
+
+/* the same close-up with O₂ present: electrons keep flowing, H⁺ are pumped, NADH keeps unloading */
+function etcFlow(q,t,g){const {x0,x1,y0,y1,pw,my,mh,C1,C3,C4,O2,P,entry}=g,ink=css('--ink'),bg=css('--bg');
+  cx.fillStyle='#e03131';cx.beginPath();cx.arc(O2[0]-7,O2[1],8,0,7);cx.arc(O2[0]+7,O2[1],8,0,7);cx.fill();label(cx,'O₂',O2[0],O2[1]-14,'center',ink,bg,13,800);
+  label(cx,'→ H₂O',O2[0]+(x1-O2[0]>60?20:-20),O2[1]+26,x1-O2[0]>60?'left':'center','#1a6fae',bg,13,800);
+  [C1,C3,C4].forEach((C,j)=>{for(let n=0;n<2;n++){const ph=((q*2.4)+j*.33+n*.5)%1,y=mix(my-mh*2.2,my+mh*2.3,ph);hion(cx,C.x+(n?8:-8),y,ph<.1?ph*10:ph>.9?(1-ph)*10:1);}});
+  const pts=[entry,...P,O2],L=[];let tot=0;for(let k=1;k<pts.length;k++){const d=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);L.push(d);tot+=d;}
+  for(let k=0;k<6;k++){let d=((q*1.6+k/6)%1)*tot,j=0;while(j<L.length-1&&d>L[j]){d-=L[j];j++;}const f=cl(d/L[j]),p=L2(pts[j],pts[j+1],f),u=(j+f)/L.length;
+    electron(cx,p[0],p[1],mix(6,1,u),false,u>.94?(1-u)*16:1,true);}
+  const dock=[entry[0]+18,entry[1]-12],from=[x0-30,y0+30],to=[x0+pw*.36,y0+24];
+  for(let n=0;n<2;n++){const ph=(q*1.4+n*.5)%1,p=ph<.35?L2(from,dock,seg(ph,0,.35)):ph<.6?dock:L2(dock,to,seg(ph,.6,1)),a=Math.min(1,ph*8,(1-ph)*6);tok(cx,ph<.5?'NADH':'NAD⁺',p[0],p[1],a,.8);}
+  banner(cx,'Electrons keep flowing → H⁺ pumped → ≈ 32 ATP',x0+pw/2,y1+24,'rgba(31,138,76,.95)','#fff',13);}
+
+/* =====================================================================
+   SCENE 3: ANAEROBIC: FERMENTATION
+   ===================================================================== */
+function fgeo(){const k=cl(Math.min(W/880,H/400),0.7,1.15);return{k,box:{x:W*.03,y:H*.06,w:W*.34,h:H*.25},pool:[W*.14,H*.70],pr:Math.min(H*.16,W*.1),fork:[W*.52,H*.19],
+  mito:{x0:W*.72,y0:H*.07,x1:W-10,y1:H*.60},ferm:[W*.50,H*.70],wait:[W*.31,H*.45]};}
+const fMap=i=>i>3?i-1:i===3?2:i;
+const fPool=(i,q)=>fPool0(fMap(i),q),fPile=(i,q)=>fPile0(fMap(i),q);
+const fPool0=(i,q)=>i===0?6-2*seg(q,.2,.45):i===1?4+2*seg(q,.75,.95):i===2?4:i===3?4-2*seg(q,.05,.3)-2*seg(q,.35,.6):i===4?seg(q,.85,.95):i===5?1+seg(q,.7,.85):i===6?2+seg(q,.8,.95):i===7?3-2*seg(q,.05,.15)+2*seg(q,.38,.48)-2*seg(q,.55,.65)+2*seg(q,.88,.98):3;
+const fPile0=(i,q)=>i===0?2*seg(q,.6,.8):i===1?2-2*seg(q,.15,.5):i===2?2:i===3?2+2*seg(q,.15,.3)+2*seg(q,.45,.6):i===4?6-seg(q,.15,.3):i===5?5-seg(q,.1,.25):i===6?4-seg(q,.3,.45):3;
+const FCL=[
+ {ph:'Glycolysis',t:'Glycolysis happens either way',dur:8,c:'Glycolysis runs in the cytosol whether or not O₂ is around. It turns glucose into 2 pyruvate and makes 2 ATP (net) and 2 NADH. To do that, it uses 2 NAD⁺ from the cell’s supply. What happens next depends on O₂.',link:'Glycolysis inputs: glucose, 2 NAD⁺, 2 ATP (to invest) and ADP + Pᵢ.',o2:'?',atp:'2 per glucose so far'},
+ {ph:'Oxygen available',t:'O₂ available: into the mitochondrion',dur:8,c:'With O₂, pyruvate moves into the mitochondrion for pyruvate oxidation, the Krebs cycle and oxidative phosphorylation. In the close-up, NADH unloads its electrons, they flow down the chain to O₂ (making H₂O), and the empty NAD⁺ goes back to the supply.',link:'This is aerobic respiration: about 32 ATP per glucose.',o2:'yes',atp:'about 32 per glucose'},
+ {ph:'Oxygen unavailable',t:'No O₂: electrons back up',dur:11,c:'With no O₂ at the end of the chain, electrons have nowhere to go. The first gets stuck in Complex IV, and each one after it stops behind it, back to Complex I, like a traffic jam. No moving electrons means no H⁺ pumped and no ATP made.',link:'Remember: O₂ is the final electron acceptor. It pulls electrons off the end of the chain. No O₂, no flow.',o2:'no',atp:'no ATP from the mitochondrion'},
+ {ph:'Oxygen unavailable',t:'NADH can’t donate its electrons',dur:9,c:'NADH arrives at Complex I to drop off its electrons, but Complex I is already full. NADH has to keep them, so it stays NADH and no NAD⁺ is made. Pyruvate oxidation and the Krebs cycle need NAD⁺ too, so they stop as well.',link:'NADH can only become NAD⁺ again if something takes its electrons.',o2:'no',atp:'2 per glucose (glycolysis only)'},
+ {ph:'Oxygen unavailable',t:'The NAD⁺ supply runs out',dur:8,c:'Glycolysis keeps using 2 NAD⁺ for every glucose, but none come back. NADH piles up, the NAD⁺ supply runs out, and glycolysis stops. No glycolysis means no ATP at all.',link:'Glycolysis can’t run without NAD⁺ to accept electrons in the payoff phase.',o2:'no',atp:'0 once NAD⁺ runs out'},
+ {ph:'Fermentation',t:'Fermentation recycles NAD⁺',dur:8,c:'Fermentation is the fix, and it happens in the cytosol. NADH hands its electrons to pyruvate (or, in yeast, to a molecule made from pyruvate), which turns NADH back into NAD⁺. The NAD⁺ goes back to the supply so glycolysis can keep going.',link:'OIL RIG: NADH is oxidized back to NAD⁺, and the molecule that takes its electrons is reduced.',o2:'no',atp:'2 per glucose again'},
+ {ph:'Fermentation · Animals',t:'Animals: lactic acid fermentation',dur:8,c:'In animal cells, like muscle cells during a sprint, pyruvate (3 C) takes the electrons from NADH and becomes lactate (3 C), also called lactic acid. No carbon is removed, so no CO₂ is made.',link:'Some bacteria do this too. It is how yogurt is made.',o2:'no',atp:'2 per glucose'},
+ {ph:'Fermentation · Plants & yeast',t:'Plants & yeast: alcoholic fermentation',dur:9,c:'In plant cells and yeast, pyruvate (3 C) first loses a carbon as CO₂. The 2-carbon molecule left (acetaldehyde) takes the electrons from NADH and becomes ethanol (2 C).',link:'The CO₂ from yeast makes bread rise. Plant roots in flooded soil switch to this too.',o2:'no',atp:'2 per glucose'},
+ {ph:'Fermentation',t:'The NAD⁺ loop',dur:10,c:'The loop is closed: NAD⁺ → glycolysis → NADH → fermentation → NAD⁺. Glycolysis keeps running and making 2 ATP per glucose, even with no O₂.',link:'Fermentation itself makes no ATP. Its only job is to give NAD⁺ back to glycolysis.',o2:'no',atp:'2 per glucose'},
+ {ph:'Recap',t:'Aerobic vs. anaerobic',dur:7,c:'With O₂: about 32 ATP per glucose, and the products are CO₂ and H₂O. Without O₂: only the 2 ATP from glycolysis, and the products are lactate (animals) or ethanol + CO₂ (plants and yeast).',link:'That 16× difference is why cells switch back to aerobic respiration as soon as O₂ returns.',o2:'both',atp:'32 vs. 2'}
+];
+function drawFerm(i,q,t){
+  const step=i;i=fMap(i);
+  const G=fgeo(),k=G.k,ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),cyto=css('--cyto'),B=G.box,M=G.mito;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=cyto;cx.fillRect(0,0,W,H);
+  const mg={x0:M.x0,y0:M.y0,x1:M.x1,y1:M.y1,mw:M.x1-M.x0,mh:M.y1-M.y0,cr:[[.32,1],[.5,0],[.68,1]],cd:.26};mitoBG(mg);
+  label(cx,'mitochondrion',(M.x0+M.x1)/2,M.y1+18,'center',soft,null,13);label(cx,'Cytosol',12,H-14,'left',ink,null,16,700,true);
+  const noO2=i>=2&&i<=7;
+  if(noO2){const a=i===2?seg(q,.2,.4):1;cx.globalAlpha=.55*a;cx.fillStyle=bg;cx.beginPath();cx.roundRect(M.x0-2,M.y0-2,mg.mw+4,mg.mh+4,Math.min(mg.mh/2,Math.max(40,mg.mh*0.32))+2);cx.fill();cx.globalAlpha=a;cx.strokeStyle='#c92a2a';cx.lineWidth=7;cx.lineCap='round';const c0=[(M.x0+M.x1)/2,(M.y0+M.y1)/2],r=Math.min(mg.mw,mg.mh)*.25;
+    cx.beginPath();cx.moveTo(c0[0]-r,c0[1]-r);cx.lineTo(c0[0]+r,c0[1]+r);cx.moveTo(c0[0]+r,c0[1]-r);cx.lineTo(c0[0]-r,c0[1]+r);cx.stroke();cx.globalAlpha=1;}
+  const sign=FCL[step].o2,sx=(M.x0+M.x1)/2,sy=M.y1+48;
+  if(step>=1&&step<=3);else if(sign==='?')banner(cx,'Is O₂ available?',sx,sy,'rgba(18,32,58,.9)','#fff',14);else if(sign==='yes')banner(cx,'O₂ available ✓',sx,sy,'rgba(31,138,76,.95)','#fff',14);else if(sign==='no')banner(cx,'No O₂ ✗',sx,sy,'rgba(201,42,42,.95)','#fff',14);
+  // glycolysis box
+  const stopped=i===3&&q>.66;cx.fillStyle=css('--panel');cx.strokeStyle=stopped?'#c92a2a':'#13b394';cx.lineWidth=stopped?4:2.5;cx.beginPath();cx.roundRect(B.x,B.y,B.w,B.h,12);cx.fill();cx.stroke();
+  label(cx,'Glycolysis',B.x+12,B.y+22,'left',ink,null,15,800);
+  {const kk=k*.75,yy=B.y+B.h*.52,g0=[B.x+B.w*.22,yy],a0=B.x+B.w*.38,a1=B.x+B.w*.52,p0=[B.x+B.w*.68,yy],al=stopped?.4:1;mol(cx,chain(6,g0,kk),[],0,al,kk);arrowLine(cx,[a0,yy],[a1,yy],stopped?'#c92a2a':'#13b394',2.5);
+    mol(cx,chain(3,[p0[0],yy-9*kk],kk),[],0,al,kk);mol(cx,chain(3,[p0[0],yy+9*kk],kk),[],0,al,kk);if(!stopped){label(cx,'glucose (6 C)',g0[0],yy+20*kk+8,'center',soft,null,11.5);label(cx,'2 pyruvate (3 C)',p0[0],yy+20*kk+12,'center',soft,null,11.5);}
+    if(step!==8&&!stopped)label(cx,'uses 2 NAD⁺ · makes 2 NADH + 2 ATP',B.x+12,B.y+B.h-9,'left','#1f7a43',null,12);}
+  if(stopped)banner(cx,'STOPPED: no NAD⁺ left',B.x+B.w/2,B.y+B.h-14,'rgba(201,42,42,.95)','#fff',13);
+  // guide arrows
+  const gd=(a,b,col,lw,lab,lp)=>{arrowLine(cx,a,b,col,lw||2.5,null);if(lab)label(cx,lab,lp[0],lp[1],'center',col==='rgba(120,120,140,.4)'?soft:col,cyto,12.5);};
+  gd([B.x+B.w+4,B.y+B.h*.35],[G.fork[0]-34,G.fork[1]],'rgba(120,120,140,.4)',2.5);
+  const o2on=i===1||i===0||i===8,fon=i>=4;
+  gd([G.fork[0]+34,G.fork[1]],[M.x0-8,G.fork[1]],o2on?'#1f8a4c':'rgba(120,120,140,.3)',o2on?3.5:2,'O₂ available',[(G.fork[0]+M.x0)/2,G.fork[1]-12]);
+  gd([G.fork[0],G.fork[1]+22],[G.ferm[0],G.ferm[1]-34],fon?'#c92a2a':'rgba(120,120,140,.3)',fon?3.5:2,'No O₂ → fermentation',[G.fork[0]+(W>760?86:60),(G.fork[1]+G.ferm[1])/2]);
+  // red NAD⁺ loop (like the organizer)
+  const loopOn=i>=4,lc=loopOn?'#c92a2a':'rgba(201,42,42,.25)';
+  gd([G.ferm[0]-50,G.ferm[1]+6],[G.pool[0]+G.pr+8,G.pool[1]+6],lc,loopOn?3.5:2,'NAD⁺ recycled',[(G.ferm[0]+G.pool[0])/2+20,G.pool[1]+28]);
+  gd([G.pool[0],G.pool[1]-G.pr-6],[G.pool[0],B.y+B.h+6],lc,loopOn?3.5:2);{const ly=(G.pool[1]-G.pr+B.y+B.h)/2,lcol=loopOn?'#c92a2a':soft;label(cx,'back to',G.pool[0]-10,ly-3,'right',lcol,cyto,12.5);label(cx,'glycolysis',G.pool[0]-10,ly+13,'right',lcol,cyto,12.5);}
+  if(i===7){cx.strokeStyle=`rgba(201,42,42,${0.3+0.3*Math.sin(t*5)})`;cx.lineWidth=10;cx.beginPath();cx.moveTo(G.ferm[0]-50,G.ferm[1]+6);cx.lineTo(G.pool[0]+G.pr+8,G.pool[1]+6);cx.stroke();}
+  // NAD⁺ supply
+  const pool=fPool(i,q),np=Math.round(pool);cx.fillStyle=bg;cx.strokeStyle='#6d8fbf';cx.lineWidth=3;cx.beginPath();cx.arc(G.pool[0],G.pool[1],G.pr,0,7);cx.fill();cx.stroke();
+  label(cx,'NAD⁺ supply',G.pool[0],G.pool[1]+G.pr+18,'center',ink,cyto,13);
+  for(let j=0;j<np;j++){const col=j%2,row=Math.floor(j/2),p=[G.pool[0]+(col-.5)*G.pr*.9,G.pool[1]+(row-1)*G.pr*.55];tok(cx,'NAD⁺',p[0],p[1],1,.55*k+.1);}
+  if(np===0)label(cx,'empty!',G.pool[0],G.pool[1]+5,'center','#c92a2a',null,16,800);
+  // NADH pile
+  const pile=(step===2||step===3)?0:Math.round(fPile(i,q));for(let j=0;j<pile;j++){const p=[G.wait[0]+(j%3-1)*44*k,G.wait[1]+Math.floor(j/3)*26*k];tok(cx,'NADH',p[0],p[1],1,.55*k+.1);}
+  if(pile>2)label(cx,'NADH piling up',G.wait[0],G.wait[1]+Math.ceil(pile/3)*26*k+6,'center','#a37800',cyto,12);
+  const C=(n,p)=>chain(n,p,k),boxC=[B.x+B.w*.5,B.y+B.h*.66],boxOut=[B.x+B.w-10,B.y+B.h*.45],boxBot=[B.x+B.w*.75,B.y+B.h-6];
+  const pyrF=j=>[G.fork[0],G.fork[1]+(j?20:-20)*k];
+  const runGly=(a,b,showPyr)=>{const f1=seg(q,a,a+(b-a)*.4),f2=seg(q,a+(b-a)*.4,b);for(let j=0;j<2;j++){if(q>a&&f1<1){const p=L2([G.pool[0]+(j-.5)*20,G.pool[1]-G.pr*.3],[boxC[0]+(j-.5)*30,B.y+B.h-10],f1);tok(cx,'NAD⁺',p[0],p[1],1,.6*k+.1);}
+      if(f1>=1&&f2<1){const p=L2([boxBot[0]+(j-.5)*30,boxBot[1]],[G.wait[0]+(j-.5)*44*k,G.wait[1]],f2);tok(cx,'NADH',p[0],p[1],1,.6*k+.1);}}
+    if(showPyr&&f1>=1&&f2<1)for(let j=0;j<2;j++){const p=L2(boxOut,pyrF(j),f2);mol(cx,C(3,p),[],0,1,k);}};
+  const atpPop=(a,b)=>{const f=lin(q,a,b);if(f>0&&f<1){const p=[B.x+B.w-30,B.y+20-f*14];cx.globalAlpha=1-lin(q,b-.05,b);tok(cx,'ATP',p[0],p[1],1-lin(q,b-.05,b),.7*k);label(cx,'+2',p[0]-34*k,p[1]+5,'right','#1f7a43',null,15,800);cx.globalAlpha=1;}};
+  if(i===0){const gp=L2([B.x-40,B.y+B.h*.66],boxC,seg(q,0,.22));mol(cx,C(6,gp),[],0,1-lin(q,.22,.3),k);if(q<.3)label(cx,'glucose',gp[0],gp[1]+22*k,'center',ink,null,12);
+    runGly(.22,.8,true);if(q>=.8)for(let j=0;j<2;j++)mol(cx,C(3,pyrF(j)),[],0,1,k);atpPop(.7,.95);if(q>.82)label(cx,'2 pyruvate',G.fork[0],G.fork[1]-30*k,'center',ink,cyto,13);}
+  if(i===1){for(let j=0;j<2;j++){const p=L2(pyrF(j),[M.x0+mg.mw*.35,M.y0+mg.mh*(.35+j*.2)],seg(q,.05,.45));mol(cx,C(3,p),[],0,1-lin(q,.45,.55),k);}
+    for(let j=0;j<2;j++){const f=seg(q,.15,.5);if(q>.15&&f<1){const p=L2([G.wait[0]+(j-.5)*44*k,G.wait[1]],[M.x0+mg.mw*.25,M.y1-mg.mh*.25],f);tok(cx,'NADH',p[0],p[1],1,.6*k+.1);}
+      const g2=seg(q,.55,.95);if(q>.55&&g2<1){const p=arc([M.x0+mg.mw*.2,M.y1-mg.mh*.2],[G.pool[0]+(j-.5)*20,G.pool[1]-G.pr*.4],g2,-60);tok(cx,'NAD⁺',p[0],p[1],1,.6*k+.1);}}
+    if(false){const op=L2([M.x0+mg.mw*.7,M.y0-30],[M.x0+mg.mw*.6,M.y0+mg.mh*.55],seg(q,.3,.55));cx.globalAlpha=1-lin(q,.6,.7);cx.fillStyle='#e03131';cx.beginPath();cx.arc(op[0]-6,op[1],7,0,7);cx.arc(op[0]+6,op[1],7,0,7);cx.fill();cx.globalAlpha=1;if(q<.62)label(cx,'O₂',op[0]+16,op[1]+5,'left',ink,null,12);
+    if(q>.6){const a=seg(q,.6,.75);tok(cx,'ATP',(M.x0+M.x1)/2,M.y0+mg.mh*.5,a,.9);label(cx,'≈ 32',(M.x0+M.x1)/2,M.y0+mg.mh*.5+34,'center',ink,null,16,800);}}}
+  if(i>=2&&i<=3)for(let j=0;j<2;j++)mol(cx,C(3,pyrF(j)),[],0,1,k);
+  if(step>=1&&step<=3)etcPanel(step,q,t);
+  if(i===3){runGly(.05,.3,false);runGly(.35,.6,false);if(q>.7)banner(cx,'No NAD⁺ → no glycolysis → no ATP',W*.5,H*.93,'rgba(201,42,42,.95)','#fff',14);}
+  // fermentation site
+  const fsite=G.ferm,dock=[fsite[0],fsite[1]-42*k];
+  const reaction=(a0,eA,eB,outA,prodName,co2At,startName)=>{const pp=L2(pyrF(0),fsite,seg(q,a0,a0+.2));let n=3,lab=startName;
+      if(co2At){const cf=seg(q,co2At,co2At+.2);if(cf>0){n=2;lab='acetaldehyde (2 C)';const c3=chain(3,pp,k)[2],cp=L2(c3,[c3[0]+50*k,c3[1]-90*k],cf);co2(cx,cp[0],cp[1],k,1-lin(q,co2At+.3,co2At+.38));if(cf>.4&&q<co2At+.32)label(cx,'CO₂',cp[0]+16*k,cp[1]-6,'left',ink,cyto,12);}}
+      const glow=seg(q,eB,eB+.06);if(q>=eB+.04)lab=prodName;mol(cx,n===3?C(3,pp):chain(3,pp,k).slice(0,2),[],glow,1,k);if(q>a0+.05)label(cx,lab,pp[0],pp[1]+26*k,'center',ink,cyto,13);
+      const nf=seg(q,eA-.18,eA-.02),nh=L2([G.wait[0],G.wait[1]],dock,nf),mo=seg(q,eB,eB+.04);
+      if(q>eA-.18&&q<outA){tok(cx,'NADH',nh[0],nh[1],1-mo,.62*k+.1);tok(cx,'NAD⁺',nh[0],nh[1],mo,.62*k+.1);}
+      [[eA,eA+(eB-eA)/2],[eA+(eB-eA)/2,eB]].forEach(([a,b],e)=>{if(q>a&&q<b+.03){const ep=arc([dock[0]+(e?8:-8)*k,dock[1]+6],[pp[0]+(e?6:-6)*k,pp[1]],seg(q,a,b),-14);electron(cx,ep[0],ep[1],4,e===0,1,true);}});
+      const rf=seg(q,outA,outA+.25);if(q>outA&&rf<1){const p=arc(dock,[G.pool[0]+G.pr*.4,G.pool[1]],rf,40);tok(cx,'NAD⁺',p[0],p[1],1,.62*k+.1);}};
+  if(i===4){reaction(.05,.45,.62,.66,'pyruvate (reduced)',0,'pyruvate (3 C)');}
+  if(i===5){reaction(0,.35,.5,.55,'lactate (3 C)',0,'pyruvate (3 C)');banner(cx,'Animals: lactic acid fermentation · no CO₂',W*.5,H*.95,'rgba(18,32,58,.88)','#fff',13);}
+  if(i===6){reaction(0,.5,.66,.68,'ethanol (2 C)',.2,'pyruvate (3 C)');banner(cx,'Plants & yeast: alcoholic fermentation',W*.5,H*.95,'rgba(18,32,58,.88)','#fff',13);}
+  if(i===7){[0,.5].forEach(o=>{const qq=(q-o)/.5;if(qq<0||qq>1)return;const s2=(a,b)=>seg(qq,a,b);
+      for(let j=0;j<2;j++){const f1=s2(.05,.25);if(qq>.05&&f1<1){const p=L2([G.pool[0]+(j-.5)*20,G.pool[1]-G.pr*.3],[boxC[0]+(j-.5)*30,B.y+B.h-10],f1);tok(cx,'NAD⁺',p[0],p[1],1,.6*k+.1);}
+        const f2=s2(.3,.55);if(qq>.3&&f2<1){const p=L2([boxBot[0]+(j-.5)*30,boxBot[1]],[fsite[0]+(j-.5)*30,dock[1]],f2);tok(cx,'NADH',p[0],p[1],1,.6*k+.1);}
+        const f3=s2(.3,.55);if(qq>.3&&f3<1){const p=arc(boxOut,[fsite[0]+(j-.5)*40*k,fsite[1]],f3,-30);mol(cx,C(3,p),[],0,1,k);}
+        const f4=s2(.7,.95);if(qq>.7&&f4<1){const p=arc([fsite[0]+(j-.5)*30,dock[1]],[G.pool[0]+G.pr*.4,G.pool[1]+(j-.5)*20],f4,40);tok(cx,'NAD⁺',p[0],p[1],1,.6*k+.1);}}
+      if(qq>.55&&qq<.7)for(let j=0;j<2;j++)electron(cx,fsite[0]+(j-.5)*40*k,fsite[1]-14*k-(qq-.55)*80,4,false,1,true);});
+    atpPop(.2,.42);atpPop(.7,.92);label(cx,`ATP made so far: ${q<.3?0:q<.8?2:4}`,B.x+12,B.y+B.h-12,'left','#1f7a43',null,14,800);}
+  // the recap card (step 10) is HTML, drawn over the canvas
+}
+
+/* =====================================================================
+   SIDE PANEL: inputs and outputs that tick off as they appear
+   ===================================================================== */
+const ITEMS={
+ S:{in:[{t:'Glucose (6 C)',d:(i,q)=>[after(i,q,1,.05),'']},
+   {t:'2 ATP',d:(i,q)=>[sCount(i,q).spent>=2,'invested in glycolysis']},
+   {t:'NAD⁺',d:(i,q)=>{const n=sCount(i,q).nadh;return[n>=10,`${n} of 10 reduced`];},part:(i,q)=>sCount(i,q).nadh>0},
+   {t:'FAD',d:(i,q)=>{const n=sCount(i,q).fadh;return[n>=2,`${n} of 2 reduced`];},part:(i,q)=>sCount(i,q).fadh>0},
+   {t:'ADP',d:(i,q)=>{const n=sCount(i,q).made;return[n>=6,`${n} of 6 → ATP`];},part:(i,q)=>sCount(i,q).made>0}],
+  out:[{t:'CO₂',d:(i,q)=>{const n=sCount(i,q).co2;return[n>=6,`${n} of 6`];},part:(i,q)=>sCount(i,q).co2>0},
+   {t:'ATP',d:(i,q)=>{const c=sCount(i,q);return[c.made>=6,`${c.made} made · net ${c.made-c.spent}`];},part:(i,q)=>sCount(i,q).made>0},
+   {t:'NADH',d:(i,q)=>{const n=sCount(i,q).nadh;return[n>=10,`${n} of 10 → tab 2`];},part:(i,q)=>sCount(i,q).nadh>0},
+   {t:'FADH₂',d:(i,q)=>{const n=sCount(i,q).fadh;return[n>=2,`${n} of 2 → tab 2`];},part:(i,q)=>sCount(i,q).fadh>0}]},
+ O:{in:[{t:'NADH',d:(i,q)=>[after(i,q,1,.62),'drops off 2 e⁻']},{t:'O₂',d:(i,q)=>[after(i,q,7,.8),'final electron acceptor']},{t:'FADH₂',d:(i,q)=>[after(i,q,8,.5),'']},{t:'ADP + Pᵢ',d:(i,q)=>[after(i,q,10,.8),'']}],
+  out:[{t:'NAD⁺',d:(i,q)=>[after(i,q,1,.68),'→ reused']},{t:'H₂O',d:(i,q)=>[after(i,q,7,.82),'']},{t:'FAD',d:(i,q)=>[after(i,q,8,.52),'→ reused']},{t:'ATP',d:(i,q)=>[after(i,q,10,.82),'≈ 28 per glucose']}]},
+ F:{in:[{t:'Glucose',d:(i,q)=>[after(i,q,0,.25),'into glycolysis']},{t:'NAD⁺',d:(i,q)=>[after(i,q,0,.45),'2 per glucose']},{t:'Pyruvate',d:(i,q)=>[after(i,q,5,.3),'→ fermentation']},{t:'NADH',d:(i,q)=>[after(i,q,5,.6),'→ fermentation']}],
+  out:[{t:'ATP',d:(i,q)=>[after(i,q,0,.75),'2 per glucose']},{t:'NAD⁺ (recycled)',d:(i,q)=>[after(i,q,5,.7),'→ glycolysis']},{t:'Lactate',d:(i,q)=>[after(i,q,6,.55),'animals']},{t:'Ethanol + CO₂',d:(i,q)=>[after(i,q,7,.7),'plants & yeast']}]}};
+function opump(i,q){return Math.round(i<2?0:i===2?4*seg(q,.15,.9):i===3?4:i===4?4+4*seg(q,.2,.9):i===5?8:i===6?8+2*seg(q,.15,.8):10);}
+let lastSide='',prevDone={};
+function sideUI(){const it=ITEMS[scene];let html={in:'',out:''},keyStr='';
+  ['in','out'].forEach(k=>it[k].forEach((o,j)=>{const [done,sub]=o.d(idx,q),part=o.part&&o.part(idx,q),id=scene+k+j,isNew=done&&prevDone[id]===false;prevDone[id]=done;keyStr+=(done?1:part?2:0)+sub;
+    html[k]+=`<li class="${done?'done':''}${isNew?' new':''}"${part&&!done?' style="border-color:var(--gold)"':''}><span class="box">${done?'✓':''}</span><b>${o.t}${sub?` <small>${sub}</small>`:''}</b></li>`;}));
+  let trk='';
+  if(scene==='S'){const s=SCL[idx],c=sCount(idx,q);trk=`<div><h3>Track the carbon</h3><p><b>${s.cc}</b></p></div><div><h3>Energy</h3><p>${s.ec}</p></div>`;}
+  else if(scene==='O'){const n=oCount(idx,q);trk=`<div><h3>H⁺ gradient <small>intermembrane space vs matrix</small></h3><div class="bars"><span>Interm. space</span><div class="gb"><i style="width:${n/46*100}%"></i></div><b>${n}</b><span>Matrix</span><div class="gb"><i style="width:${4/46*100}%"></i></div><b>4</b></div></div><p style="margin:0 0 4px;font-size:13px">H⁺ pumped per NADH (2 e⁻): <b>${opump(idx,q)} of 10</b> ≈ 2.5 ATP${idx>=8?'<br>H⁺ pumped per FADH₂: <b>6</b> (skips Complex I) ≈ 1.5 ATP':''}</p><p style="margin:0;font-size:13px;color:var(--soft)">Our electron: ${OCL[idx].wc}</p>`;}
+  else{const s=FCL[idx],p=fPool(idx,q);trk=`<div><h3>NAD⁺ supply</h3><div class="bars"><span>NAD⁺</span><div class="gb"><i style="width:${p/6*100}%;background:#6d8fbf"></i></div><b>${Math.round(p)}</b></div></div><div><h3>ATP</h3><p><b>${s.atp}</b><br><span style="color:var(--soft);font-size:13px">O₂: ${s.o2==='yes'?'available':s.o2==='no'?'not available':s.o2==='both'?'both compared':'?'}</span></p></div>`;}
+  const full=keyStr+trk;if(full===lastSide)return;lastSide=full;$('sin').innerHTML=html.in;$('sout').innerHTML=html.out;$('trk').innerHTML=trk;}
+function mapUI(){const show=(id,on)=>{$(id).style.display=on?'':'none';};let c=0,m=0,mi=0,txt='';
+  if(scene==='S'){c=idx<=5||idx===12;m=idx>=5;txt=idx<=4?'<b>Cytosol</b> (outside the mitochondrion)':idx===5?'<b>Cytosol → matrix</b> (across both membranes)':'<b>Mitochondrial matrix</b> (inside the inner membrane)';if(idx===0||idx===12)txt='<b>Cytosol</b> and <b>matrix</b>';}
+  else if(scene==='O'){mi=1;txt='<b>Inner membrane</b> (matrix above, intermembrane space below)';}
+  else{if(idx===1){m=1;mi=1;txt='<b>Mitochondrion</b> (only when O₂ is available)';}else{c=1;txt='<b>Cytosol</b> (fermentation never enters the mitochondrion)';}}
+  show('mhC',c);show('mhM',m);show('mhI',mi);$('mapTxt').innerHTML=txt;}
+
+/* =====================================================================
+   EXTENSION
+   ===================================================================== */
+const FIG1=`<svg viewBox="0 0 400 190" role="img" aria-label="Line graph: O2 left in the chamber falls steadily for 3 minutes, then stays flat after cyanide is added" font-family="Atkinson Hyperlegible,sans-serif">
+  <rect width="400" height="190" fill="#fff"/><path d="M50 20 L50 150 L385 150" stroke="#4a5568" stroke-width="1.5" fill="none"/>
+  ${[0,1,2,3,4,5,6].map(t=>`<text x="${50+t*55}" y="166" font-size="11" text-anchor="middle" fill="#4a5568">${t}</text>`).join('')}
+  <text x="217" y="184" font-size="12" text-anchor="middle" fill="#1d2a44">Time (minutes)</text>
+  <text x="16" y="85" font-size="12" text-anchor="middle" fill="#1d2a44" transform="rotate(-90 16 85)">O₂ left in chamber</text>
+  <path d="M215 22 L215 150" stroke="#c92a2a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="221" y="34" font-size="12" font-weight="700" fill="#c92a2a">cyanide added</text>
+  <path d="M50 30 L215 110 L385 110" stroke="#1f8a4c" stroke-width="3.5" fill="none"/></svg>`;
+const FIG2=`<svg viewBox="0 0 400 200" role="img" aria-label="Bar graph: the sealed flask used about 8 times more glucose and made lots of ethanol; the flask with air made almost no ethanol" font-family="Atkinson Hyperlegible,sans-serif">
+  <rect width="400" height="200" fill="#fff"/><path d="M50 20 L50 150 L385 150" stroke="#4a5568" stroke-width="1.5" fill="none"/>
+  ${[0,4,8].map(v=>`<text x="44" y="${150-v*14+4}" font-size="11" text-anchor="end" fill="#4a5568">${v}</text><path d="M50 ${150-v*14} L385 ${150-v*14}" stroke="#e2e8f0"/>`).join('')}
+  <text x="16" y="85" font-size="12" text-anchor="middle" fill="#1d2a44" transform="rotate(-90 16 85)">Amount (relative)</text>
+  <rect x="80" y="136" width="44" height="14" fill="#8fbf8a"/><rect x="130" y="38" width="44" height="112" fill="#e8590c"/><text x="127" y="168" font-size="13" text-anchor="middle" font-weight="700" fill="#1d2a44">Glucose used</text>
+  <rect x="240" y="148" width="44" height="2" fill="#8fbf8a"/><rect x="290" y="52" width="44" height="98" fill="#e8590c"/><text x="287" y="168" font-size="13" text-anchor="middle" font-weight="700" fill="#1d2a44">Ethanol made</text>
+  <rect x="230" y="8" width="12" height="12" fill="#8fbf8a"/><text x="246" y="18" font-size="11" fill="#1d2a44">with air</text><rect x="304" y="8" width="12" height="12" fill="#e8590c"/><text x="320" y="18" font-size="11" fill="#1d2a44">sealed (no O₂)</text>
+  <text x="217" y="190" font-size="11" text-anchor="middle" fill="#4a5568">Both flasks gave off CO₂.</text></svg>`;
+const FIG3=`<svg viewBox="0 0 420 200" role="img" aria-label="Cycle diagram: photosynthesis uses light, CO2 and water to make glucose and O2; cellular respiration uses glucose and O2 to make CO2, water and ATP" font-family="Atkinson Hyperlegible,sans-serif">
+  <rect width="420" height="200" fill="#fff"/>
+  <rect x="10" y="70" width="140" height="60" rx="12" fill="#e5f3dc" stroke="#4f8a4a" stroke-width="2"/><text x="80" y="96" font-size="14" text-anchor="middle" font-weight="800" fill="#1d3a1a">Photosynthesis</text><text x="80" y="114" font-size="12" text-anchor="middle" fill="#1d3a1a">chloroplast</text>
+  <rect x="270" y="70" width="140" height="60" rx="12" fill="#fde3e3" stroke="#d9534f" stroke-width="2"/><text x="340" y="92" font-size="14" text-anchor="middle" font-weight="800" fill="#4a1d22">Cellular</text><text x="340" y="108" font-size="14" text-anchor="middle" font-weight="800" fill="#4a1d22">respiration</text><text x="340" y="123" font-size="12" text-anchor="middle" fill="#4a1d22">mitochondrion</text>
+  <defs><marker id="m3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#4a5568"/></marker></defs>
+  <path d="M120 66 Q210 10 300 66" stroke="#4a5568" stroke-width="2.5" fill="none" marker-end="url(#m3)"/><text x="210" y="30" font-size="13" text-anchor="middle" font-weight="700" fill="#1d2a44">C₆H₁₂O₆ + 6O₂</text>
+  <path d="M300 134 Q210 190 120 134" stroke="#4a5568" stroke-width="2.5" fill="none" marker-end="url(#m3)"/><text x="210" y="182" font-size="13" text-anchor="middle" font-weight="700" fill="#1d2a44">6CO₂ + 6H₂O</text>
+  <circle cx="30" cy="30" r="13" fill="#ffd23f"/><path d="M44 40 L66 64" stroke="#e08a00" stroke-width="3" marker-end="url(#m3)"/><text x="50" y="22" font-size="12" fill="#a87900" font-weight="700">light energy</text>
+  <path d="M370 136 L390 162" stroke="#e0b000" stroke-width="3" marker-end="url(#m3)"/><text x="392" y="182" font-size="12" text-anchor="end" fill="#7a5c00" font-weight="700">ATP for the cell</text></svg>`;
+const EXT=[
+ {short:'Case 1 · Cyanide',kick:'CASE 1 · A POISON',title:'Blocking the end of the chain',
+  brief:`<p><b>Background.</b> Cyanide binds tightly to Complex IV. Electrons can still reach Complex IV, but Complex IV can no longer hand them to O₂.</p>
+   <p><b>Method.</b> Scientists put mitochondria and pyruvate (their fuel) in a sealed chamber and measured how much O₂ was left. After 3 minutes, they added cyanide.</p>
+   <p><b>Results.</b> O₂ was used up at a steady rate until cyanide was added. Then O₂ use stopped (Figure 1). In people poisoned by cyanide, doctors also find very high lactate in the blood.</p>`,fig:FIG1,figcap:'Figure 1. O₂ left in a chamber with mitochondria. Simplified example data, modeled on classic experiments.',
+  qs:[
+   {q:'Cyanide doesn’t react with O₂ at all. Why does O₂ use still stop?',o:['Cyanide fills the matrix, so O₂ can’t get into the mitochondrion','The Krebs cycle uses up all of the O₂ before the chain can','Complex IV can’t pass electrons on, so O₂ never receives any','Cyanide turns the O₂ straight into H₂O before it is used'],a:2,x:'O₂ is only “used” when it accepts electrons at Complex IV. With Complex IV blocked, no electrons reach O₂, so it just sits there.',go:['O',7]},
+   {q:'After cyanide is added, what happens to the H⁺ gradient?',o:['It grows, because H⁺ stop flowing through ATP synthase','It stays the same, because cyanide only affects electrons','It reverses, as H⁺ are pumped into the matrix instead','It runs down: pumping stops but H⁺ still flow back in'],a:3,x:'The pumps only run while electrons flow. With the chain stopped, no new H⁺ are pumped, but H⁺ keep flowing back through ATP synthase until the gradient is gone.',go:['O',9]},
+   {q:'In a poisoned cell, what happens to the NADH made by the Krebs cycle?',o:['It piles up, because the chain can’t take its electrons','It is used up quickly, because the chain runs faster','It turns into FADH₂ and enters at Complex II instead','It leaves the mitochondrion and is broken down'],a:0,x:'The chain is backed up from Complex IV all the way to Complex I, so NADH has nowhere to unload. NADH piles up and NAD⁺ runs low.',go:['O',1]},
+   {q:'Why do people poisoned by cyanide have very high lactate in their blood?',o:['Cyanide is broken down into lactate by the liver cells','Cells ferment to recycle NAD⁺, so glycolysis can make ATP','The Krebs cycle runs backward and builds up lactate','O₂ reacts with pyruvate to make lactate instead of CO₂'],a:1,x:'With the chain stopped, cells act as if there is no O₂. They switch to lactic acid fermentation to recycle NAD⁺, which keeps glycolysis making its 2 ATP. That isn’t nearly enough ATP for the heart and brain, which is why cyanide is so deadly.',go:['F',6]}]},
+ {short:'Case 2 · Yeast',kick:'CASE 2 · TWO FLASKS OF YEAST',title:'Air vs. no air',
+  brief:`<p><b>Background.</b> Baker’s yeast (<i>Saccharomyces cerevisiae</i>) can do aerobic respiration or alcoholic fermentation, depending on O₂.</p>
+   <p><b>Method.</b> Two flasks got the same amount of yeast and glucose. Air was bubbled through one. The other was sealed with no O₂. After an hour, scientists measured glucose used, ethanol made and CO₂ given off.</p>
+   <p><b>Results.</b> The sealed flask used about 8 times as much glucose and made lots of ethanol. Both flasks gave off CO₂ (Figure 2).</p>`,fig:FIG2,figcap:'Figure 2. Glucose used and ethanol made by yeast with and without air. Simplified example data, modeled on classic experiments.',
+  qs:[
+   {q:'Why did the sealed flask use glucose about 8 times faster?',o:['Without O₂, yeast cells divide faster and need more sugar','Glucose diffuses into the cells faster when there is no O₂','Ethanol speeds up glycolysis by handing it extra NAD⁺','Fermentation yields only 2 ATP per glucose, so more is needed'],a:3,x:'Each glucose gives about 32 ATP with O₂ but only 2 by fermentation. To get the ATP it needs, a fermenting cell has to run far more glucose through glycolysis.',go:['F',9]},
+   {q:'Both flasks gave off CO₂. Where did the CO₂ come from in each?',o:['With air: glycolysis only · Sealed: the Krebs cycle','With air: pyruvate oxidation + Krebs · Sealed: fermentation','With air: O₂ joining with glucose · Sealed: ethanol breaking down','With air: Complex IV releasing it · Sealed: lactate breaking down'],a:1,x:'With air, carbons leave as CO₂ in pyruvate oxidation and the Krebs cycle. Sealed, alcoholic fermentation removes one carbon from each pyruvate as CO₂ before making ethanol.',go:['S',6]},
+   {q:'A yeast cell needs 64 ATP. About how many glucose does it use with air, and sealed?',o:['With air 2, sealed 32','With air 32, sealed 2','With air 2, sealed 2','With air 64, sealed 64'],a:0,x:'With air: 64 ÷ 32 ATP per glucose = 2 glucose. Sealed: 64 ÷ 2 ATP per glucose = 32 glucose.',go:['O',11]},
+   {q:'In the sealed flask, where in the yeast cell is almost all of the work happening?',o:['In the mitochondrial matrix','On the inner mitochondrial membrane','In the cytosol','In the intermembrane space'],a:2,x:'Glycolysis and fermentation both happen in the cytosol. Without O₂, the mitochondria have almost nothing to do.',go:['F',5]}]},
+ {short:'Case 3 · Vs. photosynthesis',kick:'CASE 3 · COMPARE TO PHOTOSYNTHESIS',title:'Same toolkit, different job',
+  brief:`<p><b>Background.</b> You studied photosynthesis first. Cellular respiration uses the same toolkit (an electron transport chain, an H⁺ gradient, ATP synthase and a cycle of reactions), but it runs that toolkit for a different job.</p>
+   <p><b>Your task.</b> Use what you know from both units to compare them. When a question has two answers, they go in the order <b>photosynthesis / cellular respiration</b>.</p>`,fig:FIG3,figcap:'Figure 3. The products of each process are the reactants of the other.',
+  qs:[
+   {q:'Both organelles build an H⁺ gradient. Where do the H⁺ pile up? (chloroplast / mitochondrion)',o:['Lumen / intermembrane space','Stroma / matrix','Lumen / matrix','Stroma / intermembrane space'],a:0,x:'In both, H⁺ are pumped into a small space (the thylakoid lumen or the intermembrane space). They flow back out through ATP synthase into the stroma or the matrix, which is where the ATP is made.',go:['O',9]},
+   {q:'Where does each electron transport chain get its electrons? (photosynthesis / respiration)',o:['CO₂ / glucose directly','Glucose / water','Water / NADH and FADH₂','NADPH / O₂'],a:2,x:'Photosystem II splits water to get its electrons. In respiration, the electrons come from glucose, carried to the chain by NADH and FADH₂.',go:['O',1]},
+   {q:'What is the final electron acceptor at the end of each chain? (photosynthesis / respiration)',o:['O₂ / NADP⁺','NADP⁺ / O₂','Water / CO₂','ATP / ATP'],a:1,x:'In photosynthesis, NADP⁺ takes the electrons at the end and becomes NADPH. In respiration, O₂ takes them and becomes H₂O.',go:['O',7]},
+   {q:'In photosynthesis, the electron’s energy jumps up twice. Why does it only go downhill in respiration?',o:['Respiration’s chain is shorter than photosynthesis’s','O₂ adds energy at the end of the chain','ATP synthase absorbs the extra energy','No light boosts it; it starts high in NADH'],a:3,x:'In photosynthesis, light excites the electrons at Photosystems II and I. Respiration has no light: its electrons start high in NADH (with energy from glucose) and lose it step by step.',go:['O',5]},
+   {q:'The Calvin cycle and the Krebs cycle both rebuild their starting molecule. How do they differ?',o:['Both fix CO₂ into sugar','Both release carbon as CO₂','Calvin fixes CO₂; Krebs releases it','Calvin releases CO₂; Krebs fixes it'],a:2,x:'The Calvin cycle builds CO₂ into sugar, using ATP and NADPH. The Krebs cycle breaks carbon down and releases it as CO₂, loading up NADH and FADH₂.',go:['S',8]},
+   {q:'A leaf is sitting in sunlight. Which is true about its cells?',o:['They do both photosynthesis and cellular respiration','They only do photosynthesis while it is light','They only do respiration once it gets dark','They use ATP from photosynthesis instead of respiring'],a:0,x:'Plant cells have mitochondria too, and they respire all the time, day and night. In the light, photosynthesis usually makes more sugar and O₂ than respiration uses up.',go:['O',0]}]},
+ {short:'Case 4 · What-if lab',lab:true,
+  qs:[
+   {q:'Turn the O₂ off. What can the cell still do?',o:['Run glycolysis and get 2 ATP per glucose','Run the Krebs cycle, but not the chain','Run the chain, but send electrons to CO₂','Make about 28 ATP from ATP synthase'],a:0,x:'Without O₂, the chain stops, and the Krebs cycle soon stops too because NAD⁺ runs out. Glycolysis keeps going as long as fermentation recycles NAD⁺.',go:['F',4]},
+   {q:'With O₂ on, add oligomycin, which plugs ATP synthase. Why is the H⁺ gradient high but O₂ use almost zero?',o:['Oligomycin destroys the O₂ before it can reach Complex IV','H⁺ can’t flow back, so pumping stalls and electrons back up','Oligomycin pumps H⁺ itself, so the chain switches itself off','The Krebs cycle stops making CO₂, so O₂ is not needed'],a:1,x:'With ATP synthase plugged, H⁺ can’t flow back into the matrix. The gradient gets so steep that the pumps can’t push any more H⁺, so electrons stop moving and O₂ stops accepting them.',go:['O',10]},
+   {q:'With O₂ off, switch the cell from muscle to yeast. What changes?',o:['The cell now makes 32 ATP per glucose','Lactate and CO₂ are made instead of ethanol','NAD⁺ is no longer recycled at all','Ethanol and CO₂ are made instead of lactate'],a:3,x:'Muscle cells do lactic acid fermentation (no CO₂). Yeast does alcoholic fermentation: pyruvate loses a carbon as CO₂ and the rest becomes ethanol. ATP stays at 2 either way.',go:['F',7]},
+   {q:'In a muscle cell with O₂ on, which change gives the same ATP per glucose as adding cyanide?',o:['Switching the cell to yeast, O₂ on','Removing the oligomycin, O₂ on','Turning the O₂ supply off','None: cyanide is unique'],a:2,x:'Cyanide and no O₂ both stop the electron transport chain at the same place: electrons can’t reach O₂. Either way, only glycolysis’s 2 ATP per glucose are left.',go:['F',2]}]}
+];
+let labS={O:true,Cy:false,Ol:false,Y:false};
+function labCalc(st){const flow=st.O&&!st.Cy&&!st.Ol,stuck=st.O&&!st.Cy&&st.Ol;return{flow,o2:flow,grad:flow?'yes':stuck?'max':'no',ox:flow,gly:true,ferm:!flow,co2:flow||st.Y,prod:flow?'CO₂ + H₂O':st.Y?'ethanol + CO₂':'lactate',atp:flow?32:2};}
+function labText(st,r){const p=[];
+  if(!st.O)p.push('With no O₂, there is no final electron acceptor, so the electron transport chain stops.');
+  else if(st.Cy)p.push('Cyanide blocks Complex IV, so electrons can’t reach O₂ and the chain stops.');
+  else if(st.Ol)p.push('Oligomycin plugs ATP synthase. H⁺ can’t flow back, the gradient gets too steep to pump against, and electrons back up.');
+  else p.push('Electrons flow all the way to O₂, the pumps build the H⁺ gradient, and ATP synthase makes ATP.');
+  p.push(r.flow?'About 32 ATP per glucose.':`The cell ferments to recycle NAD⁺: ${st.Y?'yeast makes ethanol + CO₂':'muscle makes lactate (no CO₂)'}. Only 2 ATP per glucose.`);return p.join(' ');}
+function labFlow(st,r){const box=(x,y,w,t,on,col)=>`<g opacity="${on?1:.35}"><rect x="${x}" y="${y}" width="${w}" height="26" rx="8" fill="${col}"/><text x="${x+w/2}" y="${y+17}" font-size="11.5" text-anchor="middle" font-weight="700" fill="#1d2a44">${t}</text></g>`;
+  const ar=(x1,y1,x2,y2,on,col)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${on?col:'#b8bec8'}" stroke-width="2.5" ${on?`marker-end="url(#ah${col==='#c92a2a'?'r':'g'})"`:'stroke-dasharray="3 3"'}/>`;
+  let g=`<rect width="474" height="150" fill="#fffdf6"/>`+box(6,62,74,'Glycolysis',true,'#c9efe9')+ar(80,75,98,75,true,'#1f8a4c')+box(100,62,62,'pyruvate',true,'#eef1f5');
+  g+=ar(162,70,186,40,r.flow,'#1f8a4c')+box(188,26,96,'Krebs + NADH',r.flow,'#fbefb0')+ar(284,39,300,39,r.flow,'#1f8a4c')+box(302,26,92,'chain (I→IV)',r.flow||r.grad==='max','#d6c8f2')+ar(394,39,410,39,r.flow,'#1f8a4c')+box(412,26,56,'O₂',r.o2,'#ffd6d6');
+  g+=ar(162,82,186,112,r.ferm,'#c92a2a')+box(188,100,96,'Fermentation',r.ferm,'#fde3e3')+ar(284,113,300,113,r.ferm,'#c92a2a')+`<text x="306" y="118" font-size="12" font-weight="700" fill="${r.ferm?'#a32020':'#9aa3ae'}">${r.ferm?r.prod:'—'}</text>`;
+  if(r.ferm)g+=`<path d="M236 128 C236 146 43 146 43 90" stroke="#c92a2a" stroke-width="2" fill="none" stroke-dasharray="5 3" marker-end="url(#ahr)"/><text x="140" y="146" font-size="10.5" fill="#a32020" text-anchor="middle">NAD⁺ recycled</text>`;
+  if(st.Cy)g+=`<g stroke="#c92a2a" stroke-width="4" stroke-linecap="round"><path d="M370 30 L384 48 M384 30 L370 48"/></g><text x="377" y="18" font-size="10.5" text-anchor="middle" font-weight="800" fill="#c92a2a">cyanide</text>`;
+  if(st.Ol)g+=`<text x="348" y="72" font-size="10.5" text-anchor="middle" font-weight="800" fill="#c92a2a">ATP synthase plugged</text>`;
+  if(!st.O)g+=`<g stroke="#c92a2a" stroke-width="4" stroke-linecap="round"><path d="M430 30 L448 48 M448 30 L430 48"/></g>`;
+  return `<svg viewBox="0 0 474 150" role="img" aria-label="Diagram of which pathways run under the chosen conditions" font-family="Atkinson Hyperlegible,sans-serif"><defs>
+  <marker id="ahg" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#1f8a4c"/></marker>
+  <marker id="ahr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#c92a2a"/></marker></defs>${g}</svg>`;}
+function labHTML(){const st=labS,r=labCalc(st),sw=[['O','O₂ supply'],['Cy','Cyanide (blocks Complex IV)'],['Ol','Oligomycin (plugs ATP synthase)'],['Y','Cell type: '+(st.Y?'yeast':'muscle')]];
+  const bars=[['O₂ used',r.o2?1:0,r.o2?'yes':'no'],['H⁺ gradient',r.grad==='no'?0:1,r.grad==='max'?'stuck high':r.grad],['ATP from oxidative phos.',r.ox?1:0,r.ox?'≈ 28':'0'],['ATP from glycolysis',1,'2'],['CO₂ given off',r.co2?1:0,r.co2?'yes':'no']];
+  return `<div class="kick">CASE 4 · WHAT-IF LAB</div><h3>Test your predictions</h3><p>Switch conditions on and off. <b>Predict first</b>, then look at the results.</p>
+   <div class="labsw">${sw.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==='Y'?false:st[k]}">${t}<span class="onoff">${k==='Y'?'SWITCH':st[k]?'ON':'OFF'}</span></button>`).join('')}</div>
+   <figure>${labFlow(st,r)}<figcaption>Green: aerobic path. Red: fermentation. Faded parts are not running.</figcaption></figure>
+   <div class="labbars">${bars.map(([t,v,s])=>`<span>${t}</span><div class="lb"><i style="width:${v?100:3}%"></i></div><b>${s}</b>`).join('')}</div>
+   <p class="labnote"><b>${r.atp===32?'≈ 32':'2'} ATP per glucose.</b> ${labText(st,r)}</p>`;}
+let exC=0,exI=0,exA={};
+function renderExt(){save();const C=EXT[exC],r=C.qs[exI],key=exC+'-'+exI,st=exA[key];
+  $('exCases').innerHTML=EXT.map((c,k)=>{const done=c.qs.every((_,j)=>exA[k+'-'+j]);return `<button type="button" data-c="${k}" aria-current="${k===exC}" class="${done?'fin':''}">${c.short}${done?' ✓':''}</button>`;}).join('');
+  $('exCases').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{exC=+b.dataset.c;exI=0;renderExt();}));
+  if(C.lab){$('exBrief').innerHTML=labHTML();$('exBrief').querySelectorAll('.labsw button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;labS[k]=!labS[k];renderExt();}));}
+  else $('exBrief').innerHTML=`<div class="kick">${C.kick}</div><h3>${C.title}</h3>${C.brief}<figure>${C.fig}<figcaption>${C.figcap}</figcaption></figure>`;
+  const total=EXT.reduce((a,c)=>a+c.qs.length,0),score=Object.values(exA).filter(a=>a&&a.ok).length,last=exC===EXT.length-1&&exI===C.qs.length-1;
+  $('exQ').innerHTML=`<div class="exprog"><span>${C.short} · question ${exI+1} of ${C.qs.length}</span><span>Score ${score} of ${total}</span></div>
+    <h3>${esc(r.q)}</h3><div class="rvo">${r.o.map((o,k)=>{let c='';if(st){if(k===r.a)c='right';else if(k===st.pick)c='wrong';}return `<button type="button" data-k="${k}" class="${c}" ${st?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`;}).join('')}</div>
+    ${st?`<div class="rvx ${st.ok?'':'no'}"><p><b>${st.ok?'Correct!':'Not quite.'}</b> ${esc(r.x)}</p><button type="button" class="jmp1">See the related step in the model</button></div>`:''}
+    <div class="exnav"><button type="button" id="exBack" ${exC===0&&exI===0?'disabled':''}>◀ Back</button><span style="display:flex;gap:8px">${last?'<button type="button" class="cardBtn go">📋 My results card</button>':''}<button type="button" class="${last?'':'go'}" id="exNext">${last?'Start over':exI===C.qs.length-1?'Next case ▶':'Next ▶'}</button></span></div>`;
+  $('exQ').querySelectorAll('.rvo button').forEach(b=>b.addEventListener('click',()=>{if(exA[key])return;const k=+b.dataset.k;exA[key]={pick:k,ok:k===r.a};renderExt();}));
+  const jb=$('exQ').querySelector('.jmp1');if(jb)jb.addEventListener('click',()=>jump(r.go[0],r.go[1]));
+  $('exBack').addEventListener('click',()=>{if(exI>0)exI--;else if(exC>0){exC--;exI=EXT[exC].qs.length-1;}renderExt();});
+  $('exNext').addEventListener('click',()=>{if(last){exC=0;exI=0;exA={};}else if(exI<C.qs.length-1)exI++;else{exC++;exI=0;}renderExt();$('secExt').scrollTop=0;});}
+
+/* =====================================================================
+   REVIEW
+   ===================================================================== */
+const RQ=[
+ {q:'Where in the cell does glycolysis happen?',o:['In the matrix of the mitochondrion','In the cytosol of the cell','On the inner mitochondrial membrane','In the intermembrane space'],a:1,x:'Glycolysis happens in the cytosol, outside the mitochondria. It is the only stage of aerobic respiration that does.',go:['S',1]},
+ {q:'In the preparation phase of glycolysis, why does the cell spend 2 ATP?',o:['To pump H⁺ across the inner mitochondrial membrane','To phosphorylate glucose so it can be split','To attach coenzyme A to the glucose','To reduce NAD⁺ to NADH in the cytosol'],a:1,x:'The 2 ATP put a phosphate on each end of glucose. That makes glucose less stable and ready to be split into two 3-carbon molecules.',go:['S',1]},
+ {q:'Glycolysis makes 4 ATP, but its net gain is only 2 ATP. Why?',o:['2 ATP are broken down again in the Krebs cycle','2 ATP are used up to make the 2 NADH','2 ATP leak out of the cell into the blood','2 ATP were spent in the preparation phase'],a:3,x:'4 ATP made in the payoff phase − 2 ATP invested in the preparation phase = 2 ATP net.',go:['S',4]},
+ {q:'What makes the ATP in glycolysis “substrate-level” phosphorylation?',o:['An enzyme moves a phosphate from a carbon molecule onto ADP','H⁺ flowing through ATP synthase spin it to join ADP and Pᵢ','Light energy excites electrons that are used to build ATP','NADH hands its electrons straight to ADP to make ATP'],a:0,x:'In substrate-level phosphorylation, the phosphate comes straight off a carbon molecule (the substrate) and goes onto ADP. No membrane or H⁺ gradient is needed.',go:['S',4]},
+ {q:'During pyruvate oxidation, what happens to one of pyruvate’s 3 carbons?',o:['It is attached to coenzyme A','It is added to oxaloacetate','It leaves the cell as CO₂','It is stored inside NADH'],a:2,x:'One carbon is cleaved off and leaves as CO₂. Its bond energy is stored in NADH, and CoA attaches to the 2 carbons left (acetyl-CoA).',go:['S',6]},
+ {q:'Where do pyruvate oxidation and the Krebs cycle happen?',o:['In the matrix','In the cytosol','In the intermembrane space','On the outer membrane'],a:0,x:'Both happen in the mitochondrial matrix, the space inside the inner membrane.',go:['S',5]},
+ {q:'Acetyl-CoA (2 C) joins oxaloacetate (4 C). What does this form?',o:['Pyruvate (3 C)','Glucose (6 C)','Acetaldehyde (2 C)','Citric acid (6 C)'],a:3,x:'2 C + 4 C = 6 C: citric acid. The Krebs cycle then oxidizes it back to oxaloacetate.',go:['S',7]},
+ {q:'NAD⁺ + 2 e⁻ + H⁺ → NADH. In this reaction, NAD⁺ is…',o:['reduced','oxidized','phosphorylated','split'],a:0,x:'OIL RIG: Reduction Is Gaining electrons. NAD⁺ gains 2 electrons (and an H⁺), so it is reduced to NADH.',go:['S',3]},
+ {q:'By the end of both turns of the Krebs cycle, where are the 6 carbons that were in glucose?',o:['In 2 molecules of pyruvate','In 6 molecules of H₂O','In 6 molecules of CO₂','In 4 molecules of ATP'],a:2,x:'2 CO₂ leave in pyruvate oxidation and 4 more leave in the two turns of the Krebs cycle: 6 carbons in, 6 CO₂ out.',go:['S',12]},
+ {t:'order',q:'Put these in the order a carbon from glucose passes through them. Tap each one in order.',items:['Glucose (6 C)','Pyruvate (3 C)','Acetyl-CoA (2 C)','Citric acid (6 C)','CO₂'],show:[2,4,0,3,1],x:'Glucose → (glycolysis) → pyruvate → (pyruvate oxidation) → acetyl-CoA → (Krebs cycle) → citric acid → … → CO₂.',go:['S',12]},
+ {q:'One glucose produces 10 NADH. Which stage makes the most of them?',o:['Glycolysis','Pyruvate oxidation','Oxidative phosphorylation','Krebs cycle'],a:3,x:'Glycolysis makes 2, pyruvate oxidation 2, and the Krebs cycle 6 (3 per turn). Oxidative phosphorylation uses NADH; it doesn’t make it.',go:['S',10]},
+ {q:'As electrons pass along the electron transport chain, they lose energy. What is that energy used for?',o:['Pumping H⁺ into the intermembrane space','Joining ADP and a phosphate directly','Splitting glucose into two 3-carbon halves','Cutting carbons off pyruvate as CO₂'],a:0,x:'Complexes I, III and IV use the energy to actively transport H⁺ from the matrix into the intermembrane space, building the H⁺ gradient.',go:['O',2]},
+ {q:'Where is the H⁺ concentration highest?',o:['In the matrix','In the cytosol','In the intermembrane space','Equal everywhere'],a:2,x:'H⁺ are pumped into the small intermembrane space, so it has a high H⁺ concentration. The matrix has few.',go:['O',9]},
+ {q:'What is the job of O₂ in cellular respiration?',o:['It donates the first electrons that start the chain','It joins carbon atoms to make CO₂ in the Krebs cycle','It accepts electrons at the end of the chain','It flows through ATP synthase and makes it spin'],a:2,x:'O₂ is the final electron acceptor. It pulls electrons off the end of the chain at Complex IV, which keeps them flowing.',go:['O',7]},
+ {q:'The H₂O made in cellular respiration forms when…',o:['glucose is split in the cleavage phase','pyruvate loses a carbon in the matrix','NADH drops off electrons at Complex I','O₂ takes electrons and H⁺ at Complex IV'],a:3,x:'½ O₂ + 2 e⁻ + 2 H⁺ → H₂O, at Complex IV, at the end of the chain.',go:['O',7]},
+ {q:'What directly powers ATP synthase?',o:['Electrons passing straight through it from Complex IV','H⁺ flowing down their gradient into the matrix','NADH handing its electrons to ATP synthase','O₂ binding to it at the end of the chain'],a:1,x:'H⁺ flow from high concentration (intermembrane space) to low (matrix) through ATP synthase. The flow spins it and joins ADP and a phosphate into ATP.',go:['O',10]},
+ {q:'Why does each FADH₂ lead to less ATP than each NADH?',o:['Its electrons skip Complex I, so fewer H⁺ get pumped','It carries only 1 electron, while NADH carries 2','It is made in the cytosol, so its electrons never reach the chain','It gives its electrons straight to ATP synthase'],a:0,x:'FADH₂ hands its electrons to Complex II, which pumps no H⁺, and they join the chain after Complex I. Fewer H⁺ pumped means less ATP.',go:['O',8]},
+ {q:'With no O₂, why do cells need fermentation?',o:['To make lots of extra ATP inside the mitochondria','To turn NADH back into NAD⁺ for glycolysis','To produce O₂ so the electron transport chain restarts','To turn pyruvate back into glucose'],a:1,x:'Glycolysis needs NAD⁺. Without O₂, NADH can’t unload at the chain, so fermentation gives NADH’s electrons to pyruvate (or a molecule made from it) and returns NAD⁺ to glycolysis.',go:['F',5]},
+ {q:'How do lactic acid and alcoholic fermentation differ?',o:['Only alcoholic fermentation releases CO₂','Only lactic acid fermentation releases CO₂','Only alcoholic fermentation recycles NAD⁺','Only lactic acid fermentation makes ATP'],a:0,x:'In alcoholic fermentation, pyruvate loses a carbon as CO₂ before becoming ethanol. In lactic acid fermentation, pyruvate becomes lactate with all 3 carbons. Both recycle NAD⁺, and neither makes ATP itself.',go:['F',7]},
+ {q:'Without O₂, how many ATP does a cell get from each glucose?',o:['0','4','2','32'],a:2,x:'Only glycolysis’s 2 ATP (net). Fermentation makes no ATP itself; it keeps glycolysis running by recycling NAD⁺.',go:['F',8]}
+];
+let rvI=0,rvA=[];
+function rvScore(){return rvA.filter(a=>a&&a.ok).length;}
+function renderRev(){save();const N=RQ.length,box=$('rvq');
+  $('rvbar').style.width=(Math.min(rvI,N)/N*100)+'%';$('rvback').disabled=rvI===0;
+  if(rvI>=N){$('rvp').textContent=`Score: ${rvScore()} of ${N}`;$('rvnext').textContent='Start over';
+    const miss=RQ.map((r,k)=>[r,k]).filter(([r,k])=>!(rvA[k]&&rvA[k].ok));
+    box.innerHTML=`<div class="rvq"><h3>You got ${rvScore()} of ${N}.</h3>${miss.length?'<p>Review these in the model:</p><ol class="sum">'+miss.map(([r,k])=>`<li>${esc(r.q)} <button type="button" class="jmp" data-k="${k}">Show me</button></li>`).join('')+'</ol>':'<p>Every question correct. Nice work!</p>'}<p style="margin-top:12px">Finished the Extension too? <button type="button" class="cardBtn go">📋 My results card</button></p></div>`;
+    box.querySelectorAll('.jmp').forEach(b=>b.addEventListener('click',()=>{const g=RQ[+b.dataset.k].go;jump(g[0],g[1]);}));return;}
+  $('rvp').textContent=`Question ${rvI+1} of ${N} · Score ${rvScore()}`;$('rvnext').textContent=rvI===N-1?'Finish ▶':'Next ▶';
+  const r=RQ[rvI],st=rvA[rvI];
+  if(r.t==='order'){const seq=st?st.seq:[];const done=seq.length===r.items.length;
+    box.innerHTML=`<div class="rvq"><h3>${esc(r.q)}</h3><div class="seq">${seq.length?seq.map((v,k)=>`<span class="${done&&v!==k?'bad':''}" data-k="${k}">${k+1}. ${esc(r.items[v])}${done?'':'<b class="x" role="button" aria-label="Remove">✕</b>'}</span>`).join(''):'<em>Your order appears here</em>'}</div>
+      <div class="pool">${r.show.filter(v=>!seq.includes(v)).map(v=>`<button type="button" data-v="${v}">${esc(r.items[v])}</button>`).join('')}</div>${!done&&seq.length?'<div class="seqtools"><button type="button" class="undo">↩ Undo last</button><button type="button" class="restart">↻ Start over</button></div><p style="color:var(--soft);font-size:14px;margin:6px 0 0">Tap ✕ on a step to send it back. Your order is checked when all 5 are placed.</p>':''}${done?fb(st.ok,r,true):''}</div>`;
+    box.querySelectorAll('.pool button').forEach(b=>b.addEventListener('click',()=>{const s2=rvA[rvI]||{seq:[]};s2.seq.push(+b.dataset.v);if(s2.seq.length===r.items.length)s2.ok=s2.seq.every((v,k)=>v===k);rvA[rvI]=s2;renderRev();}));
+    box.querySelectorAll('.seq .x').forEach(b=>b.addEventListener('click',()=>{const k=+b.parentElement.dataset.k;rvA[rvI].seq.splice(k,1);renderRev();}));
+    const u=box.querySelector('.undo');if(u)u.addEventListener('click',()=>{rvA[rvI].seq.pop();renderRev();});
+    const rs=box.querySelector('.restart');if(rs)rs.addEventListener('click',()=>{rvA[rvI]={seq:[]};renderRev();});
+  }else{
+    box.innerHTML=`<div class="rvq"><h3>${esc(r.q)}</h3><div class="rvo">${r.o.map((o,k)=>{let c='';if(st){if(k===r.a)c='right';else if(k===st.pick)c='wrong';}
+      return `<button type="button" data-k="${k}" class="${c}" ${st?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`;}).join('')}</div>${st?fb(st.ok,r,false):''}</div>`;
+    box.querySelectorAll('.rvo button').forEach(b=>b.addEventListener('click',()=>{if(rvA[rvI])return;const k=+b.dataset.k;rvA[rvI]={pick:k,ok:k===r.a};renderRev();}));}
+  const jb=box.querySelector('.jmp1');if(jb)jb.addEventListener('click',()=>jump(r.go[0],r.go[1]));}
+function fb(ok,r){return `<div class="rvx ${ok?'':'no'}"><p><b>${ok?'Correct!':'Not quite.'}</b> ${esc(r.x)}</p><button type="button" class="jmp1">See it in the model</button></div>`;}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function jump(sc,i){seen[sc]=true;setScene(sc);go(i);$('secStage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+$('rvnext').addEventListener('click',()=>{if(rvI>=RQ.length){rvI=0;rvA=[];}else rvI++;renderRev();});
+$('rvback').addEventListener('click',()=>{if(rvI>0){rvI--;renderRev();}});
+
+/* =====================================================================
+   PLAYER
+   ===================================================================== */
+let scene='S',idx=0,q=0,playing=true,rate=1,T=0;
+const steps=()=>scene==='S'?SCL:scene==='O'?OCL:FCL;
+const TRY={S:['<b>Count the beads.</b> Each dark bead is a carbon. Where does each of glucose’s 6 carbons end up?','<b>Watch the carriers.</b> Every time NAD⁺ or FAD picks up electrons, something else was oxidized. What was it?','<b>Watch the checklist.</b> Call out each input and output before it ticks off.','<b>Check yourself:</b> why is the net ATP from glycolysis 2, not 4? Why does the Krebs cycle turn twice for each glucose?'],
+ O:['<b>Follow the orange path and the energy graph.</b> Where does the electron lose energy, and what does that energy do?','<b>Watch the H⁺ counter.</b> Which complexes pump H⁺, and which one doesn’t?','<b>Predict:</b> what would happen to the chain if O₂ ran out?','<b>Check yourself:</b> what is oxidized and what is reduced at each end of the chain? Why does FADH₂ lead to less ATP than NADH?'],
+ F:['<b>Watch the NAD⁺ supply.</b> What empties it, and what fills it back up?','<b>Compare the two kinds of fermentation.</b> Which one loses a carbon as CO₂?','<b>Ask why.</b> Fermentation makes no ATP. So why does the cell bother?','<b>Check yourself:</b> why do a sprinter’s muscles make lactate? Why does bread dough rise?']};
+const OCT='<path d="M10 9h32l6 6v6l-6 6H10l-6-6v-6z" fill="#fff3b0" stroke="#e0b000" stroke-width="1.5"/>',RCT='<rect x="4" y="10" width="44" height="16" rx="4" fill="#d4e3f7" stroke="#6d8fbf" stroke-width="1.5"/>';
+const EKEY=['<circle cx="26" cy="18" r="15" fill="#ffd23f" opacity=".35"/><circle cx="26" cy="18" r="9" fill="#f08a24" stroke="#fff3e0" stroke-width="2"/><text x="26" y="22" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">e⁻</text>'];
+const KEY={S:[['<line x1="8" y1="18" x2="44" y2="18" stroke="#3b3f46" stroke-width="2.5"/><circle cx="8" cy="18" r="6" fill="#3b3f46"/><circle cx="26" cy="18" r="6" fill="#3b3f46"/><circle cx="44" cy="18" r="6" fill="#3b3f46"/>','Carbon atom (one bead each)'],
+  ['<circle cx="26" cy="18" r="8" fill="#e8890c"/><text x="26" y="22" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">P</text>','Phosphate group'],
+  ['<circle cx="14" cy="18" r="5" fill="#e03131"/><circle cx="38" cy="18" r="5" fill="#e03131"/><circle cx="26" cy="18" r="6" fill="#3b3f46"/>','CO₂'],
+  [OCT,'Yellow: energy-rich carriers (ATP, NADH, FADH₂)'],[RCT,'Blue: empty electron carriers (NAD⁺, FAD) waiting to be reduced'],
+  ['<rect x="4" y="10" width="44" height="16" rx="4" fill="#c9efe9" stroke="#2a9d8f" stroke-width="1.5"/>','Coenzyme A (CoA)'],[EKEY[0],'Electron (e⁻) being handed to a carrier']],
+ O:[[EKEY[0],'Electron (e⁻): a bigger yellow glow means more energy. The ringed one is ours and the orange line is its path. Paler ones are other electrons: real mitochondria have thousands of chains running at once.'],
+  ['<circle cx="26" cy="18" r="7" fill="#1ea7c9"/>','H⁺ ion'],
+  ['<ellipse cx="14" cy="18" rx="11" ry="12" fill="#8cc47a"/><ellipse cx="30" cy="12" rx="7" ry="6" fill="#f2a65e"/><ellipse cx="44" cy="20" rx="8" ry="12" fill="#a58bd6"/>','Complex I (green), II (orange), III (purple), IV (blue)'],
+  ['<ellipse cx="26" cy="18" rx="14" ry="9" fill="#e7b3e0" stroke="#a8649e"/>','Carriers that shuttle electrons between complexes'],
+  ['<rect x="18" y="20" width="16" height="16" rx="3" fill="#5f63c4"/><rect x="23" y="9" width="6" height="12" fill="#5f63c4"/><circle cx="26" cy="9" r="8" fill="#7a7ed6"/>','ATP synthase: H⁺ flowing through it make it spin'],
+  [OCT+RCT.replace('y="10"','y="40"'),'NADH / FADH₂ (yellow) drop off electrons and become NAD⁺ / FAD (blue)']],
+ F:[[RCT,'NAD⁺ (blue): needed by glycolysis'],[OCT,'NADH (yellow): carries electrons away from glycolysis'],
+  ['<line x1="8" y1="18" x2="44" y2="18" stroke="#3b3f46" stroke-width="2.5"/><circle cx="8" cy="18" r="6" fill="#3b3f46"/><circle cx="26" cy="18" r="6" fill="#3b3f46"/><circle cx="44" cy="18" r="6" fill="#3b3f46"/>','Pyruvate (3 carbon beads)'],
+  ['<circle cx="14" cy="18" r="5" fill="#e03131"/><circle cx="38" cy="18" r="5" fill="#e03131"/><circle cx="26" cy="18" r="6" fill="#3b3f46"/>','CO₂'],[EKEY[0],'Electron (e⁻) passed from NADH to pyruvate (or to acetaldehyde in yeast)'],
+  ['<path d="M6 18 L44 18" stroke="#c92a2a" stroke-width="4"/><path d="M44 18 l-8 -6 v12z" fill="#c92a2a"/>','Red arrows: NAD⁺ being recycled back to glycolysis']]};
+const LIM={S:'This model is simplified. Glycolysis is really 10 reactions and the Krebs cycle 8, so some steps are shown together. The beads show only carbon atoms; the H and O atoms aren’t drawn. The CO₂ released in one turn of the Krebs cycle doesn’t carry the exact 2 carbons that came in on that turn, but every turn releases 2 CO₂, so carbon in = carbon out.',
+ O:'This model is simplified. Real electrons pass along the chain in a tiny fraction of a second. The H⁺ numbers follow the real ratios for one pair of electrons from NADH: about 4 at Complex I, 4 at Complex III and 2 at Complex IV. ATP totals (about 2.5 per NADH, 1.5 per FADH₂, about 32 per glucose) are estimates, so other books may say 30 to 38. The intermembrane space starts full of H⁺ because millions of other electrons are doing the same thing.',
+ F:'This model is simplified. Lactate and ethanol also contain H and O atoms that aren’t drawn. Some bacteria do a different kind of anaerobic respiration, with an electron transport chain that ends at something other than O₂ (like sulfate). In this class, “anaerobic” means fermentation. Also, NADH made by glycolysis in the cytosol can’t cross the inner membrane itself; a shuttle passes its electrons in.'};
+function phCol(ph){const m=[['Glycolysis','#13a38a'],['Into','#7a8597'],['Pyruvate','#c46a1a'],['Krebs','#5667b8'],['Electron transport','#7a8597'],['Final','#e03131'],['ATP synthase','#6b6fc9'],['Oxygen available','#1f8a4c'],['Oxygen unavailable','#c92a2a'],['Fermentation','#b8467a'],['Recap','#1f8a4c']];for(const [k,c] of m)if(ph.includes(k))return c;return '#8a94a6';}
+function buildSteps(){const S=steps();let html='',cur=null;S.forEach((s,j)=>{const gname=s.ph.split(' · ')[0];if(gname!==cur){if(cur!==null)html+='</div></div>';cur=gname;html+=`<div class="grp" title="${gname}"><div>`;}
+  html+=`<button type="button" class="st" data-i="${j}" style="--pc:${phCol(s.ph)}" aria-label="Step ${j+1}: ${s.ph}, ${s.t}">${j+1}<i></i></button>`;});html+='</div></div>';$('steps').innerHTML=html;
+  $('steps').querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+  $('try').innerHTML=TRY[scene].map(s=>`<li>${s}</li>`).join('');
+  $('key').innerHTML=KEY[scene].map(([svg,s])=>`<svg viewBox="0 0 52 ${svg.includes('y="40"')?60:36}">${svg}</svg><span>${s}</span>`).join('');
+  $('lim').textContent=LIM[scene];
+  $('enw').hidden=scene!=='O';fig.classList.toggle('solo',scene!=='O');prevDone={};lastSide='';}
+function spoken(t){return t.replace(/H₂O/g,'water').replace(/CO₂/g,'C O 2').replace(/½ O₂/g,'half O 2').replace(/O₂/g,'O 2').replace(/NAD⁺/g,'N A D plus').replace(/NADH/g,'N A D H').replace(/FADH₂/g,'F A D H 2').replace(/FAD/g,'F A D').replace(/ATP/g,'A T P').replace(/ADP/g,'A D P').replace(/H⁺/g,'H plus').replace(/e⁻/g,'electron').replace(/Pᵢ/g,'phosphate').replace(/C₆H₁₂O₆/g,'glucose').replace(/CoA/g,'co A').replace(/→/g,' to ').replace(/OIL RIG:/g,'Oil rig:').replace(/(\d) C\b/g,'$1 carbon');}
+function speak(){try{if(!('speechSynthesis' in window))return;const s=steps()[idx];const u=new SpeechSynthesisUtterance(spoken(s.t+'. '+s.c+(s.link?' '+s.link:'')));u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function eqHTML(){const t=(txt,bg,on)=>`<span style="background:${bg}" class="${on?'':'dim'}">${txt}</span>`,S=scene==='S';
+  return ` <span class="eqs" aria-label="C6H12O6 plus 6 O2 makes 6 CO2 plus 6 H2O plus energy as ATP">${t('C₆H₁₂O₆','#f8d7da',S)} + ${t('6O₂','#dcf5d6',!S)} → ${t('6CO₂','#e5e7ea',S)} + ${t('6H₂O','#d4ecf7',!S)} + <span style="background:#fff3b0">ATP</span></span>`;}
+function stepUI(){const S=steps(),s=S[idx];
+  $('phs').textContent=s.ph;$('phs').style.setProperty('--pc',phCol(s.ph));$('cnt').textContent=`Step ${idx+1} of ${S.length}`;$('ttl').textContent=s.t;$('say').textContent=s.c;$('lnk').innerHTML=(s.link?esc(s.link):'')+(s.eq?eqHTML():'');
+  $('steps').querySelectorAll('.st').forEach((b,j)=>{b.classList.toggle('on',j===idx);b.classList.toggle('done',j<idx);b.setAttribute('aria-current',j===idx?'step':'false');});
+  $('back').disabled=idx===0;$('next').disabled=idx===S.length-1;mapUI();$('frecap').hidden=!(scene==='F'&&idx===S.length-1);
+  if($('auto').checked)speak();else{try{speechSynthesis.cancel();}catch(e){}}lastSide='';}
+function go(j){setTimeout(save,0);const nj=cl(j,0,steps().length-1);if(nj<idx)prevDone={};idx=nj;q=0;playing=true;stepUI();predCheck();}
+/* PREDICT FIRST (optional, off by default): a slim question before key steps; not scored */
+const PR={S:{1:{q:'Glycolysis is supposed to make ATP. What do you think happens first?',o:['It makes 4 ATP right away','It spends 2 ATP','It splits glucose in half'],a:1,x:'It spends 2 ATP first: an investment that pays off later.'},
+  4:{q:'How many ATP will the payoff phase make?',o:['2','4','32'],a:1,x:'4 are made, but 2 were spent, so the net is 2.'},
+  6:{q:'Pyruvate has 3 carbons and acetyl-CoA has 2. Where does the third carbon go?',o:['Into NADH','Into ATP','It leaves as CO₂'],a:2,x:'It is cleaved off and leaves as CO₂.'},
+  8:{q:'Citric acid (6 C) ends up back as oxaloacetate (4 C). How many CO₂ leave per turn?',o:['2','1','4'],a:0,x:'6 C − 4 C = 2 carbons, which leave as 2 CO₂.'}},
+ O:{2:{q:'Our electron is losing energy in Complex I. What will that energy do?',o:['Make ATP directly','Pump H⁺ across the membrane','Make CO₂'],a:1,x:'It powers Complex I to pump H⁺ into the intermembrane space.'},
+  7:{q:'O₂ is about to take the electrons. What will it become?',o:['CO₂','ATP','H₂O'],a:2,x:'½ O₂ + 2 e⁻ + 2 H⁺ → H₂O.'},
+  8:{q:'FADH₂ hands its electrons to Complex II, which pumps no H⁺. More or less ATP than NADH?',o:['Less','More','The same'],a:0,x:'Fewer H⁺ pumped means less ATP: about 1.5 vs. 2.5.'},
+  10:{q:'Which way will H⁺ flow through ATP synthase?',o:['Out of the matrix','Back into the matrix','They won’t move'],a:1,x:'Down their gradient, from the intermembrane space back into the matrix.'}},
+ F:{2:{q:'There is no O₂ at the end of the chain. What will happen to the electrons?',o:['They go to CO₂ instead','They speed up','They back up in the chain'],a:2,x:'With no final electron acceptor, they have nowhere to go, so they pile up.'},
+  3:{q:'Complex I is full. Can NADH drop off its electrons?',o:['No, it stays NADH','Yes, it becomes NAD⁺','It becomes FADH₂'],a:0,x:'There is nowhere for the electrons to go, so NADH keeps them.'},
+  4:{q:'Glycolysis needs NAD⁺. What happens when none comes back?',o:['It uses O₂ instead','Glycolysis stops','It speeds up'],a:1,x:'With no NAD⁺ to take electrons in the payoff phase, glycolysis stops.'},
+  6:{q:'Will lactic acid fermentation release CO₂?',o:['Yes','No'],a:1,x:'No: pyruvate (3 C) becomes lactate (3 C). No carbon is lost.'}}};
+const predDone={};let predOn=false;try{predOn=localStorage.getItem('respiration-pred')==='1';}catch(e){}
+function predHide(){$('pred').hidden=true;}
+function predCheck(){const p=PR[scene]&&PR[scene][idx],key=scene+idx;if(!predOn||!p||predDone[key]){predHide();return;}playing=false;renderPred(p,key,null);}
+function renderPred(p,key,pick){const el=$('pred');el.hidden=false;
+  el.innerHTML=`<button type="button" class="skip">Skip ✕</button><span class="k">PREDICT FIRST</span><div>${esc(p.q)}</div><div class="po">${p.o.map((o,k)=>`<button type="button" data-k="${k}" class="${pick==null?'':k===p.a?'right':k===pick?'wrong':''}" ${pick!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${pick!=null?`<div class="fbk"><span><b>${pick===p.a?'Good prediction!':'Watch closely.'}</b> ${esc(p.x)}</span><button type="button" class="watch">Watch it ▶</button></div>`:''}`;
+  el.querySelectorAll('.po button').forEach(b=>b.addEventListener('click',()=>renderPred(p,key,+b.dataset.k)));
+  const done=()=>{predDone[key]=true;predHide();q=0;playing=true;};
+  el.querySelector('.skip').addEventListener('click',done);const w=el.querySelector('.watch');if(w){w.addEventListener('click',done);w.focus();}}
+$('predOn').checked=predOn;$('predOn').addEventListener('change',e=>{predOn=e.target.checked;try{localStorage.setItem('respiration-pred',predOn?'1':'0');}catch(e2){}if(predOn)predCheck();else predHide();});
+const HN={S:'slp',O:'oxphos',F:'fermentation',R:'review',E:'extension'},NH={slp:'S',oxphos:'O',fermentation:'F',review:'R',extension:'E'};
+
+/* RESULTS CARD: overall score plus strengths and weaknesses by topic */
+const cardGo=(sc,i)=>()=>{ $('cardModal').hidden=true; jump(sc,i); };
+const TOPICS=[
+  {k:'loc',   n:'Where each stage happens', go:cardGo('S',5), gl:'Pyruvate moves into the matrix'},
+  {k:'glyco', n:'Glycolysis: investing and paying off ATP', go:cardGo('S',1), gl:'Preparation: 2 ATP are invested'},
+  {k:'carbon',n:'Tracking carbon: pyruvate oxidation & Krebs', go:cardGo('S',6), gl:'Pyruvate oxidation'},
+  {k:'ec',    n:'Electron carriers (oxidation & reduction)', go:cardGo('S',3), gl:'NAD⁺ is reduced to NADH'},
+  {k:'etc',   n:'Electron transport & the H⁺ gradient', go:cardGo('O',2), gl:'Complex I pumps H⁺'},
+  {k:'o2',    n:'O₂ as the final electron acceptor', go:cardGo('O',7), gl:'O₂ is the final electron acceptor'},
+  {k:'atp',   n:'Two ways to make ATP', go:cardGo('O',10), gl:'ATP synthase makes ATP'},
+  {k:'ferm',  n:'Fermentation & recycling NAD⁺', go:cardGo('F',5), gl:'Fermentation recycles NAD⁺'},
+  {k:'photo', n:'Connecting to photosynthesis', go:cardGo('O',0), gl:'The big picture (tab 2)'}];
+const RV_TOPIC=['loc','glyco','glyco','atp','carbon','loc','carbon','ec','carbon','carbon','ec','etc','etc','o2','o2','atp','etc','ferm','ferm','ferm'];
+const EXT_TOPIC=[['o2','etc','ec','ferm'],['ferm','carbon','atp','loc'],['photo','photo','photo','photo','photo','photo'],['o2','etc','ferm','atp']];
+const answered=a=>!!a&&a.ok!==undefined;
+function cardData(){
+  const T={}; TOPICS.forEach(t=>T[t.k]={...t,ok:0,done:0,total:0});
+  const add=(k,a)=>{ const t=T[k]; t.total++; if(answered(a)){ t.done++; if(a.ok) t.ok++; } };
+  RQ.forEach((_,i)=>add(RV_TOPIC[i]||'loc', rvA[i]));
+  EXT.forEach((c,ci)=>c.qs.forEach((_,j)=>add((EXT_TOPIC[ci]||[])[j]||'loc', exA[ci+'-'+j])));
+  const rvAns=RQ.map((_,i)=>rvA[i]).filter(answered), exAns=Object.values(exA).filter(answered);
+  const exTot=EXT.reduce((a,c)=>a+c.qs.length,0);
+  return {T, rv:[rvAns.filter(a=>a.ok).length,rvAns.length,RQ.length], ex:[exAns.filter(a=>a.ok).length,exAns.length,exTot]};
+}
+function level(t){ if(t.done<2) return ['n','Not enough answers']; const p=t.ok/t.done; return p>=0.8?['g','Strength']:p>=0.6?['y','Developing']:['r','Review this']; }
+const BARC={g:'#1f9d61',y:'#e0b400',r:'#d64545',n:'#b7c0cc'};
+let cardName='', cardPer='';
+try{ const cv0=JSON.parse(localStorage.getItem('respiration-card')||'{}'); cardName=cv0.n||''; cardPer=cv0.p||''; }catch(e){}
+function renderCardHead(){
+  const el=$('rcName'); if(!el) return;
+  el.textContent=cardName.trim().toUpperCase()||'Type your initials above before you take a screenshot'; el.classList.toggle('empty',!cardName.trim());
+  $('rcPer').textContent=cardPer.trim()?'Period '+cardPer.trim()+' · ':'';
+}
+function renderCard(){
+  const d=cardData(), all=d.rv[2]+d.ex[2], ok=d.rv[0]+d.ex[0], done=d.rv[1]+d.ex[1], pct=Math.round(ok/all*100);
+  const when=new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
+  const rows=TOPICS.map(t0=>{ const t=d.T[t0.k], [c,l]=level(t), p=t.done?t.ok/t.done:0;
+    return `<tr><td class="n">${t.n}</td><td><div class="rcbar"><i style="width:${t.done?Math.max(4,p*100):0}%;background:${BARC[c]}"></i></div></td><td class="s">${t.ok} of ${t.done}</td><td><span class="chip ${c}">${l}</span></td></tr>`; }).join('');
+  const rated=TOPICS.map(t0=>d.T[t0.k]).filter(t=>t.done>=2).map(t=>({t,p:t.ok/t.done,c:level(t)[0]}));
+  let focus=rated.filter(w=>w.c==='r'); if(!focus.length) focus=rated.filter(w=>w.c==='y'); focus.sort((a,b)=>a.p-b.p||b.t.done-a.t.done); const more=Math.max(0,focus.length-3); focus=focus.slice(0,3);
+  const unfinished=TOPICS.map(t0=>d.T[t0.k]).filter(t=>t.done<2);
+  $('cardBody').innerHTML=`<div class="rc" id="rcSheet">
+    <div class="rchead"><div><div class="rckick">CELLULAR RESPIRATION · RESULTS CARD</div><div class="rcname" id="rcName"></div><div class="rcmeta"><span id="rcPer"></span>${esc(when)}</div></div>
+      <div class="rcbig"><b>${pct}%</b><small>${ok} of ${all} correct</small></div></div>
+    <div class="rcscores"><span>Review: <b>${d.rv[0]} of ${d.rv[2]}</b></span><span>Extension: <b>${d.ex[0]} of ${d.ex[2]}</b></span><span>Answered: <b>${done} of ${all}</b></span></div>
+    ${done<all?`<div class="rcwarn"><b>Not finished:</b> ${all-done} question${all-done===1?'':'s'} still unanswered${d.rv[1]<d.rv[2]?' (Review tab: '+(d.rv[2]-d.rv[1])+')':''}${d.ex[1]<d.ex[2]?' (Extension: '+(d.ex[2]-d.ex[1])+')':''}. Unanswered questions count as not correct.</div>`:''}
+    <table class="rctopics" aria-label="Score by topic">${rows}</table>
+    <div class="rcrev">${focus.length?`<p><b>Before the assessment, start with:</b></p>${focus.map(w=>`<button type="button" data-k="${w.t.k}">${w.t.n} → ${w.t.gl}</button>`).join('')}${more?`<p style="color:var(--soft);font-size:13.5px">Start with these. Then work through the other ${more} topic${more===1?'':'s'} marked in the table.</p>`:''}`:rated.length?'<p><b>No weak spots so far.</b> To stay sharp, run the Review tab again.</p>':''}
+      ${unfinished.length&&done<all?`<p style="color:var(--soft);font-size:13.5px">Answer more questions to rate: ${unfinished.map(t=>t.n).join(', ')}.</p>`:''}</div>
+    <div class="rcfoot">Strength = 80% or more · Developing = 60–79% · Review this = below 60% · each topic counts questions from both the Review and Extension tabs</div>
+  </div>`;
+  $('cardBody').querySelectorAll('.rcrev button[data-k]').forEach(b=>b.addEventListener('click',()=>TOPICS.find(t=>t.k===b.dataset.k).go()));
+  renderCardHead();
+}
+function openCard(){ $('cardName').value=cardName; $('cardPer').value=cardPer; renderCard(); $('cardModal').hidden=false; (cardName?$('cardClose'):$('cardName')).focus(); }
+const saveCardId=()=>{ try{ localStorage.setItem('respiration-card', JSON.stringify({n:cardName,p:cardPer})); }catch(e){} };
+$('cardName').addEventListener('input',e=>{ cardName=e.target.value; renderCardHead(); saveCardId(); });
+$('cardPer').addEventListener('input',e=>{ cardPer=e.target.value; renderCardHead(); saveCardId(); });
+document.addEventListener('click',e=>{ if(e.target.closest('.cardBtn')) openCard(); });
+$('cardClose').addEventListener('click',()=>{ $('cardModal').hidden=true; });
+$('cardModal').addEventListener('click',e=>{ if(e.target===$('cardModal')) $('cardModal').hidden=true; });
+function save(){try{localStorage.setItem('respiration-v1',JSON.stringify({sc:scene,idx,rvA,rvI,exA,exC,exI,labS}));}catch(e){}}
+const ANIM=sc=>sc==='S'||sc==='O'||sc==='F';
+function setScene(sc){scene=sc;try{if(location.hash!=='#'+HN[sc])history.replaceState(null,'','#'+HN[sc]);}catch(e){}save();const R=!ANIM(sc);$('secStage').hidden=R;$('secRev').hidden=sc!=='R';$('secExt').hidden=sc!=='E';
+  ['S','O','F','R','E'].forEach(k=>$('tab'+k).setAttribute('aria-selected',sc===k));
+  if(R){playing=false;predHide();$('intro').style.display='none';if(sc==='R')renderRev();else renderExt();return;}buildSteps();go(0);
+  if(!seen[sc]&&!window.__noIntro)intro();else{$('intro').style.display='none';}}
+function syncPlay(){const ready=!playing&&q>=1&&idx<steps().length-1;$('play').textContent=playing?'Pause':(ready?'Next ▶':'Play');$('play').classList.toggle('ready',ready);}
+let prev=performance.now();
+function frame(now){if(now-(frame.l||0)>500){fno++;frame.l=now;}
+  if(!ANIM(scene)){prev=now;requestAnimationFrame(frame);return;}
+  if(!W||!H||!cv.width){size();if(!W||!H){prev=now;requestAnimationFrame(frame);return;}}
+  const dt=Math.min(0.05,(now-prev)/1000);prev=now;T+=dt;
+  if(playing&&!window.__freeze){q+=dt*rate/steps()[idx].dur;if(q>=1){q=1;if($('hold').checked||idx===steps().length-1)playing=false;else{idx++;q=0;stepUI();predCheck();}}}
+  const b=$('steps').querySelector('.st.on i');if(b)b.style.width=(q*100)+'%';
+  if(scene==='S')drawSLP(idx,q,T);else if(scene==='O'){drawOx(idx,q,T);drawEnO(idx,q);}else drawFerm(idx,q,T);
+  sideUI();syncPlay();requestAnimationFrame(frame);}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen={};
+const IMSG={S:['Glycolysis happens in the cytosol. Pyruvate oxidation and the Krebs cycle happen in the matrix.','Zoom in ▶'],O:['Oxidative phosphorylation happens on the inner membrane (the cristae).','Zoom in to the inner membrane ▶'],F:['Fermentation happens in the cytosol, outside the mitochondrion.','Zoom in to the cytosol ▶']};
+function intro(){const el=$('intro'),sv=$('isvg');el.style.display='block';el.classList.remove('zoom');sv.style.transition='none';sv.style.transform='none';void sv.offsetWidth;sv.style.transition='';
+  ['S','O','F'].forEach(k=>$('hi'+k).style.display=k===scene?'':'none');$('introMsg').textContent=IMSG[scene][0];$('introGo').textContent=IMSG[scene][1];playing=false;}
+function zoomIn(){const el=$('intro'),sv=$('isvg'),t=$('z'+scene);seen[scene]=true;
+  if(reduce){el.style.display='none';playing=true;return;}
+  const r=t.getBoundingClientRect(),b=sv.getBoundingClientRect(),px=r.left+r.width/2-b.left,py=r.top+r.height/2-b.top,s0=Math.min(b.width/900,b.height/500),fw=fig.clientWidth,fh=fig.clientHeight;
+  const fr=fig.getBoundingClientRect(),er=el.getBoundingClientRect(),fx=fr.left-er.left,fy=fr.top-er.top,k=cl(fw/(150*s0),3,12);
+  el.classList.add('zoom');sv.style.transform=`translate(${fx+fw/2-k*px}px,${fy+fh*0.47-k*py}px) scale(${k})`;
+  setTimeout(()=>{el.style.display='none';q=0;playing=true;},1900);}
+$('introGo').addEventListener('click',zoomIn);$('isvg').addEventListener('click',()=>{if(!$('intro').classList.contains('zoom'))zoomIn();});
+$('say1').addEventListener('click',speak);
+if(!('speechSynthesis' in window)){$('say1').hidden=true;$('auto').closest('label').hidden=true;}
+$('auto').addEventListener('change',e=>{if(e.target.checked)speak();else{try{speechSynthesis.cancel();}catch(e2){}}});
+$('fs').addEventListener('click',()=>{const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen);if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{});}}}catch(e){}$('setPop').hidden=true;});
+if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('fs').hidden=true;
+{let sx=0,sy=0,st=0;const f=$('fig');f.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});
+  f.addEventListener('touchend',e=>{if($('intro').style.display!=='none')return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<700&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(idx+(dx<0?1:-1));},{passive:true});}
+$('setBtn').addEventListener('click',e=>{e.stopPropagation();const p=$('setPop'),o=p.hidden;p.hidden=!o;$('setBtn').setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{const p=$('setPop');if(!p.hidden&&!p.contains(e.target)&&e.target!==$('setBtn')){p.hidden=true;$('setBtn').setAttribute('aria-expanded',false);}});
+$('keyBtn').addEventListener('click',()=>{$('keyModal').hidden=false;$('keyClose').focus();});
+$('keyClose').addEventListener('click',()=>{$('keyModal').hidden=true;$('keyBtn').focus();});
+$('keyModal').addEventListener('click',e=>{if(e.target===$('keyModal'))$('keyModal').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('keyModal').hidden=true;$('setPop').hidden=true;$('cardModal').hidden=true;}});
+['S','O','F','R','E'].forEach(k=>$('tab'+k).addEventListener('click',()=>setScene(k)));
+$('back').addEventListener('click',()=>go(idx-1));$('next').addEventListener('click',()=>go(idx+1));
+$('play').addEventListener('click',()=>{if(!$('pred').hidden)return;if(!playing&&q>=1&&idx<steps().length-1)go(idx+1);else if(!playing&&q>=1)go(idx);else playing=!playing;});
+$('zout').addEventListener('click',()=>{if(ANIM(scene))intro();});$('msvg').addEventListener('click',()=>{if(ANIM(scene))intro();});
+$('zm').addEventListener('click',()=>{$('setPop').hidden=true;if(ANIM(scene))intro();});
+$('sp').addEventListener('input',e=>{rate=+e.target.value;});
+document.addEventListener('keydown',e=>{if(!$('keyModal').hidden||!$('cardModal').hidden||!ANIM(scene)||e.target.tagName==='INPUT')return;const k=e.key;
+  if(k==='ArrowRight'){e.preventDefault();go(idx+1);}else if(k==='ArrowLeft'){e.preventDefault();go(idx-1);}
+  else if(k===' '){e.preventDefault();$('play').click();}else if(k==='r'||k==='R')go(idx);});
+size();buildSteps();stepUI();playing=false;
+{let sv=null;try{sv=JSON.parse(localStorage.getItem('respiration-v1')||'null');}catch(e){}
+  if(sv){rvA=sv.rvA||[];rvI=sv.rvI||0;exA=sv.exA||{};exC=sv.exC||0;exI=sv.exI||0;if(sv.labS)labS=sv.labS;if(exC>=EXT.length){exC=0;exI=0;}if(rvI>RQ.length)rvI=0;}
+  const want=NH[location.hash.slice(1)]||(sv&&sv.sc)||'S';
+  if(sv&&sv.sc===want&&ANIM(want)&&sv.idx>0){seen[want]=true;setScene(want);go(Math.min(sv.idx,steps().length-1));playing=false;q=0;}
+  else setScene(want);}
+window.addEventListener('hashchange',()=>{const w=NH[location.hash.slice(1)];if(w&&w!==scene)setScene(w);});
+requestAnimationFrame(frame);
+window.__set=(sc,i,qq)=>{window.__noIntro=true;$('intro').style.display='none';if(sc!==scene)setScene(sc);if(!ANIM(sc))return;idx=i;q=qq;playing=false;window.__freeze=true;stepUI();};
+}
+</script>
+</body>
+</html>
