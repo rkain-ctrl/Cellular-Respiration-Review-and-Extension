@@ -9,7 +9,7 @@ The whole tool is one self-contained file, `index.html`. It needs nothing instal
 | Tab | What students do |
 |---|---|
 | **1 Substrate-level phosphorylation** | Step through glycolysis (G1 Preparation, G2 Cleavage, G3 Payoff), pyruvate oxidation and two turns of the Krebs cycle. Carbons are drawn as beads, and a live checklist tallies CO₂, ATP, NADH and FADH₂. |
-| **2 Oxidative phosphorylation** | Follow one electron from NADH through Complexes I–IV to O₂, with a live energy graph, the H⁺ pumped at each complex, FADH₂ entering at Complex II, and ATP synthase. |
+| **2 Oxidative phosphorylation** | Follow one electron from NADH through Complexes I–IV to O₂, with the H⁺ pumped at each complex, FADH₂ entering at Complex II, and ATP synthase. |
 | **3 Anaerobic (fermentation)** | Compare O₂ available vs. not. A close-up shows electrons jamming in the chain and NADH unable to unload, then the NAD⁺ supply running out, lactic acid vs. alcoholic fermentation, and the NAD⁺ loop. It ends on a recap card laid out like the class graphic organizer. |
 | **4 Review** | 19 multiple-choice questions plus a carbon-tracking ordering question. Each answer is explained, with a "See it in the model" link. |
 | **5 Extension** | Case studies: cyanide, two flasks of yeast, comparing to photosynthesis, and a what-if lab (switches for O₂, cyanide, oligomycin, muscle vs. yeast). |

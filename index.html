@@ -506,14 +506,21 @@ const SCL=[
  {ph:'Recap',t:'Track the carbon and the energy',dur:6,c:'From 1 glucose: all 6 carbons leave as 6 CO₂, the cell gains 4 ATP (net), and 10 NADH + 2 FADH₂ carry high-energy electrons to oxidative phosphorylation.',eq:true,link:'Next: tab 2, where NADH and FADH₂ unload their electrons.',cc:'6 C in → 6 CO₂ out',ec:'4 ATP + 10 NADH + 2 FADH₂'}
 ];
 function mitoBG(G,dim){const ims='#f6c9c9',mat=css('--matrix');cx.save();if(dim)cx.globalAlpha=dim;
-  const r=Math.min(G.mh/2,Math.max(40,G.mh*0.32)),ins=10,ir=r-ins;cx.fillStyle=ims;cx.strokeStyle='#d9534f';cx.lineWidth=4;cx.beginPath();cx.roundRect(G.x0,G.y0,G.mw,G.mh,r);cx.save();cx.shadowColor='rgba(120,30,30,.22)';cx.shadowBlur=14;cx.shadowOffsetY=4;cx.fill();cx.restore();cx.stroke();
-  const d=mitoD(G.x0+ins,G.y0+ins,G.mw-2*ins,G.mh-2*ins,ir,(G.cr||[]).map(([fx,top])=>[G.x0+G.mw*fx,top]),16,G.mh*(G.cd||0.17));
+  const r=G.rr||Math.min(G.mh/2,Math.max(40,G.mh*0.32)),ins=G.ins||10,ir=r-ins,ow=G.mw+(G.ext||0);cx.fillStyle=ims;cx.strokeStyle='#d9534f';cx.lineWidth=4;cx.beginPath();cx.roundRect(G.x0,G.y0,ow,G.mh,r);cx.save();cx.shadowColor='rgba(120,30,30,.22)';cx.shadowBlur=14;cx.shadowOffsetY=4;cx.fill();cx.restore();cx.stroke();
+  const d=mitoD(G.x0+ins,G.y0+ins,ow-2*ins,G.mh-2*ins,ir,(G.crx||(G.cr||[]).map(([fx,top])=>[G.x0+G.mw*fx,top])),G.cw||16,G.mh*(G.cd||0.17));
   const p=new Path2D(d);cx.fillStyle=mat;cx.fill(p);const mg=cx.createRadialGradient(G.x0+G.mw*.5,G.y0+G.mh*.45,0,G.x0+G.mw*.5,G.y0+G.mh*.5,Math.max(G.mw,G.mh)*.62);mg.addColorStop(0,css('--bg').startsWith('rgb(11')?'rgba(255,240,180,.06)':'rgba(255,255,255,.38)');mg.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=mg;cx.fill(p);cx.strokeStyle='#e88a8a';cx.lineWidth=3;cx.lineJoin='round';cx.stroke(p);cx.restore();}
 function drawSLP(i,q,t){
   const G=sgeo(),ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),mat=css('--matrix'),cyto=css('--cyto');
   const k=i<=4?G.kg:i===5?mix(G.kg,G.k,seg(q,.1,.9)):G.k;
   cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=cyto;cx.fillRect(0,0,W,H);
-  G.cr=[[0.27,1],[0.36,0]];G.cd=0.12;mitoBG(G);
+  // a zoomed-in mitochondrion: rounded on the left, running off the right edge, with cristae that stay clear of the Krebs ring and the pyruvate oxidation area
+  {G.rr=G.mh*0.4;G.ext=90;G.ins=11;G.cw=14;G.cd=0.1;const d=G.mh*0.1+G.ins,clear=G.kr+12*k+8,xs=[];
+    for(let x=G.x0+G.rr+10;x<W+40;x+=Math.max(36,G.mw*0.06))xs.push(x);
+    G.crx=[];xs.forEach((x,n)=>{const top=n%2===0,dx=x-G.kc[0],edge=top?G.y0+d:G.y1-d;
+      let ok=true;if(Math.abs(dx)<clear){const ry=Math.sqrt(clear*clear-dx*dx);if(top?edge>G.kc[1]-ry-10:edge<G.kc[1]+ry+10)ok=false;}
+      if(Math.abs(x-G.oxA[0])<70)ok=false;if(top&&x<G.x0+260&&x>G.x0)ok=ok&&x>G.x0+240;
+      if(ok)G.crx.push([x,top]);});
+    mitoBG(G);}
   label(cx,'Cytosol',12,24,'left',ink,null,16,700,true);label(cx,'Mitochondrial matrix',G.x0+22,G.y0+34,'left',ink,mat,15,700,true);
   // pathway guide
   const gd=(a,b)=>arrowLine(cx,a,b,'rgba(120,120,140,.28)',2,[6,6]);
@@ -663,7 +670,7 @@ const OCL=[
  {ph:'Electron transport chain',t:'Complex I pumps H⁺',dur:7,c:'As our electron moves through Complex I, it loses energy. Complex I uses that energy to pump H⁺ from the matrix into the intermembrane space, against their gradient.',link:'Remember: moving ions against their gradient is active transport.',wc:'Leaving Complex I'},
  {ph:'Electron transport chain',t:'A carrier takes the electron',dur:5,c:'A carrier inside the membrane picks up our electron and carries it to Complex III. The electron loses a little more energy.',link:'',wc:'Riding a carrier inside the membrane'},
  {ph:'Electron transport chain',t:'Complex III pumps H⁺',dur:7,c:'At Complex III, our electron loses more energy, and Complex III uses it to pump more H⁺ into the intermembrane space.',link:'',wc:'In Complex III'},
- {ph:'Electron transport chain',t:'On to Complex IV',dur:5,c:'A carrier on the intermembrane-space side takes our electron to Complex IV. Look at the energy graph: every step is downhill.',link:'',wc:'Riding a carrier to Complex IV'},
+ {ph:'Electron transport chain',t:'On to Complex IV',dur:5,c:'A carrier on the intermembrane-space side takes our electron to Complex IV. Every hop is downhill: the electron loses a little energy each time.',link:'',wc:'Riding a carrier to Complex IV'},
  {ph:'Electron transport chain',t:'Complex IV pumps H⁺',dur:6,c:'Complex IV uses some of our electron’s last energy to pump a few more H⁺ into the intermembrane space.',link:'',wc:'In Complex IV'},
  {ph:'Final electron acceptor',t:'O₂ is the final electron acceptor',dur:8,c:'O₂ waits at Complex IV and takes our electron, then the next one. With 2 H⁺ from the matrix, it becomes H₂O. By pulling electrons off the end of the chain, O₂ keeps them flowing.',link:'Without O₂, electrons back up and the whole chain stops. That is tab 3.',wc:'In a water molecule (H₂O)'},
  {ph:'Electron transport chain',t:'FADH₂ enters at Complex II',dur:7,c:'FADH₂ hands its electrons to Complex II. Complex II pumps no H⁺, and its electrons join the chain lower down, at the carrier. Fewer H⁺ get pumped, so FADH₂ leads to less ATP than NADH.',link:'About 2.5 ATP per NADH and about 1.5 ATP per FADH₂.',wc:'Already in water. Now follow FADH₂’s electron'},
@@ -1111,7 +1118,7 @@ $('rvback').addEventListener('click',()=>{if(rvI>0){rvI--;renderRev();}});
 let scene='S',idx=0,q=0,playing=true,rate=1,T=0;
 const steps=()=>scene==='S'?SCL:scene==='O'?OCL:FCL;
 const TRY={S:['<b>Count the beads.</b> Each dark bead is a carbon. Where does each of glucose’s 6 carbons end up?','<b>Watch the carriers.</b> Every time NAD⁺ or FAD picks up electrons, something else was oxidized. What was it?','<b>Watch the checklist.</b> Call out each input and output before it ticks off.','<b>Check yourself:</b> why is the net ATP from glycolysis 2, not 4? Why does the Krebs cycle turn twice for each glucose?'],
- O:['<b>Follow the orange path and the energy graph.</b> Where does the electron lose energy, and what does that energy do?','<b>Watch the H⁺ counter.</b> Which complexes pump H⁺, and which one doesn’t?','<b>Predict:</b> what would happen to the chain if O₂ ran out?','<b>Check yourself:</b> what is oxidized and what is reduced at each end of the chain? Why does FADH₂ lead to less ATP than NADH?'],
+ O:['<b>Follow the orange path.</b> The electron’s yellow glow shrinks as it loses energy. Where does it lose energy, and what does that energy do?','<b>Watch the H⁺ counter.</b> Which complexes pump H⁺, and which one doesn’t?','<b>Predict:</b> what would happen to the chain if O₂ ran out?','<b>Check yourself:</b> what is oxidized and what is reduced at each end of the chain? Why does FADH₂ lead to less ATP than NADH?'],
  F:['<b>Watch the NAD⁺ supply.</b> What empties it, and what fills it back up?','<b>Compare the two kinds of fermentation.</b> Which one loses a carbon as CO₂?','<b>Ask why.</b> Fermentation makes no ATP. So why does the cell bother?','<b>Check yourself:</b> why do a sprinter’s muscles make lactate? Why does bread dough rise?']};
 const OCT='<path d="M10 9h32l6 6v6l-6 6H10l-6-6v-6z" fill="#fff3b0" stroke="#e0b000" stroke-width="1.5"/>',RCT='<rect x="4" y="10" width="44" height="16" rx="4" fill="#d4e3f7" stroke="#6d8fbf" stroke-width="1.5"/>';
 const EKEY=['<circle cx="26" cy="18" r="15" fill="#ffd23f" opacity=".35"/><circle cx="26" cy="18" r="9" fill="#f08a24" stroke="#fff3e0" stroke-width="2"/><text x="26" y="22" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">e⁻</text>'];
@@ -1140,7 +1147,7 @@ function buildSteps(){const S=steps();let html='',cur=null;S.forEach((s,j)=>{con
   $('try').innerHTML=TRY[scene].map(s=>`<li>${s}</li>`).join('');
   $('key').innerHTML=KEY[scene].map(([svg,s])=>`<svg viewBox="0 0 52 ${svg.includes('y="40"')?60:36}">${svg}</svg><span>${s}</span>`).join('');
   $('lim').textContent=LIM[scene];
-  $('enw').hidden=scene!=='O';fig.classList.toggle('solo',scene!=='O');prevDone={};lastSide='';}
+  $('enw').hidden=true;fig.classList.add('solo');prevDone={};lastSide='';}
 function spoken(t){return t.replace(/H₂O/g,'water').replace(/CO₂/g,'C O 2').replace(/½ O₂/g,'half O 2').replace(/O₂/g,'O 2').replace(/NAD⁺/g,'N A D plus').replace(/NADH/g,'N A D H').replace(/FADH₂/g,'F A D H 2').replace(/FAD/g,'F A D').replace(/ATP/g,'A T P').replace(/ADP/g,'A D P').replace(/H⁺/g,'H plus').replace(/e⁻/g,'electron').replace(/Pᵢ/g,'phosphate').replace(/C₆H₁₂O₆/g,'glucose').replace(/CoA/g,'co A').replace(/→/g,' to ').replace(/OIL RIG:/g,'Oil rig:').replace(/(\d) C\b/g,'$1 carbon');}
 function speak(){try{if(!('speechSynthesis' in window))return;const s=steps()[idx];const u=new SpeechSynthesisUtterance(spoken(s.t+'. '+s.c+(s.link?' '+s.link:'')));u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function eqHTML(){const t=(txt,bg,on)=>`<span style="background:${bg}" class="${on?'':'dim'}">${txt}</span>`,S=scene==='S';
@@ -1275,7 +1282,7 @@ function frame(now){if(now-(frame.l||0)>500){fno++;frame.l=now;}
   const dt=Math.min(0.05,(now-prev)/1000);prev=now;T+=dt;
   if(playing&&!window.__freeze){q+=dt*rate/steps()[idx].dur;if(q>=1){q=1;if($('hold').checked||idx===steps().length-1)playing=false;else{idx++;q=0;stepUI();predCheck();}}}
   const b=$('steps').querySelector('.st.on i');if(b)b.style.width=(q*100)+'%';
-  if(scene==='S')drawSLP(idx,q,T);else if(scene==='O'){drawOx(idx,q,T);drawEnO(idx,q);}else drawFerm(idx,q,T);
+  if(scene==='S')drawSLP(idx,q,T);else if(scene==='O')drawOx(idx,q,T);else drawFerm(idx,q,T);
   sideUI();syncPlay();requestAnimationFrame(frame);}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen={};
