@@ -16,6 +16,7 @@ The whole tool is one self-contained file, `index.html`. It needs nothing instal
 
 **Other features:**
 - **Results card:** students type their initials (not full names) and period, then screenshot it. It shows their overall score and rates each topic Strength / Developing / Review this.
+- **Thinking-level bar:** the results card also shows a 4-step progression based on SOLO taxonomy, with student-friendly names: Know the parts → Connect the parts → Explain the system → Apply to new cases. Every question is tagged with a level (`RV_SOLO` and `EXT_SOLO` in the file). A student reaches a level with 70%+ on it and every level below. The card names the next level, says what that thinking sounds like, and links to the questions they missed at that level.
 - **Predict first:** optional, turned on in ⚙ settings. It asks a one-question prediction before key steps, which isn't scored.
 - **Read aloud:** each step can be read aloud.
 - **Direct links:** `#slp`, `#oxphos`, `#fermentation`, `#review`, `#extension`.
@@ -46,6 +47,7 @@ Fork this repo (top right), or download `index.html`. Then upload `index.html` i
 | Review questions | `const RQ=[` (`a:` is the index of the correct choice, starting at 0) |
 | Extension cases | `const EXT=[` |
 | Results-card topics | `const TOPICS=[`, plus `RV_TOPIC` and `EXT_TOPIC`, which tag each question to a topic |
+| Thinking levels (SOLO) | `const SOLO=[` for the level names, and `RV_SOLO` / `EXT_SOLO` for each question's level (1–4) |
 | Predict-first questions | `const PR=` |
 
 **One thing to watch:** if you host two versions under the *same* GitHub account, they'll share saved progress on a student's device. If that happens, rename the storage keys `respiration-v1`, `respiration-card` and `respiration-pred` in one copy.

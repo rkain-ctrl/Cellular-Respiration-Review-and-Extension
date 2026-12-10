@@ -197,6 +197,23 @@ kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
 .cardBtn.go,.exhead .cardBtn{background:var(--acc);border-color:var(--acc);color:#fff}
 @media (max-width:600px){.rctopics td.n{width:auto}.rctopics td:nth-child(2){display:none}}
 [hidden]{display:none!important}
+.rotTip{display:none;font-size:13px;color:var(--soft);align-self:center;line-height:1.25}
+@media (orientation:landscape) and (max-height:820px){.rotTip{display:block}.rc{padding:10px 14px}.rctopics td{padding:1px 4px}.rctopics{font-size:13.5px}.rcbig b{font-size:34px}}
+.solo{margin:10px 0 2px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.solo .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.solo .sh small{color:var(--soft);font-size:12px}
+.solo .track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px;position:relative}
+.solo .seg{border-radius:8px;padding:5px 7px;background:var(--bg);border:1.5px solid var(--line);font-size:12px;line-height:1.2;color:var(--soft)}
+.solo .seg b{display:block;font-size:13px;color:var(--ink)}
+.solo .seg i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
+.solo .seg i em{display:block;height:100%;background:var(--acc)}
+.solo .seg.on{background:color-mix(in srgb,var(--acc) 16%,var(--bg));border-color:var(--acc)}
+.solo .seg.here{box-shadow:0 0 0 2.5px var(--acc)}
+.solo .seg.next{border-style:dashed;border-color:var(--gold)}
+.solo .nx{margin-top:7px;font-size:14px;line-height:1.35}
+.solo .nx .eg{color:var(--soft);font-size:13px}
+.solo .nx button{min-height:34px;font-size:13px;margin:5px 6px 0 0;padding:0 10px}
+@media (max-width:520px){.solo .track{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .predbar{position:absolute;left:8px;right:8px;top:8px;z-index:3;background:var(--bg);border:2px solid var(--gold);border-radius:12px;padding:8px 12px;box-shadow:0 6px 18px rgba(0,0,0,.15);font-size:15px;line-height:1.3}
 .predbar .k{color:#7a5c00;font-size:12px;font-weight:800;letter-spacing:.04em}
 .predbar .po{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -329,7 +346,7 @@ kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
 
 <div class="modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-labelledby="cardTtl">
   <div class="mbox cbox">
-    <div class="cardfields"><h2 id="cardTtl" class="sr">My results card</h2><label class="nm">Your initials<input id="cardName" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="4" placeholder="e.g. JR"></label><label class="pd">Period<input id="cardPer" type="text" inputmode="numeric" maxlength="4"></label><button id="cardClose" type="button" aria-label="Close">✕</button></div>
+    <div class="cardfields"><h2 id="cardTtl" class="sr">My results card</h2><label class="nm">Your initials<input id="cardName" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="4" placeholder="e.g. JR"></label><label class="pd">Period<input id="cardPer" type="text" inputmode="numeric" maxlength="4"></label><span class="rotTip">Tip: turn your iPad upright to fit the whole card in one screenshot.</span><button id="cardClose" type="button" aria-label="Close">✕</button></div>
     <div id="cardBody"></div>
   </div>
 </div>
@@ -1162,6 +1179,29 @@ const TOPICS=[
 const RV_TOPIC=['loc','glyco','glyco','atp','carbon','loc','carbon','ec','carbon','carbon','ec','etc','etc','o2','o2','atp','etc','ferm','ferm','ferm'];
 const EXT_TOPIC=[['o2','etc','ec','ferm'],['ferm','carbon','atp','loc'],['photo','photo','photo','photo','photo','photo'],['o2','etc','ferm','atp']];
 const answered=a=>!!a&&a.ok!==undefined;
+/* SOLO PROGRESSION: every question is tagged 1–4 (know, connect, explain, apply); shown to students with plain names */
+const RV_SOLO=[1,3,2,3,1,1,1,1,2,2,2,3,1,1,2,3,3,3,2,1];
+const EXT_SOLO=[[4,4,3,4],[4,3,3,3],[3,2,2,4,3,4],[3,4,3,4]];
+const SOLO=[
+  {n:'Know the parts',d:'You can name the parts and say where things happen.',eg:'“Glycolysis happens in the cytosol.”'},
+  {n:'Connect the parts',d:'You can put several pieces together: count them, order them, or compare them.',eg:'“Glycolysis makes 2 NADH and the Krebs cycle makes 6.”'},
+  {n:'Explain the system',d:'You can explain why one step causes the next.',eg:'“Electrons lose energy, which pumps H⁺, which powers ATP synthase.”'},
+  {n:'Apply to new cases',d:'You can use the model to predict what happens in a situation you haven’t seen.',eg:'“Cyanide blocks Complex IV, so the chain backs up and cells ferment.”'}];
+function soloData(){const L=[1,2,3,4].map(()=>({ok:0,done:0,total:0,miss:[]}));
+  const add=(lv,a,ref)=>{const t=L[lv-1];t.total++;if(answered(a)){t.done++;if(a.ok)t.ok++;else t.miss.push({...ref,w:0});}else t.miss.push({...ref,w:1});};
+  RQ.forEach((_,i)=>add(RV_SOLO[i]||1,rvA[i],{k:'r',i,lab:'Review Q'+(i+1)}));
+  EXT.forEach((c,ci)=>c.qs.forEach((_,j)=>add((EXT_SOLO[ci]||[])[j]||3,exA[ci+'-'+j],{k:'e',c:ci,j,lab:c.short.split(' · ')[1]+' Q'+(j+1)})));
+  L.forEach(t=>t.miss.sort((a,b)=>a.w-b.w));let lvl=0,why='';for(let n=0;n<4;n++){const t=L[n];if(t.done<2){why='more';break;}if(t.ok/t.done<0.7){why='low';break;}lvl=n+1;}
+  return{L,lvl,why};}
+function soloHTML(){const {L,lvl,why}=soloData(),nx=lvl<4?lvl:null;
+  const segs=SOLO.map((s,n)=>{const t=L[n],p=t.done?Math.round(t.ok/t.done*100):0;return `<div class="seg${n<lvl?' on':''}${n===lvl-1?' here':''}${n===nx?' next':''}"><b>${n+1}. ${s.n}</b>${t.ok} of ${t.done} right${t.done<t.total?` · ${t.total-t.done} left`:''}<i><em style="width:${p}%"></em></i></div>`;}).join('');
+  let nxt='';
+  if(nx===null)nxt=`<div class="nx"><b>You reached the top level.</b> You can use the model to reason about new situations. To stay sharp, try explaining a case study out loud to someone else.</div>`;
+  else{const s=SOLO[nx],t=L[nx],miss=t.miss.slice(0,4);
+    nxt=`<div class="nx"><b>Next: ${s.n}.</b> ${s.d} <span class="eg">It sounds like: ${s.eg}</span>${why==='more'&&t.done<2?'<br><span class="eg">Answer at least 2 questions at this level so it can be rated.</span>':''}
+      ${miss.length?`<div>${miss.map((m,k)=>`<button type="button" data-sq="${k}">${esc(m.lab)} →</button>`).join('')}</div>`:''}</div>`;}
+  return {html:`<div class="solo"><div class="sh"><b>Your thinking level${lvl?`: ${SOLO[lvl-1].n}`:': getting started'}</b><small>reach a level with 70%+ on it and every level below</small></div><div class="track">${segs}</div>${nxt}</div>`,miss:nx===null?[]:L[nx].miss.slice(0,4)};}
+function goQ(m){$('cardModal').hidden=true;if(m.k==='r'){rvI=m.i;setScene('R');}else{exC=m.c;exI=m.j;setScene('E');}}
 function cardData(){
   const T={}; TOPICS.forEach(t=>T[t.k]={...t,ok:0,done:0,total:0});
   const add=(k,a)=>{ const t=T[k]; t.total++; if(answered(a)){ t.done++; if(a.ok) t.ok++; } };
@@ -1187,17 +1227,19 @@ function renderCard(){
     return `<tr><td class="n">${t.n}</td><td><div class="rcbar"><i style="width:${t.done?Math.max(4,p*100):0}%;background:${BARC[c]}"></i></div></td><td class="s">${t.ok} of ${t.done}</td><td><span class="chip ${c}">${l}</span></td></tr>`; }).join('');
   const rated=TOPICS.map(t0=>d.T[t0.k]).filter(t=>t.done>=2).map(t=>({t,p:t.ok/t.done,c:level(t)[0]}));
   let focus=rated.filter(w=>w.c==='r'); if(!focus.length) focus=rated.filter(w=>w.c==='y'); focus.sort((a,b)=>a.p-b.p||b.t.done-a.t.done); const more=Math.max(0,focus.length-3); focus=focus.slice(0,3);
-  const unfinished=TOPICS.map(t0=>d.T[t0.k]).filter(t=>t.done<2);
+  const unfinished=TOPICS.map(t0=>d.T[t0.k]).filter(t=>t.done<2),sh=soloHTML();
   $('cardBody').innerHTML=`<div class="rc" id="rcSheet">
     <div class="rchead"><div><div class="rckick">CELLULAR RESPIRATION · RESULTS CARD</div><div class="rcname" id="rcName"></div><div class="rcmeta"><span id="rcPer"></span>${esc(when)}</div></div>
       <div class="rcbig"><b>${pct}%</b><small>${ok} of ${all} correct</small></div></div>
     <div class="rcscores"><span>Review: <b>${d.rv[0]} of ${d.rv[2]}</b></span><span>Extension: <b>${d.ex[0]} of ${d.ex[2]}</b></span><span>Answered: <b>${done} of ${all}</b></span></div>
     ${done<all?`<div class="rcwarn"><b>Not finished:</b> ${all-done} question${all-done===1?'':'s'} still unanswered${d.rv[1]<d.rv[2]?' (Review tab: '+(d.rv[2]-d.rv[1])+')':''}${d.ex[1]<d.ex[2]?' (Extension: '+(d.ex[2]-d.ex[1])+')':''}. Unanswered questions count as not correct.</div>`:''}
+    ${sh.html}
     <table class="rctopics" aria-label="Score by topic">${rows}</table>
     <div class="rcrev">${focus.length?`<p><b>Before the assessment, start with:</b></p>${focus.map(w=>`<button type="button" data-k="${w.t.k}">${w.t.n} → ${w.t.gl}</button>`).join('')}${more?`<p style="color:var(--soft);font-size:13.5px">Start with these. Then work through the other ${more} topic${more===1?'':'s'} marked in the table.</p>`:''}`:rated.length?'<p><b>No weak spots so far.</b> To stay sharp, run the Review tab again.</p>':''}
       ${unfinished.length&&done<all?`<p style="color:var(--soft);font-size:13.5px">Answer more questions to rate: ${unfinished.map(t=>t.n).join(', ')}.</p>`:''}</div>
     <div class="rcfoot">Strength = 80% or more · Developing = 60–79% · Review this = below 60% · each topic counts questions from both the Review and Extension tabs</div>
   </div>`;
+  $('cardBody').querySelectorAll('.solo button[data-sq]').forEach(b=>b.addEventListener('click',()=>goQ(sh.miss[+b.dataset.sq])));
   $('cardBody').querySelectorAll('.rcrev button[data-k]').forEach(b=>b.addEventListener('click',()=>TOPICS.find(t=>t.k===b.dataset.k).go()));
   renderCardHead();
 }
